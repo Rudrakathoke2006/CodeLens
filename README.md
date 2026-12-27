@@ -1,3 +1,7 @@
+# CodeLens 0.20.0 | Semantic retrieval and editor hooks
+
+Read [Phase 20](PHASE20.md) first. Previous version notes follow.
+
 # CodeLens 0.19.0 | Local description search
 
 Start with [Phase 19](PHASE19.md). Earlier version notes follow.

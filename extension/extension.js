@@ -7,7 +7,8 @@ function activate(context) {
   const output = vscode.window.createOutputChannel('CodeLens')
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left)
   const base = context.extensionPath
-  const python = process.platform === 'win32' ? 'python' : 'python3'
+  const configuredPython = vscode.workspace.getConfiguration('buildExplorer').inspect('pythonPath')?.globalValue
+  const python = configuredPython && path.isAbsolute(configuredPython) ? configuredPython : (process.platform === 'win32' ? 'python' : 'python3')
   let child, url, folder
   require('./sidebar').register(context,()=>url)
   function stop() {
@@ -68,7 +69,16 @@ function activate(context) {
       if(!setup){vscode.window.showInformationMessage(choice+' applied. File analysis continues.');return}
       const doc=await vscode.workspace.openTextDocument({language:'json',content})
       await vscode.window.showTextDocument(doc)
-      vscode.window.showInformationMessage('Merge into '+setup+' in this trusted project. Restart '+choice+'. Hooks run even when the dashboard is closed.')
+      if(!['Claude','Cursor'].includes(choice)){
+        vscode.window.showInformationMessage('Merge into '+setup+' in this trusted project. Restart '+choice+'. Hooks run even when the dashboard is closed.')
+        return
+      }
+      const confirm=await vscode.window.showWarningMessage('Create '+setup+' for '+choice+' in '+target.name+'?',{modal:true,detail:'Review the preview. Hooks run local Python after the dashboard closes. Settings contain local paths. Keep them out of Git. Existing files are preserved.'},'Create hooks')
+      if(confirm!=='Create hooks'||workspace()!==target)return
+      require('node:child_process').execFile(python,['-I',path.join(base,'activity.py'),target.uri.fsPath,'--install-hooks',choice.toLowerCase()],{cwd:base,windowsHide:true},(error,stdout,stderr)=>{
+        if(error){vscode.window.showErrorMessage(stderr.trim()||'Could not create settings.');return}
+        vscode.window.showInformationMessage('Created '+setup+'. Restart '+choice+' and check Validation lab > Readiness after a real edit.')
+      })
     })
   }
   async function streams(){
@@ -79,7 +89,7 @@ function activate(context) {
     const project=quote(target.uri.fsPath)
     const commands=['codex exec --json','claude -p --verbose --output-format stream-json','cursor-agent -p --output-format stream-json']
     const lines=['# PowerShell examples for this workspace','Review the task and choose one line. Each command invokes the agent account. Use either a stream or hooks to avoid duplicate activity.','']
-    commands.forEach((cmd,i)=>lines.push('    '+cmd+" 'REPLACE WITH YOUR TASK' | "+python+' -E -s '+pathToReceiver+' '+project+' '+['codex','claude','cursor'][i]))
+    commands.forEach((cmd,i)=>lines.push('    '+cmd+" 'REPLACE WITH YOUR TASK' | & "+quote(python)+' -E -s '+pathToReceiver+' '+project+' '+['codex','claude','cursor'][i]))
     const doc=await vscode.workspace.openTextDocument({language:'markdown',content:lines.join('\n')})
     await vscode.window.showTextDocument(doc)
   }

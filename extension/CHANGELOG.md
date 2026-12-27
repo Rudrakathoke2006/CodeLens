@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.20.0
+
+- Optional MiniLM ranking of Python descriptions and new comparison view.
+- Preview and create missing Claude and Cursor hook settings.
+- Choose a local Python interpreter in user settings.
+
 ## 0.19.0
 
 - Added Python documentation search, comparison metrics and probe timeout diagnostics.

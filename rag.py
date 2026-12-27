@@ -58,6 +58,7 @@ def facts(scan):
             put(r['line'],'Route',s)
         for s in f.get('symbols',[]):
             put(s['line'],'Symbol','Declares '+s['name'])
+            if s.get('docId'):rows[-1].update(docId=s['docId'],category=s.get('category'))
             if s.get('docKeys'):rows[-1]['docKeys']=s['docKeys']
             if s.get('nested'):rows[-1]['nested']=True
         for c in f.get('calls',[]): put(c['line'],'Call',c['owner']+' calls '+c['target'])
@@ -246,6 +247,7 @@ class Assistant:
         alerts=[]
         from rank17 import lookup
         ranked=lookup(q,docs)
+        semantic=False
         descriptive=False
         if not ranked or ranked[0]['score']<.97:
             import describe19
@@ -253,9 +255,20 @@ class Assistant:
             if matches:
                 ranked=matches
                 descriptive=True
+        if mode=='minilm' and (not ranked or descriptive or ranked[0]['score']<.97):
+            import semantic20
+            if semantic20.eligible(q):
+                try:
+                    combined,notice=semantic20.search(q,docs,ranked,encoder)
+                    if notice:alerts.append(notice)
+                    if combined:ranked,semantic=combined,True
+                except Exception:
+                    alerts.append('Local semantic encoder unavailable. Using lexical evidence.')
+                    mode='local'
         if ranked:
             docs=ranked
-        for row in docs:row.pop('docKeys',None)
+        for row in docs:
+            for k in ('docKeys','docId','category'):row.pop(k,None)
         if not ranked and len(docs)>1500:
             alerts.append('Only the first 1,500 facts indexed.')
             docs=docs[:1500]
@@ -299,7 +312,7 @@ class Assistant:
                 answer='\n'.join(r['snippet'] for r in refs if r['score']==refs[0]['score']) if refs else answer
                 if len(ranked)>1 and ranked[0]['score']==ranked[1]['score']:
                     alerts.append('Multiple declarations match. Check the source paths.')
-                provider='Description search' if descriptive else 'Declaration search'
+                provider='MiniLM description search' if semantic else 'Description search' if descriptive else 'Declaration search'
             elif refs and model!='extract':
                 if model=='cloud' and (not os.getenv('CODELENS_OPENAI_KEY') or
                         options.get('approval')!=key([options['scan'],q,refs])):

@@ -1,0 +1,226 @@
+{
+  "rows": [
+    {
+      "name": "glob",
+      "path": "glob.py",
+      "line": 13,
+      "q": "Which function lists file names matching a wildcard pattern?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "glob.py",
+        13
+      ]
+    },
+    {
+      "name": "iglob",
+      "path": "glob.py",
+      "line": 31,
+      "q": "Which helper yields matching pathnames one at a time as an iterator?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "glob.py",
+        31
+      ]
+    },
+    {
+      "name": "escape",
+      "path": "glob.py",
+      "line": 239,
+      "q": "Which function protects wildcard characters so they are treated literally?",
+      "hit": false,
+      "provider": "Extractive",
+      "returned": null
+    },
+    {
+      "name": "TemporaryDirectory",
+      "path": "tempfile.py",
+      "line": 860,
+      "q": "Which class creates a temporary directory and removes it after use?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "tempfile.py",
+        860
+      ]
+    },
+    {
+      "name": "NamedTemporaryFile",
+      "path": "tempfile.py",
+      "line": 537,
+      "q": "Which function makes a temporary file with a visible name?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "tempfile.py",
+        321
+      ]
+    },
+    {
+      "name": "gettempdir",
+      "path": "tempfile.py",
+      "line": 313,
+      "q": "Where is the default directory for temporary files chosen?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "tempfile.py",
+        183
+      ]
+    },
+    {
+      "name": "PureWindowsPath",
+      "path": "pathlib.py",
+      "line": 811,
+      "q": "Which class represents Windows paths independently of the current operating system?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "pathlib.py",
+        292
+      ]
+    },
+    {
+      "name": "PosixPath",
+      "path": "pathlib.py",
+      "line": 1413,
+      "q": "Which class represents concrete filesystem paths on Unix?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "pathlib.py",
+        824
+      ]
+    },
+    {
+      "name": "Path",
+      "path": "pathlib.py",
+      "line": 824,
+      "q": "Which class chooses a filesystem path implementation according to the current platform?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "pathlib.py",
+        824
+      ]
+    },
+    {
+      "name": "is_zipfile",
+      "path": "zipfile/__init__.py",
+      "line": 222,
+      "q": "Which function checks whether a file is a valid ZIP archive?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "zipfile/__init__.py",
+        839
+      ]
+    },
+    {
+      "name": "ZipInfo",
+      "path": "zipfile/__init__.py",
+      "line": 360,
+      "q": "Which class holds metadata about one entry inside a ZIP file?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "zipfile/__init__.py",
+        1903
+      ]
+    },
+    {
+      "name": "ZipFile",
+      "path": "zipfile/__init__.py",
+      "line": 1266,
+      "q": "Which class opens a ZIP archive for writing and reading?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "zipfile/__init__.py",
+        1570
+      ]
+    },
+    {
+      "name": "DuplicateSectionError",
+      "path": "configparser.py",
+      "line": 191,
+      "q": "Which exception indicates that a configuration section was specified twice?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "configparser.py",
+        649
+      ]
+    },
+    {
+      "name": "MissingSectionHeaderError",
+      "path": "configparser.py",
+      "line": 312,
+      "q": "Which exception reports a missing configuration section header?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "configparser.py",
+        312
+      ]
+    },
+    {
+      "name": "ConfigParser",
+      "path": "configparser.py",
+      "line": 1175,
+      "q": "Which class parses configuration files with interpolated option values?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "configparser.py",
+        974
+      ]
+    },
+    {
+      "name": "PriorityQueue",
+      "path": "queue.py",
+      "line": 223,
+      "q": "Which class retrieves items in order of priority?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "queue.py",
+        223
+      ]
+    },
+    {
+      "name": "LifoQueue",
+      "path": "queue.py",
+      "line": 242,
+      "q": "Which queue class retrieves the most recently added entry first?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "queue.py",
+        242
+      ]
+    },
+    {
+      "name": "Queue",
+      "path": "queue.py",
+      "line": 28,
+      "q": "Which class implements a first in first out queue?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "queue.py",
+        223
+      ]
+    }
+  ],
+  "sources": {
+    "glob": "c9e5f9ae0752660ede63328a456f58f87c29500b31f58c1b813458b00fceb6d5",
+    "tempfile": "fb44155f430fac1923d3d7b6af1a0210edcfb580291d664e66f338491d68b62b",
+    "pathlib": "bb172ea6ff01dfe574b0dab3e1642abc38ca176a308ab1785b014408c0cbe621",
+    "zipfile/__init__": "eb37f9fb0bb23795bbb6a310530a99e5a99dff5acc78e6f2cc17fbefc8d7a311",
+    "configparser": "8d822edd41d1085e0c697f1926f3f98e5c7889b4072361ae88726464b37f6460",
+    "queue": "f6c37fc37cd7440979f7d22d40ee818fa3b714c573610c08fa52911d541193f0"
+  },
+  "python": "3.12.6"
+}

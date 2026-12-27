@@ -3,7 +3,7 @@
   "publisher": "codelens-student",
   "displayName": "CodeLens - Local Build Explorer",
   "description": "Explore code, APIs, dependency graphs and agent activity locally. Requires Python 3.12 on Windows x64.",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -62,6 +62,12 @@
           "scope": "machine",
           "default": "",
           "description": "Absolute path to the trusted cursor executable. Leave blank for discovery. Cursor also accepts the vendor CLI index.js beside node.exe."
+        },
+        "buildExplorer.pythonPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to trusted Python 3.12, including your local MiniLM environment. Reload VS Code after changing."
         }
       }
     }

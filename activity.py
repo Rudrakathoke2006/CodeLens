@@ -176,6 +176,19 @@ def config(root,host):
             hooks[key][0]['matcher']='.*'
     return {'codelens' if host=='antigravity' else 'hooks':hooks}
 
+def install_hooks(root,host):
+    if host not in ('claude','cursor'):raise ValueError('Unsupported client')
+    root=root.resolve(strict=True)
+    destination=root/FILES[host]
+    parent=destination.parent
+    if parent.is_symlink() or parent.is_junction():raise ValueError('Linked settings folder')
+    parent.mkdir(exist_ok=True)
+    if parent.resolve()!=parent:raise ValueError('Unexpected settings path')
+    content=json.dumps(config(root,host),indent=2)+'\n'
+    with destination.open('x',encoding='utf8',newline='\n') as file:
+        file.write(content)
+    return destination
+
 def simulate(root):
     for host,origin in HOSTS.items():
         sid=uuid.uuid4().hex
@@ -191,7 +204,11 @@ def simulate(root):
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve(strict=True)
     action=sys.argv[2] if len(sys.argv)>2 else 'claude'
-    if action=='--config':
+    if action=='--install-hooks':
+        try:install_hooks(root,sys.argv[3])
+        except FileExistsError:sys.exit('Settings already exist. Use the preview to merge them manually.')
+        except (ValueError,OSError) as error:sys.exit('Unable to create settings: '+str(error))
+    elif action=='--config':
         host=sys.argv[3].lower()
         print(json.dumps(config(root,host),indent=2))
     elif action in ('--pause','--resume'):

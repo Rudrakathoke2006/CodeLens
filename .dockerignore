@@ -19,3 +19,7 @@ Phase*-demo.html
 
 !baseline19.json
 !results19.json
+
+!baseline20.json
+!local20.json
+!minilm20.json
