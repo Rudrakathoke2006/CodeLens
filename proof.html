@@ -29,13 +29,13 @@
 <div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
 <script>
 (()=>{
-const audit=__HOLDOUT__,scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const search19=__SEARCH19__,audit=__HOLDOUT__,scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
 const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
 const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
 const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
-const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale','Held-out checks']
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale','Held-out checks','Description search']
 get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
 get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
 let study='',summary=null
@@ -94,6 +94,15 @@ function show(i){
    a=section('description','Docstring descriptions')
    b=section('named','Named declarations')+'<p>CPython '+safe(audit.python)+' · Six modules. Internal evaluation on previously unused examples. Direct lookups can bypass generation.</p>'
  }
+ if(i===9){
+   const compare=(key,title,note)=>{
+     const before=search19[0][key],after=search19[1][key],count=x=>x.filter(y=>y.hit).length
+     const pos=x=>x.returned?safe(x.returned.join(':')):'No selection'
+     return panel(title,'<small>First citation · exact symbol and line</small><strong>'+count(after)+' / '+after.length+'</strong>'+bar('Phase 18 · '+count(before),count(before),before.length)+bar('Phase 19 · '+count(after),count(after),after.length)+'<p>'+note+'</p>'+after.map((row,j)=>'<details class="line" style="overflow-wrap:anywhere"><summary style="cursor:pointer"><span class="chip">'+(row.hit?'Match':'Miss')+'</span> '+safe(row.name)+'</summary><p>'+safe(row.q||row.path)+'</p><p>Expected '+safe(row.path)+':'+row.line+'</p><p>Earlier · '+pos(before[j])+'</p><p>Now · '+pos(row)+' · '+safe(row.provider)+'</p></details>').join(''))
+   }
+   a=compare('fresh','New descriptions','Handwritten questions across six Python modules in one scan. Internal test, no model generation.')
+   b=compare('replay','Repeated descriptions','Documentation wording is also indexed. This measures lookup with overlapping text and overestimates performance on new wording.')
+ }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
  get('pairs').value=study
@@ -117,7 +126,7 @@ get('close').onclick=()=>dlg.close()
 dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
 get('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,audit,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,audit,search19,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()

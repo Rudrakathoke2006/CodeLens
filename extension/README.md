@@ -13,4 +13,7 @@ Running tasks or probes may consume account credit. Review changes in version co
 ## Data and limitations
 The server listens on loopback. File metadata, symbols and activity are stored locally. Local history can contain sensitive information. Avoid shared machines. No bundled hosted service or model weights. Provider tasks send prompts to the selected provider. Optional cloud answers require configuration. Local search can miss symbols and infer incorrect explanations. Review the linked code. A large initial scan may take minutes.
 
-[Project source](https://github.com/Rudrakathoke2006/CodeLens/tree/codex/phase-18) • [Report an issue](https://github.com/Rudrakathoke2006/CodeLens/issues)
+[Project source](https://github.com/Rudrakathoke2006/CodeLens/tree/codex/phase-19) • [Report an issue](https://github.com/Rudrakathoke2006/CodeLens/issues)
+
+## Description search
+New Python scans include compact word fingerprints from documentation. Treat stored history as sensitive. For best results verify each path and line. See Validation lab for measured accuracy.

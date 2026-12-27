@@ -66,6 +66,7 @@ class ClientTrace:
         self.host=host
         self.session=None
         self.pending={}
+        self.failed=False
         self.edits=[]
         self.usage=None
     def save(self,stage,key,**kwargs):
@@ -87,6 +88,8 @@ class ClientTrace:
                 self.save('SessionStart','init')
                 self.save('UserPromptSubmit','request')
             return
+        if obj.get('type')=='result' and (obj.get('is_error') or str(obj.get('subtype','')).startswith('error')):
+            self.failed=True
         if not self.session:return
         if obj.get('type')=='result':
             self.save('Stop','result')
@@ -113,6 +116,7 @@ class ClientTrace:
                 if obj.get('subtype')=='started':stage='PreToolUse'
                 elif obj.get('subtype')=='completed' and isinstance(result,dict):
                     if 'error' in result or 'failure' in result:stage='PostToolUseFailure'
+                    elif result.get('success') is False or result.get('success') is None:stage='PostToolUseFailure'
                     elif 'success' in result:stage='PostToolUse'
                     else:continue
                 else:continue

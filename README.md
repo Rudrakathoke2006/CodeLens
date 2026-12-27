@@ -1,3 +1,7 @@
+# CodeLens 0.19.0 | Local description search
+
+Start with [Phase 19](PHASE19.md). Earlier version notes follow.
+
 # CodeLens 0.18.0 | Windows x64 release candidate
 
 [Phase 18 setup and verification](PHASE18.md) · [Extension guide](extension/README.md). Earlier sections describe historical releases.

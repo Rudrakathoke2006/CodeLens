@@ -58,6 +58,7 @@ def facts(scan):
             put(r['line'],'Route',s)
         for s in f.get('symbols',[]):
             put(s['line'],'Symbol','Declares '+s['name'])
+            if s.get('docKeys'):rows[-1]['docKeys']=s['docKeys']
             if s.get('nested'):rows[-1]['nested']=True
         for c in f.get('calls',[]): put(c['line'],'Call',c['owner']+' calls '+c['target'])
         for c in f.get('reads',[]): put(c['line'],'Query',c['owner']+' references SQL table '+c['target'])
@@ -245,9 +246,17 @@ class Assistant:
         alerts=[]
         from rank17 import lookup
         ranked=lookup(q,docs)
+        descriptive=False
+        if not ranked or ranked[0]['score']<.97:
+            import describe19
+            matches=describe19.lookup(q,docs)
+            if matches:
+                ranked=matches
+                descriptive=True
         if ranked:
             docs=ranked
-        elif len(docs)>1500:
+        for row in docs:row.pop('docKeys',None)
+        if not ranked and len(docs)>1500:
             alerts.append('Only the first 1,500 facts indexed.')
             docs=docs[:1500]
         choices={}
@@ -290,7 +299,7 @@ class Assistant:
                 answer='\n'.join(r['snippet'] for r in refs if r['score']==refs[0]['score']) if refs else answer
                 if len(ranked)>1 and ranked[0]['score']==ranked[1]['score']:
                     alerts.append('Multiple declarations match. Check the source paths.')
-                provider='Declaration search'
+                provider='Description search' if descriptive else 'Declaration search'
             elif refs and model!='extract':
                 if model=='cloud' and (not os.getenv('CODELENS_OPENAI_KEY') or
                         options.get('approval')!=key([options['scan'],q,refs])):

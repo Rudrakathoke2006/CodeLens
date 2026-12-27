@@ -17,8 +17,11 @@ HERE = Path(__file__).parent
 SKIP = {".venv", "venv", "node_modules", "__pycache__", "build", "dist","vendor","target","out"}
 
 
-def analyze(source):
+def analyze(source,symbols=None):
     tree = ast.parse(source)
+    if symbols is not None:
+        import describe19
+        describe19.index(tree,symbols)
     imports, routers = {}, set()
     facts = {"python": 1}
     for node in tree.body:
@@ -90,7 +93,7 @@ def scan(root):
                 if p.suffix==".py":
                     info.update(python_detail(source,info['routes']))
                 files.append(dict(path=path,revision=revision,
-                                  facts=analyze(source) if p.suffix==".py" else {}, **info))
+                                  facts=analyze(source,info['symbols']) if p.suffix==".py" else {}, **info))
                 if len(errors)==before and len(source)<20000:
                     _parsed[cache_key]=deepcopy(files[-1])
                     if len(_parsed)>2000:_parsed.popitem(last=False)

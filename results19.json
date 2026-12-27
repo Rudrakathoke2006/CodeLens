@@ -1,0 +1,494 @@
+{
+  "fresh": [
+    {
+      "path": "base64.py",
+      "name": "b64encode",
+      "line": 51,
+      "q": "Which function turns bytes into Base64 encoded bytes?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "base64.py",
+        91
+      ]
+    },
+    {
+      "path": "base64.py",
+      "name": "urlsafe_b64decode",
+      "line": 121,
+      "q": "Which function decodes Base64 data using a URL safe alphabet?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "base64.py",
+        121
+      ]
+    },
+    {
+      "path": "base64.py",
+      "name": "b32decode",
+      "line": 253,
+      "q": "Which function decodes a Base32 encoded string?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "base64.py",
+        461
+      ]
+    },
+    {
+      "path": "heapq.py",
+      "name": "nlargest",
+      "line": 523,
+      "q": "Which function finds the biggest n elements in a collection?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "heapq.py",
+        463
+      ]
+    },
+    {
+      "path": "heapq.py",
+      "name": "nsmallest",
+      "line": 463,
+      "q": "Which function gives the n smallest values from an iterable?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "heapq.py",
+        463
+      ]
+    },
+    {
+      "path": "heapq.py",
+      "name": "merge",
+      "line": 316,
+      "q": "Which helper combines multiple sorted inputs in order?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "heapq.py",
+        316
+      ]
+    },
+    {
+      "path": "fnmatch.py",
+      "name": "filter",
+      "line": 48,
+      "q": "Which helper keeps only names matching a pattern?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "difflib.py",
+        44
+      ]
+    },
+    {
+      "path": "fnmatch.py",
+      "name": "translate",
+      "line": 74,
+      "q": "Which function converts a shell pattern into a regular expression?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "fnmatch.py",
+        74
+      ]
+    },
+    {
+      "path": "fnmatch.py",
+      "name": "fnmatchcase",
+      "line": 64,
+      "q": "Which function compares a filename to a pattern while respecting case?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "fnmatch.py",
+        64
+      ]
+    },
+    {
+      "path": "bisect.py",
+      "name": "bisect_left",
+      "line": 74,
+      "q": "Which function finds the insertion point before existing equal entries?",
+      "hit": false,
+      "provider": "Extractive",
+      "returned": null
+    },
+    {
+      "path": "bisect.py",
+      "name": "insort_right",
+      "line": 4,
+      "q": "Which function inserts a new item after other equal values in a sorted list?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "bisect.py",
+        21
+      ]
+    },
+    {
+      "path": "bisect.py",
+      "name": "bisect_right",
+      "line": 21,
+      "q": "Which function returns the insertion index to the right of identical items?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "bisect.py",
+        21
+      ]
+    },
+    {
+      "path": "difflib.py",
+      "name": "unified_diff",
+      "line": 1095,
+      "q": "Which function produces unified diff output from two sequences?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "difflib.py",
+        1095
+      ]
+    },
+    {
+      "path": "difflib.py",
+      "name": "get_close_matches",
+      "line": 666,
+      "q": "Which helper finds good enough word matches from candidate possibilities?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "difflib.py",
+        666
+      ]
+    },
+    {
+      "path": "difflib.py",
+      "name": "restore",
+      "line": 2019,
+      "q": "Which function reconstructs one of the original sequences from a delta?",
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "difflib.py",
+        2019
+      ]
+    },
+    {
+      "path": "csv.py",
+      "name": "DictReader",
+      "line": 83,
+      "q": "Which class reads CSV records as dictionaries?",
+      "hit": false,
+      "provider": "Extractive",
+      "returned": [
+        "csv.py",
+        8
+      ]
+    },
+    {
+      "path": "csv.py",
+      "name": "DictWriter",
+      "line": 137,
+      "q": "Which class writes dictionaries as CSV rows?",
+      "hit": false,
+      "provider": "Extractive",
+      "returned": [
+        "csv.py",
+        8
+      ]
+    },
+    {
+      "path": "csv.py",
+      "name": "Sniffer",
+      "line": 172,
+      "q": "Which class can infer the dialect of sample CSV data?",
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "csv.py",
+        72
+      ]
+    }
+  ],
+  "replay": [
+    {
+      "path": "calendar.py",
+      "name": "isleap",
+      "line": 141,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "calendar.py",
+        141
+      ]
+    },
+    {
+      "path": "calendar.py",
+      "name": "leapdays",
+      "line": 146,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "calendar.py",
+        146
+      ]
+    },
+    {
+      "path": "calendar.py",
+      "name": "monthrange",
+      "line": 161,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "calendar.py",
+        161
+      ]
+    },
+    {
+      "path": "calendar.py",
+      "name": "TextCalendar",
+      "line": 325,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "calendar.py",
+        325
+      ]
+    },
+    {
+      "path": "statistics.py",
+      "name": "fmean",
+      "line": 490,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "statistics.py",
+        490
+      ]
+    },
+    {
+      "path": "statistics.py",
+      "name": "geometric_mean",
+      "line": 526,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "statistics.py",
+        526
+      ]
+    },
+    {
+      "path": "statistics.py",
+      "name": "harmonic_mean",
+      "line": 545,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "statistics.py",
+        545
+      ]
+    },
+    {
+      "path": "statistics.py",
+      "name": "median_low",
+      "line": 625,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "statistics.py",
+        625
+      ]
+    },
+    {
+      "path": "textwrap.py",
+      "name": "TextWrapper",
+      "line": 17,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "textwrap.py",
+        17
+      ]
+    },
+    {
+      "path": "textwrap.py",
+      "name": "shorten",
+      "line": 398,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "textwrap.py",
+        398
+      ]
+    },
+    {
+      "path": "textwrap.py",
+      "name": "dedent",
+      "line": 419,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "textwrap.py",
+        419
+      ]
+    },
+    {
+      "path": "textwrap.py",
+      "name": "indent",
+      "line": 470,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "textwrap.py",
+        470
+      ]
+    },
+    {
+      "path": "shutil.py",
+      "name": "SameFileError",
+      "line": 70,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "shutil.py",
+        70
+      ]
+    },
+    {
+      "path": "shutil.py",
+      "name": "SpecialFileError",
+      "line": 73,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "shutil.py",
+        73
+      ]
+    },
+    {
+      "path": "shutil.py",
+      "name": "ExecError",
+      "line": 77,
+      "hit": false,
+      "provider": "Extractive",
+      "returned": null
+    },
+    {
+      "path": "shutil.py",
+      "name": "ReadError",
+      "line": 80,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "shutil.py",
+        80
+      ]
+    },
+    {
+      "path": "parse.py",
+      "name": "clear_cache",
+      "line": 94,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "parse.py",
+        94
+      ]
+    },
+    {
+      "path": "parse.py",
+      "name": "urlparse",
+      "line": 374,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "parse.py",
+        374
+      ]
+    },
+    {
+      "path": "parse.py",
+      "name": "urlsplit",
+      "line": 453,
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "parse.py",
+        374
+      ]
+    },
+    {
+      "path": "parse.py",
+      "name": "urlunparse",
+      "line": 509,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "parse.py",
+        509
+      ]
+    },
+    {
+      "path": "ipaddress.py",
+      "name": "AddressValueError",
+      "line": 20,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "ipaddress.py",
+        20
+      ]
+    },
+    {
+      "path": "ipaddress.py",
+      "name": "NetmaskValueError",
+      "line": 24,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "ipaddress.py",
+        24
+      ]
+    },
+    {
+      "path": "ipaddress.py",
+      "name": "ip_address",
+      "line": 28,
+      "hit": true,
+      "provider": "Description search",
+      "returned": [
+        "ipaddress.py",
+        28
+      ]
+    },
+    {
+      "path": "ipaddress.py",
+      "name": "ip_network",
+      "line": 57,
+      "hit": false,
+      "provider": "Description search",
+      "returned": [
+        "ipaddress.py",
+        28
+      ]
+    }
+  ],
+  "sources": {
+    "base64": "8d1f608dbf030d11d6ec4df9e4c55b73fb68cdfbd9f53a7c91684a93b55564b5",
+    "heapq": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+    "fnmatch": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+    "bisect": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999",
+    "difflib": "0c6afc23568d55b3e9ac914f9c5361e3033e778aa5b58d3cc82835fc5c638679",
+    "csv": "46004923196e98a67f87d30da64d070027c81f144f5ac91242fbfae33507dda8",
+    "calendar": "3091dbd1070a928698261699d4bc9376d005638cd2ecb5db2fa995abfd859f05",
+    "statistics": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6",
+    "textwrap": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+    "shutil": "b43720627b9901a1bcdd22bd9ca290596ecffbcfeae8521a145c113ade12ef41",
+    "urllib/parse": "b1bb83c482a4838241c40bca0092d57fd0200b3ee2411fc1d73e0751718ca6db",
+    "ipaddress": "89c1ba54b4daa5891a22ac6d19949f12c31bd2774c2b046f83707d941e77bead"
+  }
+}

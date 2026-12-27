@@ -1,4 +1,5 @@
 """Local Claude Code / Cursor Agent readiness and native event receiver."""
+import threading,re
 import argparse,json,os,shutil,subprocess,sys,tempfile,uuid
 from pathlib import Path
 from native15 import consume
@@ -35,13 +36,15 @@ def status(host,cmd):
         args=['auth','status','--json'] if host=='claude' else ['status']
         r=subprocess.run(cmd+args,capture_output=True,timeout=25)
         if host=='claude':
-            return 'ready' if json.loads(r.stdout)['loggedIn'] is True else 'signed out'
+            logged=json.loads(r.stdout)['loggedIn']
+            return 'ready' if logged is True and r.returncode==0 else 'signed out'
         s=(r.stdout+r.stderr).decode('utf8','replace').lower()
-        if any(t in s for t in ('not logged','not authenticated','login required','sign in','log in to')):return 'signed out'
+        s=re.sub(r'\x1b\[[0-9;]*m','',s)
+        if any(t in s for t in ('unauthenticated','signed out','not logged','not authenticated','login required','sign in','log in to')):return 'signed out'
         return 'ready' if r.returncode==0 and ('logged in' in s or 'authenticated' in s) else 'unknown'
     except (ValueError,KeyError,TypeError,OSError,subprocess.TimeoutExpired):return 'unknown'
 
-def invoke(host,cmd,root,prompt):
+def invoke(host,cmd,root,prompt,timeout=None):
     args=['-p',prompt,'--output-format','stream-json']
     if host=='claude':args+=['--verbose']
     if prompt.lstrip().startswith('-'):raise ValueError('Start the task with a word')
@@ -49,10 +52,20 @@ def invoke(host,cmd,root,prompt):
     if Path(cmd[0]).suffix.lower() in ('.cmd','.bat'):
         raise ValueError('Use Native Stream Setup for a shell wrapper')
     with subprocess.Popen(cmd+args,cwd=root,stdout=subprocess.PIPE,stdin=subprocess.DEVNULL) as proc:
+        expired=threading.Event()
+        def cancel():
+            if proc.poll() is None:
+                expired.set()
+                proc.kill()
+        timer=threading.Timer(timeout,cancel) if timeout else None
+        if timer:timer.start()
         try:
             stream=consume(root,proc.stdout,host)
-            return proc.wait(),stream.edits
+            code=proc.wait()
+            if expired.is_set():return 124,[]
+            return code or int(stream.failed),stream.edits
         finally:
+            if timer:timer.cancel()
             if proc.poll() is None:proc.kill()
 
 def probe(host,cmd):
@@ -64,7 +77,7 @@ def probe(host,cmd):
         previous=os.environ.get('CODELENS_DATA')
         os.environ['CODELENS_DATA']=str(folder/'records')
         try:
-            code,edits=invoke(host,cmd,root,'Create only '+name+' containing only sample = 16 with a file editor tool. Do not run commands.')
+            code,edits=invoke(host,cmd,root,'Create only '+name+' containing only sample = 16 with a file editor tool. Do not run commands.',timeout=150)
             p=root/name
             ok=p.is_file() and not p.is_symlink() and p.stat().st_size<256 and p.read_text(encoding='utf-8-sig').strip()=='sample = 16'
             return dict(host=host,exit=code,file=ok,receipt=name in edits,passed=code==0 and ok and name in edits)
@@ -86,10 +99,16 @@ def main():
     state=status(opts.host,cmd)
     print(opts.host,state,flush=True)
     if opts.action=='status':return 0 if state=='ready' else 2
-    if state!='ready':print('Resolve sign-in in the official client, then retry.');return 2
+    if state!='ready':
+        print('Resolve sign-in in the official client, then retry.')
+        return 2
     if opts.action=='probe':
         result=probe(opts.host,cmd)
         print(json.dumps(result))
+        if result['exit']==124:print('Probe timed out after 150 seconds.')
+        elif result['exit']:print('Agent reported an error. Check account access and file permissions.')
+        elif not result['file']:print('Expected file content missing. Verify the client permits this edit.')
+        elif not result['receipt']:print('File found without matching completion event. Check stream format.')
         return 0 if result['passed'] else 1
     if not opts.project or not opts.project.is_dir():p.error('Choose a trusted --project directory')
     code,changes=invoke(opts.host,cmd,opts.project.resolve(),input('Task to send to the agent > '))

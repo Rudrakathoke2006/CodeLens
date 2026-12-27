@@ -37,12 +37,14 @@ jobs:
           npm install --prefix ../vsce18 --ignore-scripts --no-fund --no-audit @vscode/vsce@4.1.1
           python package_release.py
           if ($LASTEXITCODE) { throw 'Packaging failed' }
-          Copy-Item ../CodeLens-Phase18.zip CodeLens-Phase18.zip
+          python publish19.py
+          if ($LASTEXITCODE) { throw 'Artifact verification failed' }
+          Copy-Item ../CodeLens-Phase19.zip CodeLens-Phase19.zip
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v6
         with:
           name: CodeLens-Windows
-          path: CodeLens-Phase18.zip
+          path: CodeLens-Phase19.zip
           if-no-files-found: error
   docker:
     runs-on: ubuntu-latest
