@@ -1,0 +1,312 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "b64encode",
+        "path": "base64.py",
+        "line": 51,
+        "q": "In base64.py, encode bytes using the standard Base64 alphabet.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "base64.py",
+          98
+        ]
+      },
+      {
+        "name": "b64decode",
+        "path": "base64.py",
+        "line": 65,
+        "q": "In base64.py, recover binary data from a base64 string.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "base64.py",
+          65
+        ]
+      },
+      {
+        "name": "urlsafe_b64encode",
+        "path": "base64.py",
+        "line": 112,
+        "q": "Which helper produces base64 suitable for URLs?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "base64.py",
+          51
+        ]
+      },
+      {
+        "name": "encode",
+        "path": "quopri.py",
+        "line": 44,
+        "q": "In quopri.py, encode an input stream as quoted printable.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "quopri.py",
+          44
+        ]
+      },
+      {
+        "name": "decode",
+        "path": "quopri.py",
+        "line": 114,
+        "q": "In quopri.py, decode quoted printable mail into an output file.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "quopri.py",
+          114
+        ]
+      },
+      {
+        "name": "decodestring",
+        "path": "quopri.py",
+        "line": 155,
+        "q": "Recover bytes from a quoted printable string.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "quopri.py",
+          114
+        ]
+      },
+      {
+        "name": "isleap",
+        "path": "calendar.py",
+        "line": 141,
+        "q": "Which function checks for a leap year?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "calendar.py",
+          141
+        ]
+      },
+      {
+        "name": "weekday",
+        "path": "calendar.py",
+        "line": 154,
+        "q": "In calendar.py, get the day of the week from a date.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "calendar.py",
+          261
+        ]
+      },
+      {
+        "name": "monthrange",
+        "path": "calendar.py",
+        "line": 161,
+        "q": "How many days are in a particular month?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "calendar.py",
+          154
+        ]
+      },
+      {
+        "name": "uuid4",
+        "path": "uuid.py",
+        "line": 723,
+        "q": "Generate a random UUID.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          723
+        ]
+      },
+      {
+        "name": "uuid5",
+        "path": "uuid.py",
+        "line": 727,
+        "q": "In uuid.py, generate a UUID from a namespace and SHA-1.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          727
+        ]
+      },
+      {
+        "name": "UUID",
+        "path": "uuid.py",
+        "line": 85,
+        "q": "Which class represents an immutable universal identifier?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          85
+        ]
+      }
+    ],
+    "sources": {
+      "base64": "8d1f608dbf030d11d6ec4df9e4c55b73fb68cdfbd9f53a7c91684a93b55564b5",
+      "quopri": "a1cd7f3b22033d32151209886cc855d4b71cc4c83530769f920097582339013a",
+      "calendar": "3091dbd1070a928698261699d4bc9376d005638cd2ecb5db2fa995abfd859f05",
+      "uuid": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "b64encode",
+        "path": "base64.py",
+        "line": 51,
+        "q": "In base64.py, encode bytes using the standard Base64 alphabet.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "base64.py",
+          91
+        ]
+      },
+      {
+        "name": "b64decode",
+        "path": "base64.py",
+        "line": 65,
+        "q": "In base64.py, recover binary data from a base64 string.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "base64.py",
+          98
+        ]
+      },
+      {
+        "name": "urlsafe_b64encode",
+        "path": "base64.py",
+        "line": 112,
+        "q": "Which helper produces base64 suitable for URLs?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "base64.py",
+          121
+        ]
+      },
+      {
+        "name": "encode",
+        "path": "quopri.py",
+        "line": 44,
+        "q": "In quopri.py, encode an input stream as quoted printable.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "quopri.py",
+          44
+        ]
+      },
+      {
+        "name": "decode",
+        "path": "quopri.py",
+        "line": 114,
+        "q": "In quopri.py, decode quoted printable mail into an output file.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "quopri.py",
+          114
+        ]
+      },
+      {
+        "name": "decodestring",
+        "path": "quopri.py",
+        "line": 155,
+        "q": "Recover bytes from a quoted printable string.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "quopri.py",
+          114
+        ]
+      },
+      {
+        "name": "isleap",
+        "path": "calendar.py",
+        "line": 141,
+        "q": "Which function checks for a leap year?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "calendar.py",
+          141
+        ]
+      },
+      {
+        "name": "weekday",
+        "path": "calendar.py",
+        "line": 154,
+        "q": "In calendar.py, get the day of the week from a date.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "calendar.py",
+          161
+        ]
+      },
+      {
+        "name": "monthrange",
+        "path": "calendar.py",
+        "line": 161,
+        "q": "How many days are in a particular month?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "calendar.py",
+          161
+        ]
+      },
+      {
+        "name": "uuid4",
+        "path": "uuid.py",
+        "line": 723,
+        "q": "Generate a random UUID.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          723
+        ]
+      },
+      {
+        "name": "uuid5",
+        "path": "uuid.py",
+        "line": 727,
+        "q": "In uuid.py, generate a UUID from a namespace and SHA-1.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          727
+        ]
+      },
+      {
+        "name": "UUID",
+        "path": "uuid.py",
+        "line": 85,
+        "q": "Which class represents an immutable universal identifier?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          85
+        ]
+      }
+    ],
+    "sources": {
+      "base64": "8d1f608dbf030d11d6ec4df9e4c55b73fb68cdfbd9f53a7c91684a93b55564b5",
+      "quopri": "a1cd7f3b22033d32151209886cc855d4b71cc4c83530769f920097582339013a",
+      "calendar": "3091dbd1070a928698261699d4bc9376d005638cd2ecb5db2fa995abfd859f05",
+      "uuid": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc"
+    },
+    "python": "3.12.6"
+  }
+}

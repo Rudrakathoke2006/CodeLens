@@ -246,7 +246,14 @@ class Assistant:
         docs=facts(scan)
         alerts=[]
         from rank17 import lookup
-        ranked=lookup(q,docs)
+        import scope24
+        original=q
+        q,docs,notice=scope24.scope(q,docs)
+        if notice:alerts.append(notice)
+        ranked=(scope24.action(q,docs) if original!=q else []) or scope24.conversions(q,docs)
+        if not ranked:
+            q=original
+            ranked=lookup(q,docs)
         semantic=False
         descriptive=False
         if not ranked or ranked[0]['score']<.97:
@@ -265,6 +272,7 @@ class Assistant:
                 except Exception:
                     alerts.append('Local semantic encoder unavailable. Using lexical evidence.')
                     mode='local'
+        q=original
         if ranked:
             docs=ranked
         for row in docs:
@@ -295,7 +303,7 @@ class Assistant:
             result=dict(self.cache[fingerprint])
             result.update(input=0,output=0,speed=None)
         else:
-            try: refs=compress(ranked,limit) if ranked else retrieve(db,docs,q,mode,namespace,limit)
+            try: refs=[] if not docs else compress(ranked,limit) if ranked else retrieve(db,docs,q,mode,namespace,limit)
             except Exception:
                 if mode=='local':raise
                 alerts.append('Embedding failed. Built-in search used.')

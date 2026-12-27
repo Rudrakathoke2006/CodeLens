@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.24.0
+
+- Scope questions to one file and resolve ordered conversions.
+- Connect Agent can sign in and verify an edit in a temporary workspace.
+
 ## 0.23.0
 
 - Separate hook configuration from historical receipts in the sidebar.

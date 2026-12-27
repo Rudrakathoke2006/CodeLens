@@ -1,3 +1,7 @@
+# Phase 24 - Windows x64
+
+[Installation, test results and agent setup](PHASE24.md). Open Phase24-demo.html in the ZIP for the offline dashboard. Marketplace listing and authenticated provider edits remain unverified.
+
 # CodeLens 0.23.0 | Search and agent diagnostics
 
 [Phase 23 guide](PHASE23.md). Previous releases follow.

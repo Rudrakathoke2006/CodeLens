@@ -1,0 +1,506 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "open",
+        "path": "gzip.py",
+        "line": 28,
+        "q": "In gzip.py, open a compressed file for reading or writing.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "gzip.py",
+          28
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "gzip.py",
+        "line": 602,
+        "q": "In gzip.py, turn raw bytes into compressed data in memory.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "gzip.py",
+          602
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "gzip.py",
+        "line": 620,
+        "q": "In gzip.py, restore the original bytes from compressed input.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "gzip.py",
+          602
+        ]
+      },
+      {
+        "name": "GzipFile",
+        "path": "gzip.py",
+        "line": 139,
+        "q": "Which class simulates a normal file backed by gzip data?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "gzip.py",
+          139
+        ]
+      },
+      {
+        "name": "open",
+        "path": "bz2.py",
+        "line": 271,
+        "q": "In bz2.py, get a file handle for compressed data.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "bz2.py",
+          313
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "bz2.py",
+        "line": 313,
+        "q": "In bz2.py, compress a block of bytes in one operation.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "bz2.py",
+          313
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "bz2.py",
+        "line": 324,
+        "q": "In bz2.py, decode compressed bytes in memory.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "bz2.py",
+          271
+        ]
+      },
+      {
+        "name": "BZ2File",
+        "path": "bz2.py",
+        "line": 26,
+        "q": "Which class represents a bzip2 compressed file?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "open",
+        "path": "lzma.py",
+        "line": 271,
+        "q": "In lzma.py, create a compressed file stream.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "lzma.py",
+          319
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "lzma.py",
+        "line": 319,
+        "q": "In lzma.py, compress a bytes object.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "lzma.py",
+          271
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "lzma.py",
+        "line": 331,
+        "q": "In lzma.py, expand compressed data into bytes.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "lzma.py",
+          319
+        ]
+      },
+      {
+        "name": "LZMAFile",
+        "path": "lzma.py",
+        "line": 38,
+        "q": "Which class provides a file interface to XZ compressed data?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "rgb_to_hsv",
+        "path": "colorsys.py",
+        "line": 125,
+        "q": "Convert red green blue components into hue saturation and value.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          738
+        ]
+      },
+      {
+        "name": "hsv_to_rgb",
+        "path": "colorsys.py",
+        "line": 145,
+        "q": "Convert hue saturation and value into red green blue components.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          738
+        ]
+      },
+      {
+        "name": "rgb_to_hls",
+        "path": "colorsys.py",
+        "line": 75,
+        "q": "Convert RGB components into hue lightness and saturation.",
+        "hit": false,
+        "provider": "Extractive",
+        "returned": [
+          "statistics.py",
+          333
+        ]
+      },
+      {
+        "name": "hls_to_rgb",
+        "path": "colorsys.py",
+        "line": 99,
+        "q": "Convert hue lightness saturation to RGB.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "colorsys.py",
+          40
+        ]
+      },
+      {
+        "name": "median",
+        "path": "statistics.py",
+        "line": 601,
+        "q": "Find the middle value of ordered numeric data.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          601
+        ]
+      },
+      {
+        "name": "mode",
+        "path": "statistics.py",
+        "line": 738,
+        "q": "Which function finds the most common element?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          738
+        ]
+      },
+      {
+        "name": "variance",
+        "path": "statistics.py",
+        "line": 874,
+        "q": "Calculate the sample variance of numeric observations.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          874
+        ]
+      },
+      {
+        "name": "stdev",
+        "path": "statistics.py",
+        "line": 959,
+        "q": "Calculate sample standard deviation.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "statistics.py",
+          1258
+        ]
+      }
+    ],
+    "sources": {
+      "gzip": "31e7275c5c20d1b414063c28088b68e7a3e657af60c9c23435bf92e77a1fd1e5",
+      "bz2": "76ab3252924e71e859d7d90e8d3db13b6554975cfcac0fdadced4de7f8779330",
+      "lzma": "58fb9d2fdc8a8af7b25e218f17ea3b51bdfa53bdf40f440ab33c605974ca5c2e",
+      "colorsys": "65e3dfbf7bad61d4d7d7731a69dd7e75a347fd350d91327a51010a94e6fd2f1d",
+      "statistics": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "open",
+        "path": "gzip.py",
+        "line": 28,
+        "q": "In gzip.py, open a compressed file for reading or writing.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "gzip.py",
+          28
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "gzip.py",
+        "line": 602,
+        "q": "In gzip.py, turn raw bytes into compressed data in memory.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "gzip.py",
+          139
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "gzip.py",
+        "line": 620,
+        "q": "In gzip.py, restore the original bytes from compressed input.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "gzip.py",
+          139
+        ]
+      },
+      {
+        "name": "GzipFile",
+        "path": "gzip.py",
+        "line": 139,
+        "q": "Which class simulates a normal file backed by gzip data?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "gzip.py",
+          139
+        ]
+      },
+      {
+        "name": "open",
+        "path": "bz2.py",
+        "line": 271,
+        "q": "In bz2.py, get a file handle for compressed data.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "bz2.py",
+        "line": 313,
+        "q": "In bz2.py, compress a block of bytes in one operation.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "bz2.py",
+          313
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "bz2.py",
+        "line": 324,
+        "q": "In bz2.py, decode compressed bytes in memory.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "BZ2File",
+        "path": "bz2.py",
+        "line": 26,
+        "q": "Which class represents a bzip2 compressed file?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "open",
+        "path": "lzma.py",
+        "line": 271,
+        "q": "In lzma.py, create a compressed file stream.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "lzma.py",
+          319
+        ]
+      },
+      {
+        "name": "compress",
+        "path": "lzma.py",
+        "line": 319,
+        "q": "In lzma.py, compress a bytes object.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "lzma.py",
+          319
+        ]
+      },
+      {
+        "name": "decompress",
+        "path": "lzma.py",
+        "line": 331,
+        "q": "In lzma.py, expand compressed data into bytes.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "lzma.py",
+          319
+        ]
+      },
+      {
+        "name": "LZMAFile",
+        "path": "lzma.py",
+        "line": 38,
+        "q": "Which class provides a file interface to XZ compressed data?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "bz2.py",
+          26
+        ]
+      },
+      {
+        "name": "rgb_to_hsv",
+        "path": "colorsys.py",
+        "line": 125,
+        "q": "Convert red green blue components into hue saturation and value.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "colorsys.py",
+          145
+        ]
+      },
+      {
+        "name": "hsv_to_rgb",
+        "path": "colorsys.py",
+        "line": 145,
+        "q": "Convert hue saturation and value into red green blue components.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "colorsys.py",
+          145
+        ]
+      },
+      {
+        "name": "rgb_to_hls",
+        "path": "colorsys.py",
+        "line": 75,
+        "q": "Convert RGB components into hue lightness and saturation.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "colorsys.py",
+          145
+        ]
+      },
+      {
+        "name": "hls_to_rgb",
+        "path": "colorsys.py",
+        "line": 99,
+        "q": "Convert hue lightness saturation to RGB.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "colorsys.py",
+          145
+        ]
+      },
+      {
+        "name": "median",
+        "path": "statistics.py",
+        "line": 601,
+        "q": "Find the middle value of ordered numeric data.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "statistics.py",
+          601
+        ]
+      },
+      {
+        "name": "mode",
+        "path": "statistics.py",
+        "line": 738,
+        "q": "Which function finds the most common element?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "statistics.py",
+          738
+        ]
+      },
+      {
+        "name": "variance",
+        "path": "statistics.py",
+        "line": 874,
+        "q": "Calculate the sample variance of numeric observations.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "statistics.py",
+          874
+        ]
+      },
+      {
+        "name": "stdev",
+        "path": "statistics.py",
+        "line": 959,
+        "q": "Calculate sample standard deviation.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "statistics.py",
+          874
+        ]
+      }
+    ],
+    "sources": {
+      "gzip": "31e7275c5c20d1b414063c28088b68e7a3e657af60c9c23435bf92e77a1fd1e5",
+      "bz2": "76ab3252924e71e859d7d90e8d3db13b6554975cfcac0fdadced4de7f8779330",
+      "lzma": "58fb9d2fdc8a8af7b25e218f17ea3b51bdfa53bdf40f440ab33c605974ca5c2e",
+      "colorsys": "65e3dfbf7bad61d4d7d7731a69dd7e75a347fd350d91327a51010a94e6fd2f1d",
+      "statistics": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6"
+    },
+    "python": "3.12.6"
+  }
+}

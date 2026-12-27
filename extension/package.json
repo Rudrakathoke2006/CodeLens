@@ -3,7 +3,7 @@
   "publisher": "codelens-student",
   "displayName": "CodeLens - Local Build Explorer",
   "description": "Explore code, APIs, dependency graphs and agent activity locally. Requires Python 3.12 on Windows x64.",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "engines": {
     "vscode": "^1.85.0"
   },

@@ -88,7 +88,7 @@ def probe(host,cmd):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('host',choices=['claude','cursor'])
-    p.add_argument('action',choices=['status','login','probe','run','editor'],nargs='?',default='status')
+    p.add_argument('action',choices=['status','login','probe','login-probe','run','editor'],nargs='?',default='status')
     p.add_argument('--project',type=Path)
     p.add_argument('--client',type=Path)
     opts=p.parse_args()
@@ -98,15 +98,16 @@ def main():
         return verify21.monitor(opts.project,opts.host)
     cmd=configured_client(opts.host,opts.client) if opts.client else client(opts.host)
     if not cmd:print('Install the official agent CLI or check its absolute executable path in CodeLens settings.');return 2
-    if opts.action=='login':
-        return subprocess.call(cmd+(['auth','login'] if opts.host=='claude' else ['login']))
+    if opts.action in ('login','login-probe'):
+        code=subprocess.call(cmd+(['auth','login'] if opts.host=='claude' else ['login']))
+    if opts.action in ('login','login-probe') and (code or opts.action=='login'):return code
     state=status(opts.host,cmd)
     print(opts.host,state,flush=True)
     if opts.action=='status':return 0 if state=='ready' else 2
     if state!='ready':
         print('Resolve sign-in in the official client, then retry.')
         return 2
-    if opts.action=='probe':
+    if opts.action in ('probe','login-probe'):
         result=probe(opts.host,cmd)
         print(json.dumps(result))
         if result['exit']==124:print('Probe timed out after 150 seconds.')
