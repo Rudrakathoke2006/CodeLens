@@ -1,0 +1,508 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "RotatingFileHandler",
+        "path": "logging/handlers.py",
+        "line": 119,
+        "q": "Which class rolls over the log file when it gets too large?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "logging/handlers.py",
+          454
+        ]
+      },
+      {
+        "name": "TimedRotatingFileHandler",
+        "path": "logging/handlers.py",
+        "line": 205,
+        "q": "Which class rotates log files at regular time intervals?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/handlers.py",
+          205
+        ]
+      },
+      {
+        "name": "SMTPHandler",
+        "path": "logging/handlers.py",
+        "line": 1016,
+        "q": "Which handler class emails logging records?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/handlers.py",
+          1016
+        ]
+      },
+      {
+        "name": "QueueHandler",
+        "path": "logging/handlers.py",
+        "line": 1427,
+        "q": "Which class forwards logging events to a queue?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/handlers.py",
+          1427
+        ]
+      },
+      {
+        "name": "SimpleHTTPRequestHandler",
+        "path": "http/server.py",
+        "line": 646,
+        "q": "Which class serves local files in response to HTTP requests?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "http/server.py",
+          646
+        ]
+      },
+      {
+        "name": "ThreadingHTTPServer",
+        "path": "http/server.py",
+        "line": 142,
+        "q": "Which server class handles HTTP connections with threads?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "http/server.py",
+          142
+        ]
+      },
+      {
+        "name": "CGIHTTPRequestHandler",
+        "path": "http/server.py",
+        "line": 979,
+        "q": "Which class can execute CGI scripts while serving web requests?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "http/server.py",
+          996
+        ]
+      },
+      {
+        "name": "Future",
+        "path": "concurrent/futures/_base.py",
+        "line": 325,
+        "q": "Which class represents a computation that has yet to finish?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          325
+        ]
+      },
+      {
+        "name": "as_completed",
+        "path": "concurrent/futures/_base.py",
+        "line": 199,
+        "q": "Which function yields futures in completion order?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          177
+        ]
+      },
+      {
+        "name": "wait",
+        "path": "concurrent/futures/_base.py",
+        "line": 263,
+        "q": "Which function blocks until a set of futures finishes?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          177
+        ]
+      },
+      {
+        "name": "closing",
+        "path": "contextlib.py",
+        "line": 338,
+        "q": "Which class closes a resource on leaving a with block?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          338
+        ]
+      },
+      {
+        "name": "suppress",
+        "path": "contextlib.py",
+        "line": 429,
+        "q": "Which class ignores selected exceptions inside a context manager?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          429
+        ]
+      },
+      {
+        "name": "redirect_stdout",
+        "path": "contextlib.py",
+        "line": 407,
+        "q": "Which class sends standard output to another stream?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          407
+        ]
+      },
+      {
+        "name": "ExitStack",
+        "path": "contextlib.py",
+        "line": 553,
+        "q": "Which class manages a variable number of context managers?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          141
+        ]
+      },
+      {
+        "name": "BytesParser",
+        "path": "email/parser.py",
+        "line": 75,
+        "q": "Which class parses email messages from binary input?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "email/parser.py",
+          77
+        ]
+      },
+      {
+        "name": "HeaderParser",
+        "path": "email/parser.py",
+        "line": 67,
+        "q": "Which class parses just the headers of a text email?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "http/server.py",
+          146
+        ]
+      },
+      {
+        "name": "BytesHeaderParser",
+        "path": "email/parser.py",
+        "line": 122,
+        "q": "Which class reads only the headers of a binary email?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "email/parser.py",
+          77
+        ]
+      },
+      {
+        "name": "Counter",
+        "path": "collections/__init__.py",
+        "line": 544,
+        "q": "Which class tallies repeated occurrences of elements?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "collections/__init__.py",
+          634
+        ]
+      },
+      {
+        "name": "ChainMap",
+        "path": "collections/__init__.py",
+        "line": 985,
+        "q": "Which class groups several dictionaries into one view?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "collections/__init__.py",
+          985
+        ]
+      },
+      {
+        "name": "namedtuple",
+        "path": "collections/__init__.py",
+        "line": 355,
+        "q": "Which function creates a tuple subclass with named fields?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "collections/__init__.py",
+          355
+        ]
+      }
+    ],
+    "sources": {
+      "logging/handlers": "898d5a38cbf79d70ea677294047245126c66dd98d91b15b4150300db47193992",
+      "http/server": "6ef28116c245a8e5e7f2d57f17607b7df706fd86110cf1c5a2b8416151b41248",
+      "concurrent/futures/_base": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+      "contextlib": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "email/parser": "88890ea9994c55ff7d6c1fd570fece2785f51ed407ee95df4aff946e250bcd66",
+      "collections/__init__": "0af967cd58036507b3d0fbc33b7a996c61dbb52a94b0b738c8bef12cd4cc7dd4"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "RotatingFileHandler",
+        "path": "logging/handlers.py",
+        "line": 119,
+        "q": "Which class rolls over the log file when it gets too large?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/handlers.py",
+          124
+        ]
+      },
+      {
+        "name": "TimedRotatingFileHandler",
+        "path": "logging/handlers.py",
+        "line": 205,
+        "q": "Which class rotates log files at regular time intervals?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/handlers.py",
+          45
+        ]
+      },
+      {
+        "name": "SMTPHandler",
+        "path": "logging/handlers.py",
+        "line": 1016,
+        "q": "Which handler class emails logging records?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/handlers.py",
+          1016
+        ]
+      },
+      {
+        "name": "QueueHandler",
+        "path": "logging/handlers.py",
+        "line": 1427,
+        "q": "Which class forwards logging events to a queue?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/handlers.py",
+          1427
+        ]
+      },
+      {
+        "name": "SimpleHTTPRequestHandler",
+        "path": "http/server.py",
+        "line": 646,
+        "q": "Which class serves local files in response to HTTP requests?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "http/server.py",
+          646
+        ]
+      },
+      {
+        "name": "ThreadingHTTPServer",
+        "path": "http/server.py",
+        "line": 142,
+        "q": "Which server class handles HTTP connections with threads?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "http/server.py",
+          142
+        ]
+      },
+      {
+        "name": "CGIHTTPRequestHandler",
+        "path": "http/server.py",
+        "line": 979,
+        "q": "Which class can execute CGI scripts while serving web requests?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "http/server.py",
+          979
+        ]
+      },
+      {
+        "name": "Future",
+        "path": "concurrent/futures/_base.py",
+        "line": 325,
+        "q": "Which class represents a computation that has yet to finish?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          325
+        ]
+      },
+      {
+        "name": "as_completed",
+        "path": "concurrent/futures/_base.py",
+        "line": 199,
+        "q": "Which function yields futures in completion order?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          177
+        ]
+      },
+      {
+        "name": "wait",
+        "path": "concurrent/futures/_base.py",
+        "line": 263,
+        "q": "Which function blocks until a set of futures finishes?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "concurrent/futures/_base.py",
+          199
+        ]
+      },
+      {
+        "name": "closing",
+        "path": "contextlib.py",
+        "line": 338,
+        "q": "Which class closes a resource on leaving a with block?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          338
+        ]
+      },
+      {
+        "name": "suppress",
+        "path": "contextlib.py",
+        "line": 429,
+        "q": "Which class ignores selected exceptions inside a context manager?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          573
+        ]
+      },
+      {
+        "name": "redirect_stdout",
+        "path": "contextlib.py",
+        "line": 407,
+        "q": "Which class sends standard output to another stream?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          389
+        ]
+      },
+      {
+        "name": "ExitStack",
+        "path": "contextlib.py",
+        "line": 553,
+        "q": "Which class manages a variable number of context managers?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          17
+        ]
+      },
+      {
+        "name": "BytesParser",
+        "path": "email/parser.py",
+        "line": 75,
+        "q": "Which class parses email messages from binary input?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "email/parser.py",
+          77
+        ]
+      },
+      {
+        "name": "HeaderParser",
+        "path": "email/parser.py",
+        "line": 67,
+        "q": "Which class parses just the headers of a text email?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "email/parser.py",
+          67
+        ]
+      },
+      {
+        "name": "BytesHeaderParser",
+        "path": "email/parser.py",
+        "line": 122,
+        "q": "Which class reads only the headers of a binary email?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "email/parser.py",
+          77
+        ]
+      },
+      {
+        "name": "Counter",
+        "path": "collections/__init__.py",
+        "line": 544,
+        "q": "Which class tallies repeated occurrences of elements?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "collections/__init__.py",
+          634
+        ]
+      },
+      {
+        "name": "ChainMap",
+        "path": "collections/__init__.py",
+        "line": 985,
+        "q": "Which class groups several dictionaries into one view?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "collections/__init__.py",
+          68
+        ]
+      },
+      {
+        "name": "namedtuple",
+        "path": "collections/__init__.py",
+        "line": 355,
+        "q": "Which function creates a tuple subclass with named fields?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "collections/__init__.py",
+          355
+        ]
+      }
+    ],
+    "sources": {
+      "logging/handlers": "898d5a38cbf79d70ea677294047245126c66dd98d91b15b4150300db47193992",
+      "http/server": "6ef28116c245a8e5e7f2d57f17607b7df706fd86110cf1c5a2b8416151b41248",
+      "concurrent/futures/_base": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+      "contextlib": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "email/parser": "88890ea9994c55ff7d6c1fd570fece2785f51ed407ee95df4aff946e250bcd66",
+      "collections/__init__": "0af967cd58036507b3d0fbc33b7a996c61dbb52a94b0b738c8bef12cd4cc7dd4"
+    },
+    "python": "3.12.6"
+  }
+}

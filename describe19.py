@@ -5,7 +5,7 @@ from collections import Counter
 STOP=set('the and for are but from with which what where when does this that into about how can you will who fits description declaration function class method helper define defines return returns given using used them these those its via has have your our each should would could their any all some then than there find gets gives'.split())
 
 def terms(text):
-    text=re.sub(r'([a-z0-9])([A-Z])',r'\1 \2',text)
+    text=semantic20.identifier(text)
     text=re.sub(r'\b([A-Za-z]+)(\d+)([A-Za-z]+)\b',r'\1\2 \3',text)
     for word in re.findall(r'[a-z0-9]+',text.lower()):
         if len(word)<2 or word in STOP:continue
@@ -24,8 +24,8 @@ def index(tree,symbols):
         item=by_line.get((node.name,node.lineno))
         if item is None:continue
         doc=ast.get_docstring(node,clean=False) or ''
-        item['docId']=semantic20.record(node.name,doc)
         item['category']='class' if isinstance(node,ast.ClassDef) else 'function'
+        item['docId']=semantic20.record(node.name,doc,item['category'])
         if doc:item['docKeys']=list(dict.fromkeys(terms(doc[:450])))[:40]
 
 def lookup(q,docs):
@@ -51,10 +51,8 @@ def lookup(q,docs):
         coverage=sum(weights[t] for t in sorted(hits))/total
         if coverage<.26 or len(hits)<2 and coverage<.48:continue
         # Reward rare matches, short evidence and informative identifier words.
-        score=coverage*(.8+.2*len(hits)/len(words))+.12*len(names & hits)/max(1,len(names))
-        if re.search(r'\bclass\b',q,re.I) and row.get('category')=='function':score*=.55
-        if re.search(r'\bfunction\b',q,re.I) and row.get('category')=='class':score*=.65
-        if row.get('nested'):score*=.94
+        score=coverage*(.8+.2*len(hits)/len(words))+.25*len(names & hits)/max(1,len(names))
+        score*=semantic20.preference(q,row)
         ranked.append(dict(row,score=round(score,5)))
     ranked.sort(key=lambda r:(-r['score'],r['path'],r['line']))
     return ranked[:6]

@@ -12,9 +12,23 @@ def remember(cache,k,v):
     cache.move_to_end(k)
     if len(cache)>LIMIT:cache.popitem(last=False)
 
-def record(name,doc):
-    label=re.sub(r'([a-z0-9])([A-Z])',r'\1 \2',name.replace('_',' '))
-    text=label+' . '+(' '.join(doc[:450].split()))
+def identifier(name):
+    return re.sub(r'([A-Z]+)([A-Z][a-z])',r'\1 \2',re.sub(r'([a-z0-9])([A-Z])',r'\1 \2',name.replace('_',' ')))
+
+def preference(q,row):
+    # Explicit type words refer to the expected kind of declaration.
+    s=q.lower()
+    kind=row.get('category')
+    score=1.
+    if re.search(r'\b(class|exception)\b',s) and kind=='function':score*=.35
+    if re.search(r'\b(function|method)\b',s) and kind=='class':score*=.45
+    if row.get('nested') and 'method' not in s:score*=.76
+    if row['text'][9:].startswith('_') and 'private' not in s:score*=.78
+    return score
+
+def record(name,doc,kind=''):
+    label=identifier(name)
+    text=kind+' '+label+' . '+(' '.join(doc[:280].split()))
     key=hashlib.sha256(text.encode('utf8','replace')).hexdigest()
     with lock:remember(texts,key,text)
     return key
@@ -47,7 +61,6 @@ def search(q,docs,lexical,encoder):
     for row in rows:
         sim=float(query @ pool[row['docId']])
         if sim<.24:continue
-        score=.78*sim+.22*scores.get((row['path'],row['line']),0)
-        if row.get('nested'):score*=.95
+        score=.65*sim*preference(q,row)+.35*scores.get((row['path'],row['line']),0)
         ranks.append(dict(row,score=round(score,5)))
     return sorted(ranks,key=lambda r:(-r['score'],r['path'],r['line']))[:6],None

@@ -101,7 +101,8 @@ function activate(context) {
     const choice = await vscode.window.showQuickPick([
       {label:'$(pulse) Check connection',action:'status',detail:'Check CLI availability and account status'},
       {label:'$(key) Sign in',action:'login',detail:'Use the official client login'},
-      {label:'$(beaker) Verify an edit',action:'probe',detail:'Temporary project - consumes agent allowance'},
+      {label:'$(eye) Verify an IDE edit',action:'editor',detail:'Watch a new file and hook receipt without a separate CLI login'},
+      {label:'$(beaker) Verify a CLI edit',action:'probe',detail:'Temporary project - consumes agent allowance'},
       {label:'$(play) Run a tracked task',action:'run',detail:'May edit the open project and consume agent allowance'}
     ],{title:host+' - '+project.name})
     if (!choice || workspace()!==project) return

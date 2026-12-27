@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.21.0
+
+- Verify an IDE edit using a new hook receipt and a matching file.
+- Adjust semantic ranking for declaration types and identifier acronyms.
+
 ## 0.20.0
 
 - Optional MiniLM ranking of Python descriptions and new comparison view.

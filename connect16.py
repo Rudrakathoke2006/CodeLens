@@ -88,10 +88,14 @@ def probe(host,cmd):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('host',choices=['claude','cursor'])
-    p.add_argument('action',choices=['status','login','probe','run'],nargs='?',default='status')
+    p.add_argument('action',choices=['status','login','probe','run','editor'],nargs='?',default='status')
     p.add_argument('--project',type=Path)
     p.add_argument('--client',type=Path)
     opts=p.parse_args()
+    if opts.action=='editor':
+        if not opts.project or not opts.project.is_dir():p.error('Choose a trusted --project directory')
+        import verify21
+        return verify21.monitor(opts.project,opts.host)
     cmd=configured_client(opts.host,opts.client) if opts.client else client(opts.host)
     if not cmd:print('Install the official agent CLI or check its absolute executable path in CodeLens settings.');return 2
     if opts.action=='login':
