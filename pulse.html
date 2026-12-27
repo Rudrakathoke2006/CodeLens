@@ -1,0 +1,123 @@
+<dialog id="pulse12" aria-label="Agent pulse">
+<style>
+#pulse12{background:radial-gradient(ellipse at top right,#174655,transparent 55%),#0c1629;border:1px solid #33506a;color:#eaf2ff;padding:26px;border-radius:24px;width:min(1130px,96vw);max-height:93vh;overflow:auto;box-shadow:0 30px 90px #06132788;font:14px/1.55 'Segoe UI',sans-serif;text-align:left}
+#pulse12::backdrop{background:#091326bf;backdrop-filter:blur(6px)}
+#pulse12 *{box-sizing:border-box;overflow-wrap:anywhere}
+#pulse12 h2,#pulse12 h3{color:white;margin:6px 0 12px;font:700 27px/1.2 'Segoe UI';letter-spacing:-.5px}
+#pulse12 h3{font-size:17px}
+#pulse12 small{font:bold 11px 'Segoe UI';letter-spacing:1.4px;color:#79e8cf;text-transform:uppercase}
+#pulse12 p{color:#acc0dc;margin:9px 0}
+#pulse12 select,#pulse12 button{background:#1b2c46;color:white;border:1px solid #3b516f;padding:9px 14px;border-radius:10px;cursor:pointer;font:600 14px 'Segoe UI';margin:3px;height:auto;width:auto;max-width:100%}
+#pulse12 button:hover,#pulse12 .active{background:#75e5ca;color:#112d34}
+#pulse12 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+#pulse12 .box{background:#14233bee;border:1px solid #2e4360;padding:16px;border-radius:15px;min-width:0}
+#pulse12 strong{display:block;font-size:23px;color:white}
+#pulse12 .pair{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+#pulse12 .row{display:grid;grid-template-columns:105px 1fr 1.2fr;gap:12px;border-top:1px solid #30435d;padding:12px 0;align-items:center}
+#pulse12 .tag{color:#97b5ff;font-weight:600}
+#pulse12 .bar{background:#2a405b;border-radius:6px;height:8px;overflow:hidden;margin:7px 0 12px}
+#pulse12 .bar div{background:linear-gradient(90deg,#8198ff,#67e3cb);height:100%}
+#pulse12 pre{white-space:pre-wrap;color:inherit;font:inherit}
+@media(max-width:760px){#pulse12 .pair,#pulse12 .row{grid-template-columns:1fr}#pulse12{padding:14px}#pulse12 .row{gap:4px}}
+</style>
+<button id="pClose" style="float:right" aria-label="Close agent pulse">✕</button>
+<small>CodeLens &nbsp; / &nbsp; Agent intelligence</small>
+<h2>Agent pulse</h2>
+<p id="pStatus" role="status"></p>
+<div id="pStats" class="cards"></div>
+<div id="pNav"></div>
+<div class="pair"><div class="box"><select id="pHost" aria-label="Event source"></select><div id="pMain"></div></div>
+<div class="box"><small>Shared workspace</small><div id="pSide"></div><button id="pCopy">Export brief ↓</button></div></div>
+<script>
+(()=>{
+ const el=id=>document.getElementById('p'+id),dlg=document.getElementById('pulse12')
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const tabs=['Timeline','Decisions','Collaboration','Token usage','Context brief']
+ let page=0,brief='',last='',online=true
+ const count=n=>n==null?'Unknown':n.toLocaleString()
+ const unique=a=>[...new Set(a)]
+ function render(force=false){
+   if(!dlg.open||!data)return
+   const {events:all,usage:u,paused,rows}=data,scan=rows.at(-1)
+   if(!u||!scan)return
+   const mode=location.protocol==='file:'?'Saved snapshot':!online?'Disconnected · last known data':paused?'Capture paused':'Live · local'
+   el('Status').textContent=mode+'   /   '+data.project+'   /   Scan '+scan.id+'   /   '+all.length+' recent events'+(all.some(e=>e.simulation)?'   /   Demo events are simulated':'')
+   const signature=JSON.stringify([scan.id,all[0]?.id,paused,u])
+   if(!force&&signature===last)return
+   last=signature
+   const hosts=unique(all.map(e=>e.origin)),host=el('Host').value
+   if(JSON.stringify([...el('Host').options].slice(1).map(x=>x.value))!==JSON.stringify(hosts)){
+     el('Host').replaceChildren(new Option('All sources',''),...hosts.map(x=>new Option(x,x)))
+     el('Host').value=hosts.includes(host)?host:''
+   }
+   el('Host').hidden=page===3
+   const events=all.filter(e=>!el('Host').value||e.origin===el('Host').value)
+   const files=scan.files,paths=unique(events.map(e=>e.path).filter(Boolean))
+   const routes=files.flatMap(f=>f.routes),tables=files.flatMap(f=>f.tables||[])
+   el('Stats').innerHTML=[['Sources',hosts.length],['Linked events',all.filter(x=>x.turn).length],['Reported tokens',count(u.total)],['Month estimate',count(u.projected)]].map(([l,v])=>'<div class="box"><small>'+l+'</small><strong>'+v+'</strong></div>').join('')
+   el('Side').innerHTML='<h3>'+files.length+' files · '+routes.length+' routes · '+tables.length+' tables</h3>'+hosts.map(h=>{
+      const n=all.filter(e=>e.origin===h).length
+      return esc(h)+' · '+n+'<div class="bar"><div style="width:'+100*n/all.length+'%"></div></div>'
+   }).join('')+'<p>Latest scan and project-wide event share. Open Overview for the full map.</p>'
+   const compressed=new Map()
+   for(const e of events){
+     const key=[e.origin,e.stage,e.tool,e.path,e.choice,e.reason].filter(Boolean).join(' · ')
+     compressed.set(key,(compressed.get(key)||0)+1)
+   }
+   const items=[...compressed].slice(0,12)
+   brief=['Project '+data.project+' · scan '+scan.id,'Architecture · '+files.length+' files, '+routes.length+' routes, '+tables.length+' tables',
+     'Recent events '+events.length+' → '+items.length+' grouped lines (max 12, newest groups first)',...items.map(([k,n])=>n+' × '+k)].join('\n')
+   let html=''
+   if(page===0){
+     html='<p>Newest first · UTC · Prompt links use the same source and session. They do not prove authorship.</p>'+events.map(e=>{
+       const f=files.find(x=>x.path===e.path)
+       return '<div class="row"><div>#'+e.id+' · '+e.stamp.slice(-8)+'<br><span class="tag">'+esc(e.origin)+'</span></div><div>'+esc(e.stage)+' '+esc(e.tool)+'<br>'+esc(e.session||'No session')+'</div><div>'+esc(e.path||'—')+(e.turn?'<br>↳ Prompt #'+e.turn:'')+(f?'<br>'+f.routes.length+' routes · '+f.symbols.length+' symbols':'')+'</div></div>'
+     }).join('')
+   }else if(page===1){
+     html='<p>Reported choices come from structured receipts. Local inferences describe code signals only.</p>'
+     for(const e of events.filter(e=>e.choice))html+='<div class="row"><small>Reported</small><b>'+esc(e.choice)+' · '+esc(e.reason)+'</b>'+esc(e.origin)+' #'+e.id+(e.turn?' · prompt #'+e.turn:'')+'</div>'
+     for(const f of files.filter(f=>!el('Host').value||paths.includes(f.path)).slice(0,150)){
+       const hints=[f.routes.length?'HTTP endpoint':'',f.tables?.length?'Relational schema':'',...(f.imports||[]).filter(i=>['psycopg','redis','sqlite3','fastapi'].includes(i.name)).map(i=>i.name)].filter(Boolean)
+       if(hints.length)html+='<div class="row"><small>Inferred</small><b>'+esc(unique(hints).join(', '))+'</b>'+esc(f.path)+'</div>'
+     }
+   }else if(page===2){
+     html='<p>Shared paths show overlap, including reads and attempted operations. They cannot establish a handoff.</p>'
+     for(const path of paths){
+       const entries=all.filter(e=>e.path===path)
+       html+='<div class="row"><b>'+esc(path)+'</b><span class="tag">'+esc(unique(entries.map(e=>e.origin)).join(' ↔ '))+'</span>'+entries.length+' events · '+entries.filter(x=>x.stage==='PostToolUseFailure').length+' failures</div>'
+     }
+     if(!paths.length)html+='Waiting for a scoped source path.'
+   }else if(page===3){
+     html='<h3>'+u.month+' · UTC month</h3><p>All sources · Reported input and output only. Excludes demos. Projection = reported total × days in month ÷ calendar day '+u.days+'. Partial coverage can skew this estimate.</p>'
+     for(const g of u.groups)html+='<div class="row">'+esc(g.origin)+'<b>'+esc(g.model)+' · '+g.reports+' receipts</b>'+count(g.incoming)+' in · '+count(g.outgoing)+' out</div>'
+     if(!u.groups.length)html+='No usage receipts. Subscription balance is unknown.'
+   }else html='<small>Local summary · no model required</small><pre>'+esc(brief)+'</pre><button id="pSummarize">Summarize locally</button><pre role="status" id="pResult"></pre>'
+   el('Main').innerHTML=html+(!events.length&&page===0?'<p>Waiting for activity. Connect a hook or run the labeled demo.</p>':'')
+ }
+ el('Nav').innerHTML=tabs.map((x,i)=>'<button data-n="'+i+'">'+x+'</button>').join('')
+ function select(n){page=n;[...el('Nav').children].forEach((b,i)=>b.classList.toggle('active',i===n));render(true)}
+ el('Nav').onclick=e=>{if(e.target.dataset.n!==undefined)select(+e.target.dataset.n)}
+ el('Host').onchange=()=>render(true)
+ el('Main').onclick=async e=>{
+   if(e.target.id!=='pSummarize')return
+   const result=el('Result')
+   e.target.disabled=true
+   result.textContent='Checking local model…'
+   try{
+     if(location.protocol==='file:')throw Error()
+     const response=await fetch('/pulse-summary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:brief.slice(0,1600)})})
+     const value=await response.json()
+     if(!value.summary)throw Error()
+     result.textContent='Model inference · verify against events\n'+value.summary
+   }catch{result.textContent='Local inference unavailable. The grouped brief above remains available offline.'}
+   finally{e.target.disabled=false}
+ }
+ el('Close').onclick=()=>dlg.close()
+ el('Copy').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));a.download='agent-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ window.addEventListener('pulse-open',()=>{dlg.showModal();select(0)})
+ window.addEventListener('pulse-sync',()=>{online=true;render()})
+ window.addEventListener('pulse-off',()=>{online=false;render()})
+})()
+</script>
+</dialog>
+

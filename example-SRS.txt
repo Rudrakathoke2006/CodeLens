@@ -1,0 +1,66 @@
+SOFTWARE REQUIREMENTS SPECIFICATION · DRAFT
+demo / scan 1
+
+1. User brief
+Users must view account balances. Users must transfer money. Require login. Support 10,000 concurrent users. Keep responses fast. Use Python and FastAPI.
+
+2. Requirement register
+
+R01 | Functional | Accounts | Must
+Users must view account history
+Source: Users must view account balances
+Test plan: Compare the returned record with the expected owner and value.
+Evidence candidates: Accounts.java:5 GET /balances, Accounts.java:4 Accounts, Accounts.java:5 balance, account.py:9 GET /accounts/{id}, account.py:10 account, schema.sql:5 accounts
+
+R02 | Functional | Payments | Must
+Users must transfer money
+Source: Users must transfer money
+Test plan: Check success, rejection and duplicate submissions.
+Evidence candidates: Ledger.kt:2 Ledger, gateway.ts:4 POST /transfers, payments.py:22 POST /payments, payments.py:8 Payment, payments.py:23 create_payment, payments.py:26 book_transfer, schema.sql:10 transfers
+
+R03 | Functional | Identity | Must
+Require login
+Source: Require login
+Test plan: Test an allowed identity and a rejected identity.
+Evidence candidates: payments.py:15 verify_user, payments.py:22 Dependency on /payments
+
+R04 | Quality | Capacity | Should
+Support 10,000 concurrent users
+Source: Support 10,000 concurrent users
+Test plan: State concurrency, duration and acceptable errors.
+Evidence candidates: None
+
+R05 | Quality | Performance | Should
+Keep responses fast
+Source: Keep responses fast
+Test plan: Measure a percentile under a named workload.
+Evidence candidates: None
+Review: Replace vague terms with a measurable condition.
+Review: Give a percentile and a time target with units.
+
+R06 | Constraint | Integrations | Should
+Use Python and FastAPI
+Source: Use Python and FastAPI
+Test plan: Confirm the target runtime, deployment and versions.
+Evidence candidates: account.py:1 Python file, account.py:2 fastapi, payments.py:1 Python file, payments.py:2 fastapi
+
+3. Validation
+4 of 6 in-scope items linked. Matching code does not prove behavior.
+What downtime can users tolerate?
+What happens when the same payment is submitted twice?
+
+4. Suggested raw priorities
+R01 · Database / Relational modeling +30
+R02 · Database / Relational modeling +30
+R02 · Architecture / Local transactions +30
+R04 · Language / Concurrency tooling +20
+Database Relational modeling 100, Setup simplicity 20, Concurrent writes 30, Flexible documents 10
+Language Rapid iteration 35, Static checking 30, Deployment simplicity 20, Concurrency tooling 35
+Framework API contracts 45, Admin tooling 10, Minimal setup 25, Customization 20
+Architecture Operational simplicity 40, Background jobs 20, Independent releases 20, Local transactions 50
+
+5. Changes since baseline
+R01 Edited Users must view account balances → Users must view account history Accounts.java, account.py, schema.sql
+
+6. Acceptance
+Owner and approval date: pending. Run the listed tests and document outcomes before sign-off.

@@ -1,0 +1,12 @@
+**
+!*.py
+!*.html
+!*.css
+!*.js
+!requirements.txt
+!knowledge.json
+!validation.json
+!demo/
+!demo/**
+Phase*-demo.html
+**/__pycache__

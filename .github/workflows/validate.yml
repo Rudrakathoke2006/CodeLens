@@ -1,0 +1,51 @@
+name: CodeLens verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements.txt
+      - if: runner.os == 'Windows'
+        run: python -m pip install --target vendor -r requirements.txt
+      - run: npm ci --prefix studio
+      - run: npm --prefix studio run build
+      - run: python -m unittest -q
+      - run: node --test test_reason.cjs test_study.cjs test_requirements.js test_sidebar.cjs test_ranking.js
+      - run: python validate13.py --files 100 --output platform-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: platform-results.json
+      - if: runner.os == 'Windows'
+        run: |
+          python -m pip install playwright
+          python check_validation.py
+          if ($LASTEXITCODE) { throw 'Browser checks failed' }
+          python package_release.py
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodeLens-Windows
+          path: ../CodeLens-Phase14.zip
+          if-no-files-found: error
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out && sudo chown 65532:65532 out
+      - run: docker compose run --build --rm snapshot
+      - run: test -s out/report.html && grep -q 'Validation lab' out/report.html
+

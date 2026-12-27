@@ -1,0 +1,10 @@
+.history/
+__pycache__/
+*.sqlite
+node_modules/
+.models/
+.browser/
+out/
+*.vsix
+Phase*-demo.html
+.env*

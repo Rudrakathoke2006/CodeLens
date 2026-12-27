@@ -1,0 +1,76 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const re=require('./requirements-engine')
+const catalog=require('./knowledge.json')
+const db=()=>JSON.stringify(catalog)
+const assess=(s,files=[])=>re.evaluate(re.extract(s),files,catalog)
+const files=[{path:'bank.py',language:'Python',revision:'v1',routes:[{url:'/payments',method:'POST',line:8}],imports:[{name:'psycopg',line:2}],symbols:[]}]
+test('split clauses and retain numeric punctuation',()=>{
+ const a=re.extract('View accounts and send emails. Support 10,000 concurrent users; Uptime 99.9% per month.')
+ assert.equal(a.length,4)
+ assert.deepEqual(a.map(x=>x.topic),['Accounts','Messaging','Capacity','Availability'])
+ assert.ok(a[2].source.includes('10,000'))
+ assert.equal(re.issues(a[3]).length,0)
+})
+test('mixed types, duplicate cleanup and review fallback',()=>{
+ const a=re.extract('Login. LOGIN. p95 under 250 ms. Use Python. Update widgets.')
+ assert.deepEqual(a.map(r=>r.kind),['Functional','Quality','Constraint','Review'])
+ assert.equal(re.issues(a[1]).length,0)
+})
+test('modal priorities',()=>assert.deepEqual(re.extract('Users must login. May export. Avoid Java. Send email.').map(x=>x.priority),['Must','Could','Excluded','Should']))
+test('ambiguous throughput',()=>assert.ok(assess('Support 10000 users').rows[0].questions.length))
+test('gap prompts are separate',()=>{
+ const a=assess('Send payments.')
+ assert.ok(a.gaps.some(g=>g.includes('twice')))
+ assert.equal(a.rows.length,1)
+})
+test('hard prohibition stays in scope, no evidence inferred',()=>{
+ const a=assess('Must not allow payments.',files)
+ assert.equal(a.active.length,1)
+ assert.equal(a.linked,0)
+ assert.equal(a.reasons.length,0)
+})
+test('no links for latency and excluded requirements ignored',()=>{
+ const a=assess('Create payments. Keep p95 below 200 ms. Avoid Java.',files)
+ assert.equal(a.coverage,50)
+ assert.equal(a.active[0].links[0].line,8)
+})
+test('no denominator',()=>assert.equal(assess('Avoid Python.').coverage,null))
+test('imports and source type',()=>{
+ const a=assess('Use PostgreSQL. Use Python.',files)
+ assert.equal(a.linked,2)
+ assert.equal(a.rows[0].links[0].line,2)
+})
+test('runtime collision and contradiction',()=>{
+ assert.ok(assess('Use Go and FastAPI.').warnings.length)
+ assert.equal(assess('Use Python and FastAPI.').warnings.length,0)
+ assert.ok(assess('Use Python. Avoid Python.').warnings.length)
+})
+test('weight cap, relative boosts, immutable catalog',()=>{
+ const before=db()
+ assert.equal(assess('Must make payments. Must refund payments. Must view accounts.').weights.Database[0],100)
+ assert.equal(assess('May view accounts.').weights.Database[0],50)
+ assert.equal(db(),before)
+})
+test('stable identity and retained edits',()=>{
+ const a=re.extract('Login. View accounts.')
+ a[1].priority='Could'
+ const b=re.extract('View accounts. Email alerts.',a)
+ assert.equal(b[0].id,'R02')
+ assert.equal(b[0].priority,'Could')
+ assert.equal(b[1].id,'R03')
+})
+test('impact on text, files and scope',()=>{
+ const before=assess('Make payments.',files)
+ const after=assess('Make payments.',[{...files[0],revision:'v2'}])
+ assert.equal(re.impact(before,after)[0].status,'Evidence changed')
+ after.rows[0].priority='Must'
+ assert.equal(re.impact(before,after)[0].status,'Edited')
+ assert.equal(re.impact(before,assess(''))[0].status,'Removed')
+ assert.equal(re.impact(assess(''),before)[0].status,'Added')
+})
+test('SRS records evidence, assumptions and pending signoff',()=>{
+ const a=assess('Make payments.',files)
+ const s=re.report('Demo',3,'Make payments.',a,[])
+ for(const word of ['R01','bank.py:8','pending','DRAFT','scan 3','Test plan'])assert.ok(s.includes(word))
+})

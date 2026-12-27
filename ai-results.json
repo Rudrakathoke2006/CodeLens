@@ -1,0 +1,60 @@
+{
+  "generation": [
+    {
+      "ms": 1043,
+      "input": 56,
+      "output": 13,
+      "flags": true,
+      "text": "The endpoint declared in the code is `/balances`."
+    },
+    {
+      "ms": 2434,
+      "input": 57,
+      "output": 40,
+      "flags": true,
+      "text": "The source file that declares the account.py file is:\n\n```python\naccount.py\n```\n\nThis file is located in the `account` directory of the Python project."
+    },
+    {
+      "ms": 3613,
+      "input": 57,
+      "output": 64,
+      "flags": true,
+      "text": "[E1] account.py declares GET /balances\nList the file and route.\n```python\nimport os\nimport requests\n\ndef get_balances():\n    # Get the account's balance\n    account_balance = requests.get(f\"https://api.balances.com/v"
+    }
+  ],
+  "model": "SmolLM2 CPU",
+  "tokens": [
+    499,
+    15
+  ],
+  "retrieval": [
+    {
+      "query": "Where is PostgreSQL used?",
+      "expected": "account.py",
+      "hit": true,
+      "engine": "Extractive",
+      "output": 64
+    },
+    {
+      "query": "Which SQL tables exist?",
+      "expected": "schema.sql",
+      "hit": true,
+      "engine": "Extractive",
+      "output": 64
+    },
+    {
+      "query": "Where is create_payment?",
+      "expected": "payments.py",
+      "hit": true,
+      "engine": "Extractive",
+      "output": 64
+    },
+    {
+      "query": "Which endpoint handles /balances?",
+      "expected": "Accounts.java",
+      "hit": true,
+      "engine": "Extractive",
+      "output": 64
+    }
+  ]
+}

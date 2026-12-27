@@ -1,0 +1,11 @@
+services:
+  snapshot:
+    build: .
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./out:/out
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

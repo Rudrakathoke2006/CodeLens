@@ -1,0 +1,106 @@
+{
+  "local": {
+    "actual": "local",
+    "alerts": [],
+    "times": [
+      18.8,
+      6.41,
+      6.41
+    ],
+    "median": 6.41,
+    "answer": "Imports psycopg PostgreSQL database driver [E1]",
+    "hit_at_3": 1.0,
+    "cases": [
+      {
+        "question": "Where is PostgreSQL used?",
+        "expected": "account.py",
+        "actual": "local",
+        "top3": [
+          "account.py"
+        ]
+      },
+      {
+        "question": "Which SQL tables exist?",
+        "expected": "schema.sql",
+        "actual": "local",
+        "top3": [
+          "schema.sql",
+          "payments.py",
+          "schema.sql"
+        ]
+      },
+      {
+        "question": "Where is create_payment?",
+        "expected": "payments.py",
+        "actual": "local",
+        "top3": [
+          "payments.py",
+          "payments.py",
+          "payments.py"
+        ]
+      },
+      {
+        "question": "Which endpoint handles /balances?",
+        "expected": "Accounts.java",
+        "actual": "local",
+        "top3": [
+          "Accounts.java",
+          "Accounts.java",
+          "gateway.ts"
+        ]
+      }
+    ]
+  },
+  "minilm": {
+    "actual": "minilm",
+    "alerts": [],
+    "times": [
+      19418.54,
+      44.37,
+      39.13
+    ],
+    "median": 44.37,
+    "answer": "Imports psycopg PostgreSQL database driver [E1]",
+    "hit_at_3": 1.0,
+    "cases": [
+      {
+        "question": "Where is PostgreSQL used?",
+        "expected": "account.py",
+        "actual": "minilm",
+        "top3": [
+          "account.py"
+        ]
+      },
+      {
+        "question": "Which SQL tables exist?",
+        "expected": "schema.sql",
+        "actual": "minilm",
+        "top3": [
+          "schema.sql",
+          "schema.sql",
+          "payments.py"
+        ]
+      },
+      {
+        "question": "Where is create_payment?",
+        "expected": "payments.py",
+        "actual": "minilm",
+        "top3": [
+          "payments.py",
+          "payments.py",
+          "payments.py"
+        ]
+      },
+      {
+        "question": "Which endpoint handles /balances?",
+        "expected": "Accounts.java",
+        "actual": "minilm",
+        "top3": [
+          "Accounts.java",
+          "Accounts.java",
+          "gateway.ts"
+        ]
+      }
+    ]
+  }
+}

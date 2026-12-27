@@ -1,0 +1,148 @@
+<dialog id="viva" aria-label="Study studio">
+<style>
+#viva{width:min(1080px,96vw);padding:0;border:0;border-radius:24px;background:#f4f6fb;color:#192544;max-height:94vh;overflow:auto;font:15px/1.55 'Segoe UI',sans-serif;box-shadow:0 30px 100px #030a2555;text-align:left}
+#viva::backdrop{background:#070e26bf;backdrop-filter:blur(6px)}
+#viva *{box-sizing:border-box;overflow-wrap:anywhere}
+#viva .mast{background:radial-gradient(ellipse at top right,#584cc5,transparent 60%),#192348;color:white;padding:24px 32px}
+#viva h2,#viva h3{font:700 30px/1.25 'Segoe UI',sans-serif;color:inherit;margin:6px 0 14px;letter-spacing:-.7px}
+#viva h3{font-size:22px}
+#viva small{font:bold 11px 'Segoe UI';letter-spacing:1.6px;color:#6251c5;text-transform:uppercase}
+#viva .mast small{color:#8cefd2}
+#viva button,#viva select,#viva textarea,#viva input[type=text]{display:inline-block;padding:10px 14px;background:white;color:#273257;font:600 14px 'Segoe UI',sans-serif;border:1px solid #dce1ef;border-radius:11px;width:auto;height:auto;margin:3px;cursor:pointer;white-space:normal}
+#viva button:hover,#viva button:focus-visible{border-color:#6453dc;box-shadow:0 0 0 2px #a6a1ff60}
+#viva button.on{color:white;background:#594acb;border-color:#594acb}
+#viva .mast button{float:right;background:#ffffff15;color:white;border-color:#ffffff44}
+#viva .deck{padding:18px 26px 26px}
+#viva .split{display:grid;grid-template-columns:1fr 270px;gap:18px;margin-top:18px}
+#viva .paper{background:white;border:1px solid #dfe4ef;border-radius:17px;padding:23px;min-width:0}
+#viva .note{background:#eff2ff;color:#394876;border-radius:12px;padding:14px;margin:14px 0}
+#viva .mint{background:#dcf9ef;color:#145b4e}
+#viva p{color:#475777;font-size:15px;margin:12px 0}
+#viva textarea,#viva input[type=text]{display:block;width:98%;font-weight:400;cursor:text}
+#viva label{display:block;padding:7px;color:#38476b}
+#viva input[type=checkbox]{width:auto;margin-right:9px}
+#viva progress{width:100%;accent-color:#594acb;height:10px}
+#viva .numbers{display:flex;gap:24px;flex-wrap:wrap;color:#d8dafa;font-size:13px}
+#viva b{color:inherit}
+#viva .numbers b{font-size:22px;color:white;margin-right:5px}
+#viva .wide{display:block;width:100%;text-align:left;margin:8px 0}
+@media(max-width:740px){#viva .split{grid-template-columns:1fr}#viva .deck,#viva .paper,#viva .mast{padding:14px}#viva .numbers{gap:10px}}
+</style>
+<div class="mast"><button id="vClose" aria-label="Close study studio">✕</button><button id="vExport">Export viva report ↓</button>
+<small>CodeLens &nbsp; / &nbsp; Study studio</small><h2>Know your build.</h2><div id="vStats" class="numbers"></div></div>
+<div class="deck"><div id="vNav"></div><div class="split"><div class="paper" id="vBody"></div><div class="paper" id="vSide"></div></div><p id="vSave" role="status"></p></div>
+<script>
+(()=>{
+ const $v=id=>document.getElementById('v'+id), dlg=document.getElementById('viva')
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const modes=['My path','Walkthrough','Quiz','Viva','Compare','Explain','Progress']
+ let cards,state,project,key,mode,c,round,notes,stamp,storeOK,trade
+ const body=$v('Body'),side=$v('Side')
+ const at=x=>esc(x.path)+' · line '+x.line
+ const btn=(text,action,style='')=>'<button class="'+style+'" data-go="'+action+'">'+esc(text)+'</button>'
+ const ordered=()=>Study.path(cards,state.quiz)
+ function save(){
+   try{localStorage.setItem(key,JSON.stringify(state));storeOK=true}catch{storeOK=false}
+   $v('Save').textContent=storeOK?'Saved in this browser for this address. Export before changing ports. Written answers stay in this session.':'Storage unavailable. Export your report before leaving.'
+ }
+ function header(){
+   const a=Study.stats(cards,state.quiz)
+   $v('Stats').innerHTML=[[a.score===null?'—':a.score+'%','quiz accuracy'],[a.seen+'/'+cards.length,'cards tried'],[a.gaps,'gaps'],[a.due,'due now']].map(([v,l])=>'<span><b>'+v+'</b>'+l+'</span>').join('')
+   $v('Nav').innerHTML=modes.map((m,i)=>btn(m,'mode'+i,mode===i?'on':'')).join('')
+   side.innerHTML='<small>Session guide</small><h3>'+esc(project)+'</h3>Scan '+esc(stamp)+'<p>Practice coverage</p><progress aria-label="Practice coverage" value="'+a.seen+'" max="'+Math.max(cards.length,1)+'"></progress><p>'+a.ok+' correct in '+a.n+' quiz attempts.</p><div class="note mint"><b>Next review</b><br>'+(!a.seen?'Try your first question.':new Date(Math.min(...cards.filter(x=>state.quiz[x.id]).map(x=>state.quiz[x.id].due))).toLocaleString())+'</div><p>Missed cards return in 10 minutes. Correct answers extend the review interval.</p><p>Viva and explanation ratings are self-assessed separately.</p>'
+ }
+ function render(){
+   header()
+   if(!cards.length){body.textContent='No supported evidence yet. Scan a source file and reopen Study studio.';return}
+   const a=state.quiz[c.id], loc=at(c), question=c.question+' in '+loc+'?'
+   const title='<small>'+esc(c.topic)+' · '+loc+'</small><h3>'+esc(c.fact)+'</h3>'
+   if(mode===0){
+     body.innerHTML='<small>Personal learning path</small><h3>What to study next</h3><p>Due reviews come first, followed by unseen evidence and upcoming practice. Select a step to inspect its source.</p>'+ordered().slice(0,5).map((x,i)=>btn((i+1)+'   /   '+(state.quiz[x.id]?(state.quiz[x.id].due<=Date.now()?'Review':'Practice'):'New')+'   ·   '+x.topic+'   ·   '+x.path+' #'+x.line,'pick'+i,'wide')).join('')+btn('Start practice →','start','on')
+   }else if(mode===1){
+     body.innerHTML=title+'<div class="note">1 &nbsp; Open '+loc+'</div><p>2 &nbsp; '+esc(c.why)+'</p><p>3 &nbsp; Predict what might break if this changed. Check the callers and tests before editing.</p>'+btn('Test this step','mode2','on')+btn('Explain it','mode5')+btn('Next source →','next')
+   }else if(mode===2){
+     const opts=[...new Set(cards.filter(x=>x.topic===c.topic&&x.fact!==c.fact).map(x=>x.fact))].slice(0,3)
+     const recall=a?.streak>=1||!opts.length
+     opts.splice(Math.floor(Math.random()*(opts.length+1)),0,c.fact)
+     body.innerHTML='<small>'+(recall?'Recall · type the exact answer':'Recognition · choose one')+'</small><h3>'+question+'</h3><p>Use the scanned spelling, including the HTTP method for endpoints.</p><div id="vChoices">'+(recall?'<input type="text" aria-label="Your answer" id="vAnswer" maxlength="500">'+btn('Check answer','check','on'):opts.map((x,i)=>btn(x,'answer'+i,'wide')).join(''))+'</div>'
+     $v('Choices').onclick=e=>{
+       const action=e.target.dataset.go||''
+       if(!action.startsWith('answer')&&action!=='check')return
+       const value=recall?$v('Answer').value.trim():opts[Number(action.slice(6))]
+       if(!value)return
+       const ok=value===c.fact
+       state.quiz[c.id]=Study.record(a,ok)
+       save();header()
+       $v('Choices').innerHTML='<div role="status" class="note '+(ok?'mint':'')+'"><b>'+(ok?'Correct':'Review this')+' · '+esc(c.fact)+'</b><br>'+esc(c.why)+'</div>'+btn('Next question →','practice','on')+btn('Walk through','mode1')
+     }
+   }else if(mode===3||mode===5){
+     const viva=mode===3
+     const prompts=['What role does this play in the architecture? Trace a concrete input and output.','What failure could occur here? How would you reproduce and detect it?','What alternative would you consider at 10× demand? Defend the trade-off with a measurement.']
+     body.innerHTML=title+'<small>'+(viva?'Mock interview · '+(round+1)+' / 3':'Explain your code')+'</small><h3>'+(viva?prompts[round]:'Explain this to a new teammate. What does it do, why is it here and how would you verify it?')+'</h3><textarea id="vText" aria-label="Written explanation" rows="5" placeholder="Write your answer before revealing the rubric…"></textarea>'+btn('Review answer','rubric','on')+'<div id="vReview" role="status"></div>'
+   }else if(mode===4){
+     const t=Study.comparisons[trade]
+     body.innerHTML='<small>Design trade-offs · scenario '+(trade+1)+' / 5</small><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div id="vTrade">'+(Math.random()<.5?[1,2]:[2,1]).map(n=>btn(t[n+1],'trade'+n)).join('')+'</div><p>Practice scenario. This does not establish why your project chose a technology.</p>'
+   }else{
+     body.innerHTML='<small>Knowledge gaps</small><h3>Accuracy by topic</h3>'+[...new Set(cards.map(x=>x.topic))].map(topic=>{
+       const s=Study.stats(cards.filter(x=>x.topic===topic),state.quiz)
+       return '<p><b>'+topic+'</b> · '+(s.score===null?'Untried':s.score+'%')+' · '+s.gaps+' gaps · '+s.seen+'/'+s.total+' tried</p><progress aria-label="'+topic+'" max="100" value="'+(s.score||0)+'"></progress>'
+     }).join('')+'<p>Quiz accuracy = correct attempts ÷ attempts. A gap means the last answer was incorrect. Untried cards are unknown.</p>'+btn('Practice gaps','gap','on')+'<p>Recent self-ratings out of three &nbsp; '+state.ratings.slice(-6).map(r=>esc(r.kind)+' '+r.score).join(' · ')+'</p>'
+   }
+ }
+ dlg.onclick=e=>{
+   const g=e.target.dataset.go
+   if(!g)return
+   if(g.startsWith('mode')){mode=+g.slice(4);round=0;if(mode===4)trade=c.trade}
+   else if(g.startsWith('pick')){c=ordered()[+g.slice(4)];mode=1}
+   else if(g==='next'){c=cards[(cards.indexOf(c)+1)%cards.length]}
+   else if(['practice','start','gap'].includes(g)){
+     const list=ordered()
+     c=(g==='gap'?list.find(x=>state.quiz[x.id]?.streak===0):g==='practice'?list.find(x=>x!==c):null)||list[0]
+     mode=2
+   }else if(g.startsWith('trade')){
+     $v('Trade').innerHTML='<div class="note">'+(g==='trade1'?'Correct. ':'Consider '+Study.comparisons[trade][2]+'. ')+Study.comparisons[trade][4]+'</div>'+btn('Next scenario','scenario')
+     return
+   }else if(g==='scenario'){trade=(trade+1)%5}
+   else if(g==='rubric'){
+     if(!$v('Text').value.trim()){$v('Review').textContent='Write an answer first.';return}
+     e.target.disabled=true
+     $v('Text').readOnly=true
+     $v('Review').innerHTML='<div class="note">'+esc(c.why)+'</div>Check only what you covered.'+['Cited specific source evidence','Explained a mechanism or trade-off','Described a test or measurement'].map(x=>'<label><input type="checkbox">'+x+'</label>').join('')+btn('Save self-rating','rate','on')
+     return
+   }else if(g==='rate'){
+     const score=$v('Review').querySelectorAll(':checked').length
+     const r={kind:modes[mode],score,source:c.path+' #'+c.line}
+     state.ratings.push(r);state.ratings=state.ratings.slice(-100)
+     notes.push([r.source,body.querySelectorAll('h3')[1].textContent,$v('Text').value,score+'/3'].join('\n'))
+     save()
+     $v('Review').innerHTML='<div class="note">Self-rating '+score+'/3 · '+(score<3?'Revisit missing criteria.':'Try defending your answer aloud.')+'</div>'+btn(mode===3&&round<2?'Next round':'Finish','advance','on')
+     return
+   }else if(g==='advance'){if(mode!==3||++round===3)mode=6}
+   else return
+   render();dlg.scrollTop=0
+ }
+ $v('Close').onclick=()=>dlg.close()
+ $v('Export').onclick=()=>{
+   const s=Study.stats(cards,state.quiz)
+   const lines=['CodeLens | Viva preparation',project+' · scan '+stamp,new Date().toISOString(),
+     'Quiz accuracy '+(s.score===null?'ungraded':s.score+'%')+' ('+s.ok+'/'+s.n+') · '+s.seen+'/'+cards.length+' cards tried',
+     'Due '+s.due+' · Gaps '+s.gaps,'','Review plan and interview questions',
+     ...ordered().map(x=>{const q=state.quiz[x.id];return [q?(q.streak?'Practice':'Gap')+' · due '+new Date(q.due).toISOString():'New',x.question+' in '+x.path+' line '+x.line+'?',x.fact+' — '+x.why,''].join('\n')}),
+     'Comparison exercises',...Study.comparisons.map(t=>t[1]+' '+t[2]+'. '+t[4]),
+     'Self-ratings',...state.ratings.map(r=>r.source+' '+r.kind+' '+r.score+'/3'),'Written answers from this session',...notes]
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='viva-preparation.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+ let memory={}
+ window.addEventListener('viva-open',()=>{
+   const scan=data?.rows?.at(-1)
+   cards=Study.deck(scan?.files||[]);project=data?.project||'Workspace';stamp=scan?.id||'—'
+   key='codelens-study-v1:'+project
+   try{state=memory[key]||JSON.parse(localStorage.getItem(key))}catch{state=memory[key]}
+   if(!state?.quiz||!Array.isArray(state.ratings))state={quiz:{},ratings:[]}
+   memory[key]=state
+   notes=[];mode=round=trade=0;c=ordered()[0];save();render();dlg.showModal()
+ })
+})()
+</script>
+</dialog>

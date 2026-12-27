@@ -1,0 +1,90 @@
+<dialog id="proof" aria-label="Validation lab">
+<style>
+#proof{background:#f3f6fb;color:#1a2942;width:min(1090px,96vw);max-height:93vh;overflow:auto;border-radius:24px;border:0;padding:0;box-shadow:0 35px 90px #08183870;text-align:left;font:14px/1.55 "Segoe UI",sans-serif}
+#proof::backdrop{background:#0c1c39bb;backdrop-filter:blur(6px)}
+#proof *{box-sizing:border-box;overflow-wrap:anywhere}
+#proof .hero{background:radial-gradient(ellipse at top right,#1d726d,transparent 60%),#112343;padding:24px 30px;color:white}
+#proof h2,#proof h3{font:700 29px/1.2 "Segoe UI";letter-spacing:-.6px;color:inherit;margin:6px 0 12px}
+#proof h3{font-size:19px}
+#proof small{font:bold 11px "Segoe UI";letter-spacing:1.4px;text-transform:uppercase;color:#57698d}
+#proof .hero small{color:#83efd4}
+#proof button,#proof textarea{background:white;border:1px solid #ccd9e9;color:#233657;border-radius:10px;padding:10px 13px;margin:3px;font:600 14px "Segoe UI";width:auto;height:auto;cursor:pointer}
+#proof textarea{display:block;width:96%;font:14px monospace;cursor:text}
+#proof button:hover,#proof button.chosen{color:white;background:#2d56ba}
+#proof .hero button{float:right;background:#ffffff1c;color:white;border-color:#ffffff55}
+#proof .pad{padding:22px}
+#proof .deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+#proof .paper{padding:18px;background:white;border:1px solid #dbe4ee;border-radius:16px;min-width:0}
+#proof strong{font-size:26px;display:block;margin:4px 0;color:#102d4a}
+#proof .pair{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:16px 0}
+#proof .strip{height:14px;background:#edf1f9;border-radius:6px;overflow:hidden;margin:7px 0 18px}
+#proof .strip div{height:100%;background:linear-gradient(90deg,#365cca,#24b0aa)}
+#proof .muted{color:#546584}
+#proof .alert{background:#fff1d8;color:#7f4c11;border-radius:12px;padding:14px;margin:10px 0}
+#proof .line{border-bottom:1px solid #dfe6ef;padding:9px 0}
+#proof .chip{display:inline-block;color:#076253;background:#dcf8ef;border-radius:8px;padding:4px 9px;font-weight:600}
+@media(max-width:700px){#proof .pair{grid-template-columns:1fr}#proof .pad{padding:12px}#proof .hero button{float:none}}
+</style>
+<div class="hero"><button id="v13close" aria-label="Close validation lab">✕</button><button id="v13export">Download data ↓</button><small>CodeLens / Release evidence</small><h2>Validation lab</h2><div id="v13stamp"></div></div>
+<div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
+<script>
+(()=>{
+const r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
+const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
+const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
+const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness']
+get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
+get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
+let study='',summary=null
+function show(i){
+ get('tabs').innerHTML=tabs.map((t,k)=>'<button data-index="'+k+'" class="'+(i===k?'chosen':'')+'">'+t+'</button>').join('')
+ let a,b
+ if(i===0){
+ a=panel('Scan duration',r.scan.times.map((v,k)=>bar('Trial '+(k+1)+' · '+v+' ms',v,Math.max(...r.scan.times))).join('')+'<p class="muted">The same generated files were scanned three times. Startup and filesystem caching may affect the results.</p>')
+ b=panel('Write contention','<span class="chip">'+r.writes.writers+' concurrent writers</span><p>'+r.writes.duplicates+' duplicates suppressed in '+r.writes.ms+' ms. Verified joined activity and telemetry counts.</p><h3>Recovery drill</h3>Temporary backup restored · schema '+r.recovery+'<p>Event count and SQLite integrity checked.</p><div class="alert">Synthetic results apply to this run only.</div>')
+ }else if(i===1){
+ a=panel('Design expectations',rows(r.rank,x=>safe(x.group+' · '+x.priority)+' → <b>'+safe(x.actual.join(', '))+'</b> '+(x.pass?'✓':'Expected '+safe(x.expected))))
+ b=panel('Interpretation','One priority receives weight 70. Each other priority receives 10. Required capabilities exclude incompatible options.<p>Matches measure agreement with the predefined catalog scenarios. Independent expert ratings are still needed.</p>')
+ }else if(i===2){
+ a=panel('Citation and evidence checks','<p>Phase 13 missed one unsupported technology claim. The current gate checks new vocabulary as well as citations.</p>'+rows(r.claims,x=>safe(x.text)+'<br><b>'+(x.expected===x.accepted?'Expected result':x.accepted?'Missed unsupported claim':'False alarm')+'</b>'))
+ b=panel('Local inference', (r.generation?'<span class="chip">'+safe(r.model)+'</span><p>MiniLM · '+(r.retrieval||[]).filter(x=>x.hit).length+' / '+(r.retrieval||[]).length+' source hits in the top three</p>'+rows(r.generation,x=>'<b>'+(x.flags?'Rejected draft':'Passed structural checks')+' · '+x.ms+' ms</b><br>'+safe(x.text)):'<div class="alert">No measured local model output in this report.</div>')+'<h3>Context compression</h3>'+bar('Raw · '+r.compression.before+' bytes',r.compression.before,r.compression.before)+bar('Grouped · '+r.compression.after+' bytes',r.compression.after,r.compression.before)+(r.compression.tokens?.every(Number.isFinite)?'Measured prompt token counts '+r.compression.tokens.join(' → '):'Token savings unmeasured. Byte counts are a separate metric.'))
+ }else if(i===3){
+ a=panel('Paired assessment','Enter anonymous pre-test and post-test percentages, one pair per line. No names or IDs.<textarea id="v13pairs" rows="6" aria-label="Paired scores" placeholder="pre,post"></textarea><button id="v13calc">Calculate change</button><div id="v13answer" role="status"></div>')
+ b=panel('Study design','<span class="chip">Data stays in this page</span><p>Use equivalent tasks before and after practice. Compare against a separate control group before attributing a change to CodeLens.</p><p>No participant data is bundled. Download includes aggregate results only. Closing this dialog clears entered data.</p>')
+ }else{
+ a=panel('Current project',location.protocol==='file:'?'Saved demonstration · live checks unavailable.':'<div id="v13live">Checking local project…</div>')
+ b=panel('Release checklist','Run accept_host.py for each editor in a trusted test project. Review the Docker run, CI matrix and local model results separately.<div class="alert">A hook receipt only confirms delivery. Acceptance also requires verifying a matching test edit.</div>')
+ }
+ get('body').innerHTML='<div class="pair">'+a+b+'</div>'
+ if(i===3){
+ get('pairs').value=study
+ get('pairs').oninput=e=>{study=e.target.value;summary=null;get('answer').textContent=''}
+ get('calc').onclick=()=>{
+ const lines=study.trim().split(/\r?\n/).map(line=>line.split(',').map(x=>x.trim()))
+ if(lines.some(p=>p.length!==2||p.some(x=>!/^\d+(\.\d+)?$/.test(x)||+x>100))){get('answer').textContent='Use two numbers from 0 to 100 per line.';return}
+ const changes=lines.map(([x,y])=>y-x),n=changes.length,avg=changes.reduce((a,b)=>a+b,0)/n
+ const sd=n>1?Math.sqrt(changes.reduce((a,b)=>a+(b-avg)**2,0)/(n-1)):null
+ summary={pairs:n,meanChange:avg,sampleSD:sd}
+ get('answer').textContent=n+' pairs · Mean change '+avg.toFixed(2)+' percentage points · Sample SD '+(sd===null?'unavailable':sd.toFixed(2))
+ }
+ }
+ if(i===4&&get('live')){
+ const node=get('live')
+ fetch('/readiness').then(x=>x.json()).then(x=>{node.innerHTML='Schema '+x.schema+' · '+(x.paused?'Capture paused':'Capture active')+rows(Object.entries(x.hooks),([k,n])=>safe(k)+' · '+n+' retained hook receipts')+'<p>Activity path suppression on server · '+(x.hidden?'enabled':'disabled')+'</p>'}).catch(()=>node.textContent='Service unavailable.')
+ }
+}
+get('tabs').onclick=e=>{if(e.target.dataset.index!==undefined)show(+e.target.dataset.index)}
+get('close').onclick=()=>dlg.close()
+dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
+get('export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
+})()
+</script>
+</dialog>
+

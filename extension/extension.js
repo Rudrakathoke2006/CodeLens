@@ -1,0 +1,84 @@
+const vscode = require('vscode')
+const {spawn} = require('node:child_process')
+const path = require('node:path')
+const readline = require('node:readline')
+
+function activate(context) {
+  const output = vscode.window.createOutputChannel('CodeLens')
+  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left)
+  const base = context.extensionPath
+  const python = process.platform === 'win32' ? 'python' : 'python3'
+  let child, url, folder
+  require('./sidebar').register(context,()=>url)
+  function stop() {
+    const current = child
+    child = url = folder = undefined
+    status.hide()
+    if (current) current.kill()
+  }
+  function workspace() {
+    const folders = vscode.workspace.workspaceFolders
+    if (!vscode.workspace.isTrusted || folders?.length !== 1 || folders[0].uri.scheme !== 'file') {
+      vscode.window.showWarningMessage('Open one trusted local folder first.')
+      return
+    }
+    return folders[0]
+  }
+  function start() {
+    if (child) {
+      if (url) vscode.env.openExternal(vscode.Uri.parse(url))
+      return
+    }
+    folder = workspace()
+    if (!folder) return
+    const proc = child = spawn(python,['-E','-s',path.join(base,'live.py'),folder.uri.fsPath,'--extension'],
+      {cwd:base,windowsHide:true})
+    status.text = '$(sync~spin) CodeLens'
+    status.command = 'buildExplorer.start'
+    status.show()
+    proc.stdin.on('error',e=>output.appendLine(e.message))
+    proc.stderr.on('data',chunk=>output.append(chunk.toString()))
+    function failure(message) {
+      if (child !== proc) return
+      stop()
+      output.appendLine(message)
+      output.show()
+      vscode.window.showErrorMessage('CodeLens stopped. Check Python 3.12+ and the CodeLens output.')
+    }
+    proc.on('error',e=>failure(e.message))
+    proc.on('exit',code=>failure('Exit '+code))
+    readline.createInterface({input:proc.stdout}).on('line',line=>{
+      if(child !== proc || !/^http:\/\/127\.0\.0\.1:\d+\/$/.test(line)) return
+      url=line
+      output.appendLine(url)
+      status.text='$(pulse) CodeLens'
+      vscode.env.openExternal(vscode.Uri.parse(url))
+    })
+  }
+  async function hooks() {
+    const target=workspace()
+    if(!target)return
+    const paths={Codex:'.codex/hooks.json',Cursor:'.cursor/hooks.json',Antigravity:'.agents/hooks.json',Claude:'.claude/settings.local.json'}
+    const choice=await vscode.window.showQuickPick([...Object.keys(paths),'Pause event recording','Resume event recording'],{title:'CodeLens | Workspace event tracking'})
+    if(!choice)return
+    const setup=paths[choice]
+    const args=setup?['--config',choice.toLowerCase()]:[choice.startsWith('Pause')?'--pause':'--resume']
+    require('node:child_process').execFile(python,['-I',path.join(base,'activity.py'),target.uri.fsPath,...args],{cwd:base,windowsHide:true},async(err,content)=>{
+      if(err){output.appendLine(err.message);output.show();return}
+      if(!setup){vscode.window.showInformationMessage(choice+' applied. File analysis continues.');return}
+      const doc=await vscode.workspace.openTextDocument({language:'json',content})
+      await vscode.window.showTextDocument(doc)
+      vscode.window.showInformationMessage('Merge into '+setup+' in this trusted project. Restart '+choice+'. Hooks run even when the dashboard is closed.')
+    })
+  }
+  context.subscriptions.push(output,status,{dispose:stop},
+    vscode.commands.registerCommand('buildExplorer.start',start),
+    vscode.commands.registerCommand('buildExplorer.stop',stop),
+    vscode.commands.registerCommand('buildExplorer.hooks',hooks),
+    vscode.workspace.onDidChangeWorkspaceFolders(stop),
+    vscode.workspace.onDidSaveTextDocument(doc=>{
+      if(!child || doc.uri.scheme !== 'file' || vscode.workspace.getWorkspaceFolder(doc.uri)!==folder)return
+      child.stdin.write(JSON.stringify({path:doc.uri.fsPath})+'\n')
+    }))
+}
+module.exports={activate}

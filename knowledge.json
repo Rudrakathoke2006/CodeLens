@@ -1,0 +1,266 @@
+{
+  "Database": {
+    "criteria": [
+      "Relational modeling",
+      "Setup simplicity",
+      "Concurrent writes",
+      "Flexible documents"
+    ],
+    "gates": [
+      "Native SQL tables",
+      "Embedded operation",
+      "Server database"
+    ],
+    "weights": [
+      40,
+      20,
+      30,
+      10
+    ],
+    "options": [
+      {
+        "name": "PostgreSQL",
+        "ratings": [
+          5,
+          3,
+          5,
+          4
+        ],
+        "flags": "yny",
+        "signal": "psycopg",
+        "reason": "Transactions can group related updates. A relational schema fits records that reference one another.",
+        "limit": "A separate server adds connection and maintenance work.",
+        "test": "Run simultaneous transfers and measure lock waits and retry behavior.",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+      },
+      {
+        "name": "SQLite",
+        "ratings": [
+          5,
+          5,
+          2,
+          2
+        ],
+        "flags": "yyn",
+        "signal": "sqlite3",
+        "reason": "A local database file makes a small single-device app easy to distribute.",
+        "limit": "Only one writer can modify a database at a time.",
+        "test": "Replay the busiest write burst and count busy errors.",
+        "url": "https://www.sqlite.org/whentouse.html"
+      },
+      {
+        "name": "MongoDB",
+        "ratings": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "flags": "nny",
+        "signal": "pymongo",
+        "reason": "Document storage suits aggregates commonly read together. Multi-document transactions are available on supported deployments.",
+        "limit": "Cross-document writes can require extra coordination.",
+        "test": "Model one order as a document and measure cross-document update frequency.",
+        "url": "https://www.mongodb.com/docs/manual/core/transactions/"
+      }
+    ]
+  },
+  "Language": {
+    "criteria": [
+      "Rapid iteration",
+      "Static checking",
+      "Deployment simplicity",
+      "Concurrency tooling"
+    ],
+    "gates": [
+      "Static type checker in toolchain",
+      "Direct Python ecosystem",
+      "Native binary by default"
+    ],
+    "weights": [
+      35,
+      30,
+      20,
+      15
+    ],
+    "options": [
+      {
+        "name": "Python",
+        "ratings": [
+          5,
+          2,
+          3,
+          3
+        ],
+        "flags": "nyn",
+        "signal": "Python",
+        "reason": "A virtual environment isolates packages. Existing Python modules can be reused directly.",
+        "limit": "Static type checking usually needs another tool.",
+        "test": "Create a clean environment and run type checks plus the test suite.",
+        "url": "https://docs.python.org/3/library/venv.html"
+      },
+      {
+        "name": "Go",
+        "ratings": [
+          3,
+          5,
+          5,
+          5
+        ],
+        "flags": "yny",
+        "signal": "Go",
+        "reason": "Compiled executables and goroutines suit concurrent network services.",
+        "limit": "Changing language requires porting existing application code.",
+        "test": "Compare memory and tail latency under the same workload.",
+        "url": "https://go.dev/doc/faq"
+      },
+      {
+        "name": "TypeScript",
+        "ratings": [
+          4,
+          5,
+          3,
+          4
+        ],
+        "flags": "ynn",
+        "signal": "TypeScript",
+        "reason": "Static checking works with JavaScript libraries and browser clients.",
+        "limit": "Types alone do not validate incoming JSON at runtime.",
+        "test": "Test malformed JSON and compare shared client and server types.",
+        "url": "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+      }
+    ]
+  },
+  "Framework": {
+    "criteria": [
+      "API contracts",
+      "Admin tooling",
+      "Minimal setup",
+      "Customization"
+    ],
+    "gates": [
+      "Python runtime",
+      "Built-in admin",
+      "Automatic OpenAPI in core"
+    ],
+    "weights": [
+      45,
+      10,
+      25,
+      20
+    ],
+    "options": [
+      {
+        "name": "FastAPI",
+        "ratings": [
+          5,
+          1,
+          4,
+          4
+        ],
+        "flags": "yny",
+        "signal": "fastapi",
+        "reason": "Type declarations support validation and generated API documentation.",
+        "limit": "An administrative interface needs additional work.",
+        "test": "Compare generated OpenAPI with the expected request and error contracts.",
+        "url": "https://fastapi.tiangolo.com/features/"
+      },
+      {
+        "name": "Django",
+        "ratings": [
+          2,
+          5,
+          3,
+          4
+        ],
+        "flags": "yyn",
+        "signal": "django",
+        "reason": "The built-in admin can speed up internal record management.",
+        "limit": "A dedicated API layer or schema generator may require extra packages.",
+        "test": "Build one permission-controlled admin workflow and one endpoint.",
+        "url": "https://docs.djangoproject.com/en/stable/ref/contrib/admin/"
+      },
+      {
+        "name": "Express",
+        "ratings": [
+          2,
+          1,
+          5,
+          5
+        ],
+        "flags": "nnn",
+        "signal": "express",
+        "reason": "A small routing core lets a JavaScript team assemble middleware as needed.",
+        "limit": "Validation and API documentation require separate design decisions.",
+        "test": "Measure how much code a validated endpoint with error handling requires.",
+        "url": "https://expressjs.com/en/starter/faq.html"
+      }
+    ]
+  },
+  "Architecture": {
+    "criteria": [
+      "Operational simplicity",
+      "Background jobs",
+      "Independent releases",
+      "Local transactions"
+    ],
+    "gates": [
+      "Single application deployment",
+      "Dedicated queue worker",
+      "Independent service deployment"
+    ],
+    "weights": [
+      40,
+      20,
+      20,
+      20
+    ],
+    "options": [
+      {
+        "name": "Modular monolith",
+        "ratings": [
+          5,
+          2,
+          1,
+          5
+        ],
+        "flags": "ynn",
+        "signal": "",
+        "reason": "Modules in one application can share a transaction and deployment.",
+        "limit": "Scaling or releasing one component separately is difficult.",
+        "test": "Measure how often modules need separate releases before splitting them.",
+        "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+      },
+      {
+        "name": "Web + worker",
+        "ratings": [
+          3,
+          5,
+          3,
+          3
+        ],
+        "flags": "ny?",
+        "signal": "",
+        "reason": "A queue moves slow jobs out of the request path and lets workers scale separately.",
+        "limit": "Retries and delayed processing require idempotent handlers.",
+        "test": "Simulate duplicate jobs and inspect queue age at peak load.",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/web-queue-worker"
+      },
+      {
+        "name": "Microservices",
+        "ratings": [
+          1,
+          4,
+          5,
+          2
+        ],
+        "flags": "n?y",
+        "signal": "",
+        "reason": "Service boundaries can support independent deployments and team ownership.",
+        "limit": "Distributed transactions and tracing add substantial operational work.",
+        "test": "Test a downstream outage and demonstrate safe recovery across services.",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+      }
+    ]
+  }
+}

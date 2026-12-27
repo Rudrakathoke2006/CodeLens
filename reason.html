@@ -1,0 +1,134 @@
+<dialog id="dl" aria-label="Decision lab">
+<style>
+#dl{width:min(1130px,96vw);max-height:94vh;overflow:auto;border:0;padding:0;background:#f3f6fb;color:#16233f;border-radius:22px;box-shadow:0 30px 120px #11173588;font:14px/1.55 "Segoe UI",sans-serif;text-align:left}
+#dl::backdrop{background:#09122bc9;backdrop-filter:blur(5px)}
+#dl *{box-sizing:border-box;overflow-wrap:anywhere}
+#dl .hero{background:radial-gradient(ellipse at right,#305e75,transparent 60%),#172441;color:white;padding:22px 28px}
+#dl h2,#dl h3{font:700 25px/1.25 "Segoe UI";color:inherit;letter-spacing:-.4px;margin:6px 0 12px}
+#dl h3{font-size:18px}
+#dl small{font:bold 11px "Segoe UI";text-transform:uppercase;letter-spacing:1.5px;color:#5362ab}
+#dl .hero small{color:#79ead0}
+#dl button,#dl select,#dl textarea{width:auto;height:auto;background:white;border:1px solid #ccd5e7;color:#253757;border-radius:9px;padding:9px 12px;font:600 14px "Segoe UI";cursor:pointer;margin:3px}
+#dl button:hover,#dl button:focus-visible{border-color:#4459db;box-shadow:0 0 0 2px #526dea44}
+#dl button.active{background:#4457cc;color:white;border-color:#4457cc}
+#dl .hero button{float:right;background:#ffffff13;color:white;border-color:#ffffff44}
+#dl .grid{display:grid;grid-template-columns:275px 1fr;gap:16px;padding:18px}
+#dl .box{background:white;padding:20px;border:1px solid #dae2ef;border-radius:15px;min-width:0}
+#dl label{display:block;margin:12px 0}
+#dl input{width:auto;accent-color:#4457cc}
+#dl input[type=range]{width:100%;display:block;margin:6px 0}
+#dl .note{padding:14px;background:#edf1ff;color:#344484;border-radius:12px;margin:12px 0}
+#dl .ok{background:#ddf7f0;color:#105d54}
+#dl .warn{background:#fff2d9;color:#844915}
+#dl .track{height:10px;border-radius:8px;background:#edf1f7;display:flex;overflow:hidden;margin:6px 0}
+#dl .track i{height:100%}
+#dl .chain{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#dl .chain span{padding:10px;border-radius:10px;background:#e7f5f3;color:#15685c}
+#dl p{color:#485978;margin:10px 0}
+#dl textarea{width:98%;font-weight:400;cursor:text}
+#dl pre{white-space:pre-wrap;color:inherit;background:transparent;padding:0;font:inherit}
+#dl details{padding:10px 0;border-bottom:1px solid #e0e6f3}
+#dl summary{cursor:pointer}
+@media(max-width:760px){#dl .grid{grid-template-columns:1fr;padding:9px}#dl .hero button{float:none}#dl .hero{padding:14px}}
+</style>
+<div class="hero"><button id="dClose" aria-label="Close decision lab">✕</button><button id="dAdr">Draft ADR ↓</button><button id="dExport">Compare ↓</button><small>CodeLens &nbsp; / &nbsp; Engineering decisions</small><h2>Decision lab</h2><div id="dKinds"></div></div>
+<div class="grid"><div class="box" id="dSettings"></div><div class="box"><div id="dNav"></div><div id="dView"></div></div></div>
+<script>
+(()=>{
+ const el=id=>document.getElementById('d'+id),dlg=document.getElementById('dl')
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const colors=['#5265d9','#19a693','#eea343','#ae76d6']
+ const tabs=['Ranking','Evidence graph','What if','Interview']
+ const buttons=(items,current)=>items.map((x,i)=>'<button data-i="'+i+'" class="'+(x===current?'active':'')+'">'+esc(x)+'</button>').join('')
+ let k,g,w,gates,files,facts,d,axis,page,scan,baseline,version=0,draft=''
+ const title=r=>r.leaders.map(x=>x.name).join(' + ')||'No eligible ranking'
+ const outcome=x=>x.score===null?([...x.missing,...x.unknown].join(', ')||'Set weights'):x.score.toFixed(1)+' / 100'
+ function setup(group){
+   k=group;g=catalog[k];axis=page=0;draft=''
+   w=Reason.defaults(k,facts);gates=g.gates.map(()=>false)
+   baseline=Reason.decide(g,w,gates,files,axis)
+   el('Kinds').innerHTML=buttons(Object.keys(catalog),k)
+   el('Settings').innerHTML='<small>01 &nbsp; Priorities</small><h3>Adjust importance</h3>'+g.criteria.map((x,i)=>'<label><b style="color:'+colors[i]+'">●</b> '+x+' <output style="float:right">'+w[i]+'</output><input type="range" min="0" max="100" value="'+w[i]+'"></label>').join('')+'<small>02 &nbsp; Must have</small>'+g.gates.map(x=>'<label><input type="checkbox"> '+x+'</label>').join('')+'<button id="dReset">Reset assumptions</button><p>Weights are relative. A mandatory constraint overrides a high score.</p>'
+   el('Settings').querySelectorAll('input').forEach((node,i)=>node.oninput=()=>{
+     if(i<w.length){w[i]=+node.value;node.previousElementSibling.textContent=node.value}else gates[i-w.length]=node.checked
+     draw()
+   })
+   el('Reset').onclick=()=>setup(k)
+   draw()
+ }
+ function draw(){
+   version++
+   d=Reason.decide(g,w,gates,files,axis)
+   el('Nav').innerHTML=buttons(tabs,tabs[page])
+   let html='<div class="note '+(d.leader?'ok':'warn')+'"><b>'+title(d)+'</b> · '+(d.leader?d.confidence+'% ranking stability across '+g.criteria[axis]+' weights':d.leaders.length?'Tie — review alternatives':'Check constraints and weights')+'</div>'
+   if(page===0){
+     html+='<small>Weighted fit &nbsp; / &nbsp; scan '+scan+'</small>'
+     for(const x of d.ranked){
+       html+='<details '+(x===d.leader?'open':'')+'><summary><b>'+x.name+'</b> &nbsp; '+(x.score===null?'Excluded · ':'')+outcome(x)+'<div class="track">'+(x.score===null?'':x.parts.map((p,i)=>'<i style="width:'+p+'%;background:'+colors[i]+'"></i>').join(''))+'</div></summary>'+g.criteria.map((c,i)=>c+' '+x.values[i]+'/5 × '+w[i]+' → '+x.parts[i].toFixed(1)+' pts').join('<br>')+'<p>'+x.reason+'</p><b>Cost</b> · '+x.limit+'<p>Verify · '+x.test+'</p></details>'
+     }
+     html+='<p>Catalog ratings are estimates. Stability measures sensitivity to one weight. It does not predict deployment success.</p>'
+   }else if(page===1){
+     html+='<h3>Evidence → pattern → decision</h3><p>Detected declarations and imports support hypotheses. Verify deployment and intent with the developer.</p>'
+     const types=[...new Set(facts.map(x=>x[0]))]
+     html+=types.map(t=>{const rows=facts.filter(f=>f[0]===t);return '<details open><summary>'+t+' · '+rows.length+'</summary>'+rows.slice(0,8).map(f=>'<div class="chain"><span>'+esc(f[1])+'</span> → '+esc(f[2])+' → <button data-kind="'+(t==='HTTP API'?'Framework':t==='Relational schema'?'Database':'Architecture')+'">'+t+' ↗</button></div>').join('')+'</details>'}).join('')||'<p>No supported pattern detected.</p>'
+     html+='<h3>Direct catalog signals</h3>'+d.ranked.map(x=>'<div class="chain"><span>'+esc(d.evidence[x.index].slice(0,5).join(', ')||'No direct signal')+'</span> → '+x.name+' → '+outcome(x)+'</div>').join('')
+   }else if(page===2){
+     html+='<h3>What would change the recommendation?</h3><p>Scan defaults · '+title(baseline)+' → Current · '+title(d)+'</p><select aria-label="Sensitivity criterion" id="dAxis">'+g.criteria.map((x,i)=>'<option '+(axis===i?'selected':'')+'>'+x+'</option>').join('')+'</select><div class="track">'+d.bands.map((b,i)=>'<i style="width:'+(b.end-b.start+1)*100/101+'%;background:'+colors[i%4]+'"></i>').join('')+'</div>'+d.bands.map((b,i)=>'<p><b style="color:'+colors[i%4]+'">●</b> '+b.start+'–'+b.end+' &nbsp; '+b.title+'</p>').join('')+'<p>Each of 101 trials changes only the selected weight. Constraints stay fixed.</p>'
+   }else{
+     html+='<h3>Defend your decision</h3><p>Which '+k.toLowerCase()+' option would you choose? Name a disadvantage and a test that could change your mind.</p><textarea maxlength="1100" rows="5" id="dText" aria-label="Interview response">'+esc(draft)+'</textarea><button class="active" id="dReview">Check reasoning</button><button id="dAI">Ask local model</button><p>Local model sends the answer and scoring brief to loopback Ollama only. Feedback can be wrong.</p><div id="dFeedback" role="status"></div>'
+   }
+   el('View').innerHTML=html
+   if(page===2)el('Axis').onchange=e=>{axis=e.target.selectedIndex;draw()}
+   if(page===3){
+     el('Text').oninput=e=>{draft=e.target.value;version++;el('Feedback').textContent=''}
+     el('Review').onclick=()=>grade(false)
+     el('AI').onclick=()=>grade(true)
+   }
+ }
+ async function grade(ai){
+   const out=el('Feedback'),v=++version
+   if(!draft.trim()){out.textContent='Write a response first.';return}
+   const r=Reason.review(draft,d,files)
+   out.innerHTML='<div class="note">Keyword cues · '+r.checks.map(([name,ok])=>name+(ok?' ✓':' —')).join(' · ')+'</div><div class="note warn">'+esc(r.alerts.join(' ')||'No rule flagged a conflict. Verify claims independently.')+'</div>'
+   if(!ai)return
+   const msg=document.createElement('pre');out.append(msg);msg.textContent='Checking local model…'
+   try{
+     if(location.protocol==='file:')throw Error()
+     const res=await fetch('/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answer:draft,context:brief().slice(0,1750)})})
+     const a=await res.json()
+     if(!a.available)throw Error()
+     if(v===version)msg.textContent=[a.model,a.feedback,a.concerns,a.question].join('\n')
+   }catch{if(v===version)msg.textContent='Local model unavailable. Follow-up exercise — which benchmark would justify switching to another option?'}
+ }
+ function brief(){
+   return [k+' · scan '+scan,'Leaders '+title(d),g.criteria.map((x,i)=>x+' '+w[i]).join(', '),'Required '+(g.gates.filter((_,i)=>gates[i]).join(', ')||'none'),...d.ranked.map(x=>x.name+' · '+outcome(x)+' · '+x.reason+' '+x.limit+' '+x.test)].join('\n')
+ }
+ function report(adr){
+   const lines=[adr?'# Proposed architecture decision — '+k:'# Engineering comparison — '+k,brief(),'Default outcome '+title(baseline),'Stability '+(d.confidence===null?'unresolved':d.confidence+'%')+' on '+g.criteria[axis],...d.bands.map(b=>b.start+'–'+b.end+' '+b.title),'Scan signals',...d.ranked.map(x=>x.name+' · '+(d.evidence[x.index].join(', ')||'unconfirmed')+' · ratings '+x.values.join('/')),...facts.map(f=>f.join(' · ')),adr?'Status — proposed for human review. Validate before adoption.':'Scores are heuristic. No deployment or original author intent is established.']
+   const x=d.leader
+   if(adr){
+     lines.splice(1,0,'## Context','Project '+data.project+' · '+k+' · scan '+scan,
+       '## Decision',x?'Propose '+x.name+'. '+x.reason:'Defer. Resolve ties or constraints before making a selection.',
+       '## Consequences',x?x.limit:'No change authorized.',
+       '## Validation',x?x.test:'Review mandatory requirements with the team.',
+       '## Alternatives and evidence')
+   }else{
+     const cols=['Option',...g.criteria,'Weighted fit']
+     lines.splice(1,0,['| '+cols.join(' | ')+' |','| '+cols.map(()=> '---').join(' | ')+' |',
+       ...d.ranked.map(o=>'| '+[o.name,...o.values,o.score===null?'Excluded':outcome(o)].join(' | ')+' |')].join('\n'))
+   }
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown'}));a.download=(adr?'ADR-':'comparison-')+k+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+ el('Close').onclick=()=>dlg.close()
+ el('Export').onclick=()=>report(false)
+ el('Adr').onclick=()=>report(true)
+ el('Nav').onclick=e=>{if(e.target.dataset.i!==undefined){page=+e.target.dataset.i;draw()}}
+ el('Kinds').onclick=e=>{if(e.target.dataset.i!==undefined)setup(Object.keys(catalog)[+e.target.dataset.i])}
+ el('View').onclick=e=>{if(e.target.dataset.kind)setup(e.target.dataset.kind)}
+ window.addEventListener('reason-open',()=>{
+   const row=data?.rows?.at(-1);scan=row?.id||'—';files=row?.files||[];facts=Reason.inspect(files);setup('Database');dlg.showModal()
+ })
+})()
+</script>
+</dialog>
+

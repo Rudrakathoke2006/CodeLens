@@ -1,0 +1,443 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeLens · Architecture studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192b37;background:#f4f6f8;font:14px/1.55 "Segoe UI",sans-serif}
+header,nav,.row,footer,.actions{display:flex;align-items:center;gap:12px}header{background:#102433;color:white;padding:16px 4%;gap:16px}
+.logo{background:#78edca;color:#102433;letter-spacing:-2px;font:bold 19px monospace;padding:8px;border-radius:11px}header b{font-size:20px;letter-spacing:-.6px}header span{color:#bdcad4}#status{margin-left:auto;color:#8bf4d2}
+main{width:min(1380px,93%);margin:30px auto}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}small,label{font:600 11px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#53687c}p{color:#53687c}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d6dee5;border-radius:9px;padding:9px 13px;max-width:100%}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#00876f;background:#edfdf8}button{transition:.15s;text-align:left}button.on{background:#102f3e;color:white;border-color:#102f3e}button:disabled{cursor:default}
+.row{justify-content:space-between;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric,article,footer{border:1px solid #dfe5ea;border-radius:15px;background:white;box-shadow:0 2px 4px #10243305}.metric{padding:16px 20px;display:flex;align-items:center;gap:15px}.metric strong{font-size:27px;line-height:1.2;display:block;letter-spacing:-1px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e0f5ee;color:#01735f;flex-shrink:0}.metric:nth-child(2) .icon{background:#ece9ff;color:#6751c6}.metric:nth-child(3) .icon{background:#e1efff;color:#3463b4}.metric:last-child .icon{background:#fff0dd;color:#a76014}
+nav{gap:4px;flex-wrap:wrap;margin-bottom:14px}nav button{font-weight:600;border-color:transparent;background:none;color:#53687c}article{overflow:hidden}.tools{padding:18px 22px;border-bottom:1px solid #e2e9ed}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px}aside{border-left:1px solid #dde5e9;padding:24px;overflow-wrap:anywhere}aside h2{margin:6px 0}aside small{display:block;margin:18px 0 6px}aside button{display:block;width:100%;margin:6px 0}
+#canvas{position:relative;display:flex;align-items:center;justify-content:space-between;padding:48px 4%;min-height:410px;background:radial-gradient(#ccd8df .9px,transparent 1px) 0 0/18px 18px,#f9fbfc;gap:6%}
+.col{display:grid;width:28%;gap:14px;z-index:1;min-width:0}.col button{box-shadow:0 3px 8px #1534460b;overflow-wrap:anywhere;width:100%;border-left:4px solid #6f64d6;padding:12px}.col button b{display:block}.col .focus{background:#123c47;color:white;border-color:#1fc9a5;box-shadow:0 6px 16px #132c4226}.focus small{color:#91e8d5}.col .out{border-left-color:#11876d}.col .loose{border-left-color:#93a2ad}.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.legend{padding:12px 20px;border-top:1px solid #dde5e9;font-size:12px;color:#53687c}
+.list{padding:6px 22px 24px;overflow-wrap:anywhere}.entry{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e1e8eb;padding:15px 0;flex-wrap:wrap}.entry p{margin-left:auto}.pill,code{font:600 12px Consolas,monospace;background:#e6f6f0;color:#046756;border-radius:6px;padding:6px 9px}.post{background:#e9e5ff;color:#5945aa}code{display:block;margin:10px 0;overflow-wrap:anywhere}footer{padding:15px 24px;margin-top:16px;flex-wrap:wrap}footer input{flex:1;min-width:80px;accent-color:#018877}#warn{color:#a14427;overflow-wrap:anywhere}.actions{flex-wrap:wrap}.list h2,.list h3{margin:18px 0 6px}#project{overflow-wrap:anywhere}
+@media(max-width:980px){.layout{display:block}aside{border:0;border-top:1px solid #dde5e9}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){header span{display:none}.metric{padding:12px;gap:7px}.icon{display:none}.metrics{gap:8px}.col{width:100%}#canvas{flex-direction:column;gap:20px;align-items:stretch;padding:22px}.wires{display:none}nav button{padding:7px}.entry p{margin:0}.row{align-items:start}.actions{width:100%}}
+@media print{nav,footer,button,header{display:none}}
+header{background:#101c32}main{margin-top:22px}nav{gap:2px}nav button:nth-child(7){order:-1}nav button{font-size:13px;padding:9px 11px}article{box-shadow:0 6px 28px #172b4108}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 306px}
+.map{background-color:#101d33;background-image:radial-gradient(#314158 1px,transparent 1px);background-size:19px 19px;overflow:auto;min-height:440px;max-height:610px;cursor:grab;touch-action:auto}
+.map:active{cursor:grabbing}.plane{position:relative;margin:auto}.block{position:absolute;display:block;border:1px solid #455571;background:#1a2b46;color:#fff;box-shadow:0 6px 16px #040a1938;width:214px;padding:13px 15px;border-radius:13px;overflow-wrap:anywhere}
+.block:hover,.block:focus-visible{background:#223a57;border-color:#b9f5ff}.block.selected{border-color:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 20%, transparent);background:#233956}
+.block small{color:var(--tone);display:block;font-size:10px}.block b{display:block;font:600 14px/1.55 Consolas,monospace;margin-top:6px}.block span{display:block;color:#c7d5e9;font:12px/1.6 Consolas,monospace;border-top:1px solid #354862;padding-top:5px;margin-top:5px}
+.stage aside{min-width:0;padding:22px}.stage aside h2{font-size:18px}.stage aside code{white-space:pre-wrap;line-height:1.6}.ribbon{display:flex;gap:6px;flex-wrap:wrap;background:#f7fafc;border-bottom:1px solid #dbe3ec;padding:10px 18px;align-items:center}.ribbon button{padding:6px 11px;font-size:13px}.ribbon .space{flex:1}.ribbon select{font-size:13px;padding:6px 10px}.map p{color:#d1ddef;padding:30px}.hint{padding:11px 20px;color:#526378;font-size:13px;border-top:1px solid #dee6ee}
+@media(max-width:950px){.stage{display:block}.map{min-height:335px}.stage aside{border-left:none}.ribbon .space{display:none}}
+
+.mission{background:#f7f9fc}.hosts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px}.host{padding:14px 16px;border-radius:13px;box-shadow:0 2px 5px #14263905}.host b,.eventrow b{color:var(--ink)}.host b:before{content:'';display:inline-block;background:var(--ink);height:9px;width:9px;border-radius:3px;margin-right:7px}.host strong{font-size:26px}.host span,.host p{font-size:12px;color:#586879}.host.picked{border-color:var(--ink)}.controls{display:flex;gap:8px;padding:0 18px 16px;flex-wrap:wrap}.controls input{flex:1;min-width:140px}.streamgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;background:white;border-top:1px solid #dee5ed}.stream,.details{padding:20px;overflow-wrap:anywhere;min-width:0}.details{background:#13283d;color:white}.details p{color:#ccd7e1}.details small{display:block;color:#82dfc7;margin:16px 0 6px}.details button,.details code{background:#233e56;border-color:#406177;color:#d7f9f0}.details small:first-child{margin-top:0}.stream{max-height:520px;overflow:auto}.stream h2{margin:28px 0 8px}.eventrow{display:grid;align-items:center;width:100%;grid-template-columns:76px 1fr 1.3fr auto;gap:8px;padding:13px 10px;border:1px solid transparent;border-bottom-color:#edf0f4;border-radius:6px}.eventrow.selected{background:#effaf7;border-color:#94d8c6}.eventrow time,.eventrow p{font:12px Consolas,monospace;color:#526477}.eventrow span{font-size:12px;padding:4px 8px;background:#ebf1fa;color:#3d5476;border-radius:6px}.eventrow span.bad{background:#ffebe6;color:#a63117}
+@media(max-width:1000px){.hosts{grid-template-columns:repeat(2,minmax(0,1fr))}.streamgrid{display:block}}@media(max-width:600px){.hosts{padding:10px;gap:8px}.host{padding:10px}.eventrow{grid-template-columns:1fr 1fr}.stream{padding:12px}.eventrow span{justify-self:start}}
+</style>
+<div id="studio"></div>
+<header><button id="backStudio" style="color:#142738">← Workspace</button><div class=logo>&lt;/&gt;</div><b>CodeLens</b><span> / &nbsp; Build explorer</span><div id=status>Connecting…</div></header>
+<main><div class=row><div><small>Workspace &nbsp; / &nbsp; <span id=project></span></small><h1>Architecture studio</h1><p>Trace an import, inspect a route or replay a change.</p></div><div><small>Local analysis &nbsp; • &nbsp; Optional AI</small></div></div>
+<div id=warn role=alert></div><div class=metrics id=metrics></div><nav></nav><article id=body></article>
+<footer><label for=slider>Replay</label><input id=slider type=range min=0><span id=stamp></span><button id=latest class=on>Latest scan</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),body=$('body')
+const add=(host,tag,value='',cls='')=>{const el=document.createElement(tag);el.textContent=value;el.className=cls;host.append(el);return el}
+const btn=(host,value,run,cls='')=>{const el=add(host,'button',value,cls);el.onclick=run;return el}
+let agentFilter='All',sessionFilter='',kindFilter='All',filterText='',held=null
+function timeline(list,bar,events){
+ const people=['Codex','Cursor','Antigravity','Claude']
+ const titles=['Codex','Cursor','Antigravity','Claude Code']
+ const tones=['#2061c9','#643cbb','#087764','#ad4b21']
+ const labels={PreToolUse:'Requested',PostToolUse:'Returned',PostToolUseFailure:'Failed',AfterFileEdit:'Edited',SessionStart:'Started',SessionEnd:'Ended',Stop:'Turn ended',UserPromptSubmit:'Prompt submitted',Save:'Saved'}
+ const feed=held||events
+ const name=e=>e.origin.replace('Demo · ','')
+ const demo=e=>e.origin.startsWith('Demo')
+ const toolbar=add(bar,'div','','actions')
+ add(toolbar,'small',data.paused?'Recording paused':'Local events · latest 100')
+ btn(toolbar,held?'Resume feed':'Freeze feed',()=>{held=held?null:events;draw()})
+ list.className='mission'
+ const cards=add(list,'div','','hosts')
+ function choose(who){agentFilter=who;sessionFilter='';draw()}
+ people.forEach((host,i)=>{
+   const subset=feed.filter(e=>name(e)===host)
+   const real=subset.filter(e=>!demo(e))
+   const card=btn(cards,'',()=>choose(agentFilter===host?'All':host),agentFilter===host?'host picked':'host')
+   card.style.setProperty('--ink',tones[i])
+   const top=add(card,'div','','row')
+   add(top,'b',titles[i]);add(top,'small',real.length?'Observed':subset.length?'Demo':'Waiting')
+   const total=add(card,'div','','actions')
+   add(total,'strong',real.length||subset.length);add(total,'span',!real.length&&subset.length?'simulated':'events')
+   add(card,'p',real.length?'Last '+real[0].stamp.slice(11)+' UTC':subset.length?'No live events yet':'No recent hooks')
+ })
+ const controls=add(list,'div','','controls')
+ const search=add(controls,'input');search.type='search';search.placeholder='Search files or tools';search.ariaLabel='Search events';search.value=filterText
+ function dropdown(label,values,value,change){
+  const s=add(controls,'select');s.ariaLabel=label
+  values.forEach(v=>add(s,'option',v));s.value=value
+  s.onchange=()=>change(s.value)
+ }
+ dropdown('Source',['All',...people,'VS Code','Demo'],agentFilter,choose)
+ dropdown('Event type',['All','Failures','File actions','Shell','Sessions','Simulated'],kindFilter,v=>{kindFilter=v;draw()})
+ btn(controls,'Reset',()=>{agentFilter=kindFilter='All';filterText=sessionFilter='';draw()})
+ if(sessionFilter)btn(controls,'Session '+sessionFilter.split('|').at(-1)+' ×',()=>{sessionFilter='';draw()})
+ const layout=add(list,'div','','streamgrid'),stream=add(layout,'div','','stream'),side=add(layout,'div','','details')
+ function details(e){
+   side.replaceChildren()
+   add(side,'small',demo(e)?'Simulated event':'Recorded event')
+   add(side,'h2',e.origin)
+   add(side,'code',labels[e.stage]+' '+e.tool)
+   add(side,'p',e.stamp+' UTC')
+   add(side,'small','Evidence')
+   add(side,'p',e.path||'No supported path reported.')
+   add(side,'small','Session')
+   if(e.session)btn(side,e.session+'  ·  Filter session',()=>{sessionFilter=e.origin+'|'+e.session;draw()})
+   else add(side,'p','Unavailable')
+   add(side,'small','Interpretation')
+   add(side,'p',e.stage==='Save'?'The editor saved this file. The author is unknown.':e.stage==='PreToolUse'?'A tool was requested. Execution is unconfirmed.':e.stage==='PostToolUseFailure'?'The host reported a failure. Raw error output is excluded.':'Host event only. Verify outcomes in code or tests.')
+   add(side,'small','Agent token usage');add(side,'p','Unavailable in this feed')
+ }
+ function render(){
+  stream.replaceChildren();side.replaceChildren()
+  const filtered=feed.filter(e=>(agentFilter==='All'||name(e)===agentFilter||(agentFilter==='Demo'&&demo(e)))&&(!sessionFilter||sessionFilter===e.origin+'|'+e.session)&&
+    [e.path,e.tool,e.origin,labels[e.stage]].join(' ').toLowerCase().includes(filterText.toLowerCase())&&
+    (kindFilter==='All'||({'Failures':e.stage==='PostToolUseFailure','File actions':['Save','Read','Edit','Write','Patch','Delete'].includes(e.tool),'Shell':e.tool==='Shell','Sessions':!e.tool,'Simulated':demo(e)})[kindFilter]))
+  add(stream,'small',filtered.length+' events  /  newest first  ·  UTC')
+  if(!filtered.length){
+    add(stream,'h2',feed.length?'No matching events':'Ready for your first hook')
+    add(stream,'p',feed.length?'Reset filters to see other events.':'Open CodeLens: Agent Tracking Setup in VS Code. Select your agent, review the JSON and merge it into the workspace hook file. Start a new session.')
+    add(side,'h2','Private by default');add(side,'p','Prompt text, command bodies, code and raw output are omitted.')
+  }
+  filtered.forEach((e,i)=>{
+    const row=btn(stream,'',()=>{stream.querySelector('.selected')?.classList.remove('selected');row.classList.add('selected');details(e)},'eventrow')
+    const index=people.indexOf(name(e))
+    row.style.setProperty('--ink',tones[index]||'#446073')
+    add(row,'time',e.stamp.slice(11));add(row,'b',e.origin)
+    const desc=add(row,'div');add(desc,'strong',e.tool||labels[e.stage]);if(e.path)add(desc,'p',e.path)
+    add(row,'span',labels[e.stage]||e.stage,e.stage==='PostToolUseFailure'?'bad':'')
+    if(i===0){row.classList.add('selected');details(e)}
+  })
+ }
+ search.oninput=()=>{filterText=search.value;render()}
+ render()
+ add(list,'p','Counts show live receipts when available. Simulations are labeled separately. Freeze pauses this view only. Scan replay is independent.','hint')
+}
+
+let mode=0,zoom=1,selectedRoute='',selectedFile=''
+function studio(row,files,routes,bar){
+ const menu=add(body,'div','','ribbon')
+ const modes=['Request flow','Calls','Classes','ER diagram']
+ modes.forEach((name,i)=>btn(menu,name,()=>{mode=i;zoom=1;draw()},i===mode?'on':''))
+ const py=files.filter(f=>f.functions)
+ const tables=files.flatMap(f=>(f.tables||[]).map(t=>({...t,file:f.path})))
+ let file=py.find(f=>f.path===selectedFile)||py.find(f=>f.calls.length)||py[0]
+ const choices=routes.filter(r=>r.handler).sort((a,b)=>(b.guards.length-a.guards.length))
+ const id=r=>r.file+' · '+r.method+' '+r.url+' L'+r.line
+ const route=choices.find(r=>id(r)===selectedRoute)||choices[0]
+ if(mode===0&&route){
+  file=files.find(f=>f.path===route.file)
+  const sel=add(bar,'select');sel.ariaLabel='Endpoint';choices.forEach(r=>add(sel,'option',id(r)))
+  sel.value=id(route);sel.onchange=()=>{selectedRoute=sel.value;draw()}
+ }else if((mode===1||mode===2)&&file){
+  const sel=add(bar,'select');sel.ariaLabel='Python file';py.forEach(f=>add(sel,'option',f.path))
+  sel.value=file.path;sel.onchange=()=>{selectedFile=sel.value;draw()}
+ }
+ add(menu,'span','','space')
+ const stage=add(body,'div','','stage'),map=add(stage,'div','','map'),wrap=add(map,'div'),plane=add(wrap,'div','','plane'),aside=add(stage,'aside')
+ map.tabIndex=0;map.ariaLabel='Diagram. Use arrow keys to scroll.'
+ const nodes=[],links=[]
+ const colors=['#7cebd0','#c6abff','#8ecaff','#ffc77f']
+ function card(kind,name,evidence,lines,why,color=0){
+  let n={kind,name,evidence,lines,why,color,index:nodes.length}
+  nodes.push(n);return n
+ }
+ const connect=(a,b)=>{if(a&&b)links.push([a,b])}
+ const source=(item,f=file)=>f.path+' · L'+item.line
+ const fields=t=>t.fields.map(c=>(t.keys.includes(c.name)?'PK ':t.refs.some(r=>r.column===c.name)?'FK ':'')+c.name+'  '+c.type)
+ const table=t=>card('SQL table',t.name,t.file+' · L'+t.line,fields(t),'Primary keys identify rows. Foreign keys point to referenced columns. '+t.refs.map(r=>r.column+' → '+r.table+'.'+r.key).join(', '),3)
+ const one=(arr,name)=>{const found=arr.filter(x=>x.name===name);return found.length===1?found[0]:null}
+ if(mode===0&&route){
+  const start=card('01   /   HTTP',route.method+' '+route.url,source(route),route.request,'Declared parameters. Framework binding and runtime validation are unverified.')
+  const handler=card('02   /   Handler',route.handler,source(route),['Returns · '+route.response],'The decorator registers this function. Response models take precedence over return annotations.',2)
+  connect(start,handler)
+  const found=new Map([[route.handler,handler]])
+  const pending=[route.handler]
+  while(pending.length){
+   const name=pending.shift(),origin=found.get(name)
+   for(const call of file.calls.filter(c=>c.owner===name)){
+    const fn=one(file.functions,call.target)
+    if(!fn)continue
+    if(!found.has(fn.name)){
+      found.set(fn.name,card('Function',fn.name,source(fn),['Called at L'+call.line],'A same-file call matched this name. A branch may prevent execution.',1))
+      pending.push(fn.name)
+    }
+    connect(origin,found.get(fn.name))
+   }
+   for(const read of file.reads.filter(c=>c.owner===name)){
+    const t=one(tables,read.target)
+    const dest=t?table(t):card('SQL reference',read.target,source(read),[],'No unique table declaration matched.',3)
+    dest.why+=' SQL literal at '+source(read)+'.'
+    connect(origin,dest)
+   }
+  }
+  if(route.guards.length)connect(start,card('Dependency',route.guards.join(', '),source(route),['Check access policy'],'Depends or Security is present. Inspect its implementation before claiming authentication.',3))
+ }else if(mode===1&&file){
+  const defs=file.functions.map(f=>card('Function',f.name,source(f),file.calls.filter(c=>c.owner===f.name).map(c=>'→ '+c.target+'  L'+c.line),'Only matching local names receive arrows. External calls remain listed.',2))
+  for(const c of file.calls)connect(one(defs,c.owner),one(defs,c.target))
+ }else if(mode===2&&file){
+  const defs=file.classes.map(c=>card('Class',c.name,source(c),[...c.fields,...c.methods.map(n=>n+'()')],'Arrows point from subclass to base. Fields show annotations declared in this class.',1))
+  file.classes.forEach((c,i)=>c.bases.forEach(base=>connect(defs[i],one(defs,base)||card('Base reference',base,source(c),[],'This base has no unique local declaration.',2))))
+ }else if(mode===3){
+  const defs=tables.map(table)
+  tables.forEach((t,i)=>t.refs.forEach(r=>connect(defs[i],one(defs,r.table))))
+ }
+ const hint=['Possible call paths, not a runtime trace. Dependency branches indicate declarations.','Caller → local function. Inspect a card for all detected calls.','Subclass → base class. Fields and methods are declared members.','Foreign key → referenced table. Select a table for the column mapping.']
+ add(body,'div',hint[mode]+' Drag the background to pan.','hint')
+ if(!nodes.length){add(map,'p','No matching declarations in this scan.');return}
+ const cols=Math.min(3,nodes.length),width=cols*276+10
+ let height=0
+ function inspect(n){
+  nodes.forEach(a=>a.el.classList.toggle('selected',a===n))
+  aside.replaceChildren();add(aside,'label','Evidence inspector');add(aside,'h2',n.name)
+  add(aside,'code',n.evidence);add(aside,'small',n.kind);add(aside,'p',n.why)
+  for(const l of n.lines)add(aside,'code',l)
+  const related=links.filter(([a,b])=>a===n||b===n)
+  if(related.length)add(aside,'small','Connected nodes')
+  for(const [a,b] of related){
+   const next=a===n?b:a
+   btn(aside,(a===n?'→ ':'← ')+next.name,()=>{inspect(next);next.el.focus()})
+  }
+ }
+ plane.style.width=width+'px'
+ for(const n of nodes){
+   const el=n.el=btn(plane,'',()=>inspect(n),'block')
+   el.style.setProperty('--tone',colors[n.color]);add(el,'small',n.kind);add(el,'b',n.name)
+   for(const s of n.lines.slice(0,4))add(el,'span',s)
+   if(n.lines.length>4)add(el,'span','+ '+(n.lines.length-4)+' more')
+ }
+ for(let i=0;i<nodes.length;i+=cols){
+   const group=nodes.slice(i,i+cols),h=Math.max(...group.map(n=>n.el.offsetHeight))
+   group.forEach((n,j)=>{
+    const col=(i/cols)%2?cols-j-1:j
+    n.x=38+col*276;n.y=height+46+(h-n.el.offsetHeight)/2
+    n.el.style.left=n.x+'px';n.el.style.top=n.y+'px'
+   })
+   height+=h+92
+ }
+ plane.style.height=height+'px'
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('class','wires');svg.style.display='block';plane.prepend(svg)
+ svg.innerHTML='<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7cebd0"/></marker></defs>'
+ for(const [a,b] of links){
+  const p=document.createElementNS(svg.namespaceURI,'path')
+  let x=a.x+107,y=a.y+a.el.offsetHeight/2,X=b.x+107,Y=b.y+b.el.offsetHeight/2
+  const dx=Math.sign(X-x),dy=Math.sign(Y-y)
+  let d
+  if(a===b)d='M'+(x+107)+' '+y+' q38 -32 0 -38'
+  else if(Math.abs(a.index-b.index)===1&&dx)d='M'+(x+107*dx)+' '+y+' L'+(X-110*dx)+' '+Y
+  else if(!dx&&Math.abs(a.y-b.y)<360)d='M'+x+' '+(y+dy*a.el.offsetHeight/2)+' L'+X+' '+(Y-dy*(b.el.offsetHeight/2+3))
+  else d='M'+x+' '+a.y+' V'+(a.y-22)+' H'+(X-126)+' V'+Y+' H'+(X-110)
+  p.setAttribute('d',d);p.setAttribute('stroke','#7cebd0');p.setAttribute('stroke-width','1.7');p.setAttribute('fill','none');p.setAttribute('marker-end','url(#arrow)');svg.append(p)
+ }
+ function scale(z){
+  zoom=Math.min(2,Math.max(.4,z));plane.style.transformOrigin='0 0';plane.style.transform='scale('+zoom+')'
+  wrap.style.cssText='overflow:hidden;margin:auto;width:'+width*zoom+'px;height:'+height*zoom+'px'
+  percent.textContent=Math.round(zoom*100)+'%'
+ }
+ btn(menu,'−',()=>scale(zoom-.1)).ariaLabel='Zoom out'
+ const percent=btn(menu,'',()=>scale(1));percent.title='Reset zoom'
+ btn(menu,'+',()=>scale(zoom+.1)).ariaLabel='Zoom in'
+ btn(menu,'Fit',()=>scale((map.clientWidth-4)/width))
+ scale(zoom);inspect(nodes[0])
+ map.onpointerdown=e=>{
+  if(e.target.closest('button')||e.pointerType==='touch')return
+  map.setPointerCapture(e.pointerId)
+  const x=e.clientX+map.scrollLeft,y=e.clientY+map.scrollTop
+  map.onpointermove=m=>map.scrollTo(x-m.clientX,y-m.clientY)
+  map.onlostpointercapture=()=>map.onpointermove=null
+ }
+}
+function findings(row,files,routes){
+ const list=add(body,'div','','list')
+ function group(title,desc,items){
+  add(list,'h2',title+' · '+items.length);add(list,'p',desc)
+  for(const item of items){
+   const line=add(list,'div','','entry')
+   add(line,'b',item.label);if(item.detail)add(line,'p',item.detail)
+   for(const path of item.paths)btn(line,path,()=>visit(path))
+  }
+ }
+ group('Import cycles','Files in each group can reach one another. Order is alphabetical.',(row.cycles||[]).map(paths=>({label:'Mutual reachability',paths})))
+ group('Possibly unused imports','No direct name load in Python. Check exports, side effects and dynamic usage before removing.',files.flatMap(f=>(f.unused||[]).map(i=>({label:i.name+' · L'+i.line,paths:[f.path]}))))
+ group('Middleware','Top-level Python registrations. Order and coverage need runtime verification.',files.flatMap(f=>(f.middleware||[]).map(i=>({label:i.name+' · L'+i.line,paths:[f.path]}))))
+ group('Route dependencies','Review for authentication or authorization. A dependency alone proves neither.',routes.filter(r=>r.guards?.length).map(r=>({label:r.method+' '+r.url,detail:r.guards.join(', '),paths:[r.file]})))
+}
+function commits(row){
+ const list=add(body,'div','','list')
+ add(list,'h3','Recent Git changes');add(list,'p','Last 10 commits · up to 30 paths each · additions and deletions. Refreshes within 12 seconds.')
+ if(!row.commits?.length)add(list,'code','No history available. Open a trusted Git root with commits and Git on PATH.')
+ for(const c of row.commits||[]){
+  add(list,'h3',c.commit)
+  for(const f of c.changes){
+   const line=add(list,'div','','entry');add(line,'b',f.path);add(line,'p','+'+f.plus+'   −'+f.minus)
+  }
+ }
+}
+
+let data,pinned=null,tab=11,focusPath='',query='',baseline=20,decision='psycopg'
+const tabs=['Dependencies','API map','Code map','Decisions','Agent timeline','Scale report','Architecture','Review','Git history','Recommendations','Requirements','Ask CodeLens']
+tabs.forEach((name,i)=>btn(document.querySelector('nav'),name,()=>{tab=i;query='';draw()}))
+function visit(path){focusPath=path;tab=0;draw()}
+window.openTool=(n,scan)=>{
+ if(!data)return
+ pinned=data.rows.find(r=>r.id===scan&&r.id!==data.rows.at(-1).id)||null
+ tab=n;query=''
+ document.body.classList.add('classic')
+ draw()
+ window.scrollTo(0,0)
+}
+$('backStudio').onclick=()=>{document.body.classList.remove('classic');window.scrollTo(0,0)}
+function draw(){
+ window.studioData?.(data)
+
+ if(!data)return
+ const rows=data.rows,row=pinned||rows.at(-1),files=row.files,events=data.events||[]
+ const edges=files.flatMap(f=>(f.imports||[]).map(e=>({...e,from:f.path})))
+ const routes=files.flatMap(f=>(f.routes||[]).map(r=>({...r,file:f.path})))
+ const current=files.find(f=>f.path===focusPath)||files.find(f=>f.imports?.some(e=>e.target))||files.slice().sort((a,b)=>(b.imports?.length||0)-(a.imports?.length||0))[0]
+ focusPath=current?.path||''
+ $('project').textContent=data.project
+ $('stamp').textContent='#'+row.id+' · '+row.stamp+' UTC'+(pinned?' · Replay':'')
+ $('slider').max=rows.length-1;$('slider').value=Math.max(0,rows.findIndex(r=>r.id===row.id))
+ $('warn').textContent=row.errors.join(' • ')
+ $('metrics').replaceChildren()
+ const icons=['M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4','M8 5l-6 7 6 7 M16 5l6 7-6 7 M14 3l-4 18','M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9 M15 3h6v6h-6z M9 6h6','M3 6h18 M3 12h18 M3 18h18 M6 4v4 M17 10v4 M10 16v4']
+ ;[['Source files',files.length],['Languages',new Set(files.map(f=>f.language||'Python')).size],['Imports',edges.length],['API routes',routes.length]].forEach(([title,count],i)=>{
+  const card=add($('metrics'),'div','','metric'),icon=add(card,'div','','icon')
+  icon.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="'+icons[i]+'"/></svg>'
+  const box=add(card,'div');add(box,'p',title);add(box,'strong',count)
+ })
+ document.querySelectorAll('nav button').forEach((b,i)=>b.className=i===tab?'on':'')
+ body.replaceChildren()
+ const bar=add(body,'div','','row tools')
+ add(bar,'h2',tabs[tab])
+ if(tab===11)return assistantView(row,bar)
+ if(tab===10)return requirementsView(row,bar)
+ if(tab===9)return recommendations(row,bar)
+ if(tab===6)return studio(row,files,routes,bar)
+ if(tab===7)return findings(row,files,routes)
+ if(tab===8)return commits(row)
+ if(tab===0&&current){
+   const choose=add(bar,'select');choose.ariaLabel='Focus file'
+   files.forEach(f=>add(choose,'option',f.path));choose.value=current.path;choose.onchange=()=>visit(choose.value)
+   const layout=add(body,'div','','layout'),pane=add(layout,'div'),canvas=add(pane,'div')
+   canvas.id='canvas'
+   const left=add(canvas,'div','','col'),middle=add(canvas,'div','','col'),right=add(canvas,'div','','col')
+   const links=[]
+   function node(col,name,desc,cls,path){
+     const n=btn(col,'',()=>visit(path),cls)
+     if(!path)n.disabled=true
+     add(n,'small',desc);add(n,'b',name);return n
+   }
+   const center=node(middle,current.path,current.language||'Source','focus')
+   for(const e of edges){
+    if(e.target===current.path)links.push([node(left,e.from,'Imported by · L'+e.line,'',e.from),center])
+    if(e.from===current.path)links.push([center,node(right,e.target||e.name,(e.target?'Local':'Unresolved')+' · L'+e.line,e.target?'out':'loose',e.target)])
+   }
+   if(!left.children.length)add(left,'p','No local importers')
+   if(!right.children.length)add(right,'p','No imports detected')
+   add(pane,'div','Read left to right  →  Importer  /  Selected file  /  Dependencies. Gray includes external packages.','legend')
+   const side=add(layout,'aside');add(side,'label','File inspector');add(side,'h2',current.path)
+   add(side,'p',(current.language||'Python')+' · '+current.revision.slice(0,8))
+   add(side,'small','Declared symbols')
+   for(const s of current.symbols||[])add(side,'code',s.name+'   ·   L'+s.line)
+   if(!current.symbols?.length)add(side,'p','No named declarations detected.')
+   add(side,'small','Routes')
+   for(const r of current.routes||[])add(side,'code',r.method+' '+r.url+' · L'+r.line)
+   if(!current.routes?.length)add(side,'p','No mapped endpoints.')
+   add(side,'small','What this means');add(side,'p','An import declares a dependency. Inspect the caller before assuming it runs in production.')
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+   svg.setAttribute('class','wires');canvas.prepend(svg)
+   function paint(){
+    if(!canvas.isConnected)return
+    const box=canvas.getBoundingClientRect()
+    svg.replaceChildren()
+    for(const [a,b] of links){
+      const u=a.getBoundingClientRect(),v=b.getBoundingClientRect(),x=u.right-box.left,y=u.top+u.height/2-box.top,X=v.left-box.left,Y=v.top+v.height/2-box.top,m=(x+X)/2
+      const p=document.createElementNS(svg.namespaceURI,'path')
+      p.setAttribute('d','M'+x+' '+y+' C'+m+' '+y+' '+m+' '+Y+' '+(X-2)+' '+Y+' m-6 -4 l6 4 -6 4')
+      p.setAttribute('fill','none');p.setAttribute('stroke','#659d9c');p.setAttribute('stroke-width','1.8');svg.append(p)
+    }
+   }
+   requestAnimationFrame(paint);window.onresize=paint
+   return
+ }
+
+ const list=add(body,'div','','list')
+ if(!tab)add(list,'h3','No supported files parsed. Check the project and scan warnings.')
+ if(tab===1||tab===2){
+   const search=add(bar,'input');search.placeholder='Search files, paths or methods';search.ariaLabel='Filter';search.value=query
+   function filter(){
+    query=search.value;list.replaceChildren()
+    if(tab===1)add(list,'h3','Declared paths only · router prefixes and runtime registration may differ')
+    let count=0
+    for(const r of tab===1?routes:files){
+      if(!(tab===1?[r.method,r.url,r.file,r.framework]:[r.path,r.language,...(r.symbols||[]).map(s=>s.name)]).join(' ').toLowerCase().includes(query.toLowerCase()))continue
+      count++
+      const line=add(list,'div','','entry')
+      if(tab===1){
+       add(line,'span',r.method,'pill '+r.method.toLowerCase());add(line,'b',r.url);add(line,'p',r.framework)
+       btn(line,r.file+' · L'+r.line,()=>visit(r.file))
+       if(r.handler){
+         add(line,'code',(r.request.join(', ')||'No typed inputs')+' → '+r.response)
+         btn(line,'Trace',()=>{selectedRoute=r.file+' · '+r.method+' '+r.url+' L'+r.line;mode=0;tab=6;draw()})
+       }
+      }else{
+       btn(line,r.path,()=>visit(r.path));add(line,'span',r.language||'Python','pill')
+       add(line,'p',(r.symbols||[]).map(s=>s.name+' L'+s.line).join('  ·  ')||'No named symbols')
+      }
+    }
+    if(!count)add(list,'h3','No matches in this scan.')
+   }
+   search.oninput=filter;filter()
+ }
+ if(tab===3){
+  const keys=Object.keys(data.rules).filter(k=>files.some(f=>k in f.facts))
+  if(!keys.includes(decision))decision=keys[0]
+  const choices=add(list,'div','','entry')
+  for(const k of keys)btn(choices,data.rules[k][0],()=>{decision=k;draw()},k===decision?'on':'')
+  if(!decision)add(list,'h3','No Python decision signals in this scan.')
+  else{
+   for(const f of files)if(decision in f.facts)btn(choices,f.path+' · L'+f.facts[decision],()=>visit(f.path))
+   ;['Possible benefit','Alternative','How to verify'].forEach((label,i)=>{add(list,'h3',label);add(list,'p',data.rules[decision][i+1])})
+   add(list,'h3','Original intent');add(list,'p','Unknown. These teaching notes are based on Python signals.')
+  }
+ }
+ if(tab===4)timeline(list,bar,events)
+ if(tab===5){
+   add(list,'h3','Illustrative demand · assumes stable throughput and 150 ms mean latency')
+   const label=add(list,'label','Requests per second  '),rate=add(label,'input'),out=add(list,'div')
+   rate.type='number';rate.min=1;rate.value=baseline
+   rate.oninput=()=>{out.replaceChildren();baseline=Number(rate.value);if(baseline>0)for(const n of [1,10,100])add(out,'code',n+'×   ·   '+n*baseline+' requests/s   ·   '+(n*baseline*.15).toFixed(1)+' mean in flight')}
+   rate.oninput()
+   for(const [k,rule] of Object.entries(data.rules))if(files.some(f=>k in f.facts))add(list,'p',rule[0]+' — '+rule[3])
+   btn(list,'Print report',()=>print())
+ }
+}
+$('slider').oninput=e=>{if(data){pinned=data.rows[e.target.value];draw()}}
+$('latest').onclick=()=>{pinned=null;draw()}
+let pendingRequirements=false
+async function poll(){
+ try{
+  const next=await(await fetch('/history')).json()
+  const change=data?.paused!==next.paused||data?.rows.at(-1).id!==next.rows.at(-1).id||data?.events[0]?.id!==next.events[0]?.id
+  data=next;window.studioConnection?.(true);window.dispatchEvent(new Event("pulse-sync"))
+  const editing=tab===10&&document.activeElement?.matches('.requirements textarea,.requirements select')
+  if(change&&editing)pendingRequirements=true
+  if((change||pendingRequirements)&&!editing){
+    pendingRequirements=false
+    const active=document.activeElement,typing=active?.type==='search'
+    const scroll=document.querySelector('.stream')?.scrollTop
+    if(!held||tab!==4||document.querySelector('.tools small')?.textContent.includes('paused')!==data.paused){
+      draw()
+      if(typing)document.querySelector('.controls input')?.focus({preventScroll:true})
+      if(scroll&&document.querySelector('.stream'))document.querySelector('.stream').scrollTop=scroll
+    }
+  }
+  $('status').textContent=pinned?'◷ Replay':'● Live locally'
+ }catch{window.dispatchEvent(new Event("pulse-off"));window.studioConnection?.(false);$('status').textContent='Disconnected · retrying'}
+ setTimeout(poll,1000)
+}
+poll()
+</script></html>

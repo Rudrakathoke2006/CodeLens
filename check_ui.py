@@ -1,0 +1,168 @@
+"""Optional browser smoke test. Requires Playwright and Edge or Chrome."""
+import sys, tempfile, shutil, os
+from pathlib import Path
+sys.path.append('.browser')
+from playwright.sync_api import sync_playwright
+from live import launch
+with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+    os.environ['CODELENS_DATA']=tmp
+    root=Path(tmp)/'demo'
+    shutil.copytree('demo',root)
+    server,writer=launch(root,0)
+    try:
+        try: browser=pw.chromium.launch(channel='msedge')
+        except Exception: browser=pw.chromium.launch(channel='chrome')
+        page=browser.new_page(viewport=dict(width=1320,height=900))
+        page.set_default_timeout(5000)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto('http://127.0.0.1:'+str(server.server_port))
+        from playwright.sync_api import expect
+        page.locator('.s-rail').get_by_text('Ask CodeLens',exact=True).click()
+        page.locator('.askSend').wait_for()
+        page.locator('.machine button').wait_for()
+        expect(page.locator('.machine h3')).to_contain_text('threads')
+        page.locator('.askSend').click()
+        expect(page.locator('.answerText')).to_contain_text('PostgreSQL')
+        page.wait_for_timeout(300)
+        page.screenshot(path='ask-preview.png',full_page=True)
+        page.locator('.askSend').click()
+        expect(page.locator('.answers')).to_contain_text('Cache hit')
+        page.get_by_text('Run 3 local trials',exact=True).click()
+        expect(page.locator('.trial')).to_have_count(3)
+        page.locator('.evidenceCard').first.click()
+        expect(page.locator('.focus')).to_contain_text('account.py')
+        page.locator('nav button').nth(10).click()
+        page.locator('.reqItem').first.wait_for()
+        assert page.locator('.reqItem').count()==6
+        page.wait_for_timeout(350)
+        page.screenshot(path='requirements-preview.png',full_page=True)
+        def section(n): page.locator('.reqTabs button').nth(n).click()
+        section(4)
+        page.get_by_text('Set baseline',exact=True).click()
+        section(0)
+        page.get_by_label('Requirement',exact=True).fill('Users must view account history')
+        page.locator('.reqItem').nth(1).click()
+        page.locator('.reqItem').first.click()
+        expect(page.get_by_label('Requirement',exact=True)).to_have_value('Users must view account history')
+        page.get_by_text('Save requirement',exact=True).click()
+        section(4)
+        expect(page.locator('.reqView')).to_contain_text('Edited')
+        section(1)
+        expect(page.locator('.reqView')).to_contain_text('percentile')
+        section(2)
+        expect(page.locator('.reqView')).to_contain_text('account.py')
+        with page.expect_download() as dl:
+            page.locator('.reqActions button').last.click()
+        assert 'account history' in dl.value.path().read_text(encoding='utf8')
+        shutil.copyfile(dl.value.path(),'example-SRS.txt')
+        section(3)
+        page.get_by_text('Apply Database',exact=True).click()
+        assert int(page.locator('.priority input').first.input_value())>40
+        page.locator('.preferences button').click()
+        page.locator('.verdict').wait_for()
+        assert 'PostgreSQL' in page.locator('.verdict').inner_text()
+        page.wait_for_timeout(300)
+        page.screenshot(path='recommendations-preview.png',full_page=True)
+        page.get_by_label('Embedded operation').check()
+        expect(page.locator('.verdict')).to_contain_text('SQLite')
+        page.get_by_label('Server database').check()
+        expect(page.locator('.verdict')).to_contain_text('No eligible')
+        page.locator('.preferences button').click()
+        page.get_by_label('PostgreSQL Relational modeling',exact=True).select_option('1')
+        expect(page.locator('.verdict h2')).to_have_text('SQLite')
+        page.locator('.preferences button').click()
+        page.locator('.priority input').first.press('Home')
+        page.locator('.band').first.click()
+        for choice in ['Language','Framework','Architecture','Database']:
+            page.locator('.choiceTabs button').filter(has_text=choice).click()
+            assert page.locator('.scoreRow').count()==3
+        page.locator('nav button').nth(6).click()
+        page.locator('.block').first.wait_for()
+        assert page.locator('.block').count()==6
+        assert 'verify_user' in page.locator('.map').inner_text()
+        page.locator('.block').filter(has_text='transfers').click()
+        assert 'account_id' in page.locator('aside').inner_text()
+        page.get_by_role('button',name='Zoom in').click()
+        page.get_by_role('button',name='Fit',exact=True).click()
+        page.screenshot(path='preview.png',full_page=True)
+        for name in ['Calls','Classes','ER diagram']:
+            page.get_by_role('button',name=name,exact=True).click()
+            assert page.locator('.block').count()>=3
+        page.locator('nav button').nth(7).click()
+        assert 'verify_user' in page.locator('.list').inner_text()
+        page.locator('nav button').first.click()
+        page.get_by_label('Focus file').select_option('Accounts.java')
+        page.locator('.out').first.click()
+        assert page.locator('.focus').inner_text().endswith('Ledger.kt')
+        def tab(n): page.locator('nav button').nth(n).click()
+        tab(1)
+        assert page.locator('.entry').count()==4
+        page.locator('.tools input').fill('transfers')
+        assert page.locator('.entry').count()==1
+        page.locator('.entry button').click()
+        assert 'gateway.ts' in page.locator('.focus').inner_text()
+        for width in (390,1320):
+            page.set_viewport_size(dict(width=width,height=860))
+            for n in range(12):
+                tab(n)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,n)
+        tab(1)
+        page.locator('.tools input').fill('payments')
+        page.get_by_role('button',name='Trace').click()
+        assert 'create_payment' in page.locator('.map').inner_text()
+        from activity import simulate
+        from playwright.sync_api import expect
+        tab(4)
+        simulate(root)
+        expect(page.locator('.eventrow')).to_have_count(8,timeout=12000)
+        page.locator('.eventrow').filter(has_text='Failed').click()
+        assert 'reported a failure' in page.locator('.details').inner_text()
+        page.screenshot(path='agent-preview.png',full_page=True)
+        page.locator('.host').first.click()
+        expect(page.locator('.eventrow')).to_have_count(2)
+        page.locator('.details button').click()
+        page.get_by_role('button',name='Reset',exact=True).click()
+        page.locator('.controls input').fill('schema')
+        expect(page.locator('.eventrow')).to_have_count(2)
+        page.get_by_role('button',name='Freeze feed').click()
+        page.get_by_role('button',name='Resume feed').click()
+        page.set_viewport_size(dict(width=390,height=860))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        tab(6)
+        from live import record
+        (root/'audit.js').write_text('export function changed(){}')
+        record(writer,root)
+        from playwright.sync_api import expect
+        expect(page.locator('#slider')).to_have_attribute('max','1',timeout=12000)
+        page.locator('#slider').press('Home')
+        assert 'Replay' in page.locator('#stamp').inner_text()
+        page.locator('#latest').click()
+        assert not errors,errors
+        print('Browser checks passed')
+        import subprocess
+        subprocess.run([sys.executable,'export.py',str(root),str(Path(tmp)/'offline.html')],check=True)
+        offline=browser.new_context(offline=True)
+        report=offline.new_page()
+        report.on('pageerror',lambda e:errors.append(str(e)))
+        report.goto((Path(tmp)/'offline.html').as_uri())
+        report.locator('.s-rail').get_by_text('Ask CodeLens',exact=True).click()
+        report.locator('.askSend').click()
+        expect(report.locator('.answerText')).to_contain_text('psycopg')
+        report.locator('nav button').nth(10).click()
+        report.locator('.brief textarea').fill('Use Go and FastAPI. Support 500 concurrent users.')
+        report.locator('.analyze').click()
+        report.locator('.reqTabs button').nth(1).click()
+        expect(report.locator('.reqView')).to_contain_text('expects Python')
+        report.locator('nav button').nth(9).click()
+        expect(report.locator('.verdict h2')).to_have_text('PostgreSQL')
+        report.get_by_label('Embedded operation').check()
+        expect(report.locator('.verdict h2')).to_have_text('SQLite')
+        assert not errors,errors
+        print('Offline report passed')
+        browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        writer.close()
+

@@ -1,0 +1,176 @@
+{
+  "platform": "Windows",
+  "python": "3.12.6",
+  "generated": "2026-12-27 03:43 UTC",
+  "scan": {
+    "files": 1000,
+    "times": [
+      18561,
+      3491,
+      2360
+    ],
+    "median": 3491
+  },
+  "writes": {
+    "writers": 8,
+    "submitted": 480,
+    "stored": 240,
+    "duplicates": 240,
+    "ms": 5675
+  },
+  "recovery": 13,
+  "rank": [
+    {
+      "group": "Database",
+      "priority": "Setup simplicity",
+      "required": "Embedded operation",
+      "expected": "SQLite",
+      "actual": [
+        "SQLite"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Database",
+      "priority": "Concurrent writes",
+      "required": "Server database",
+      "expected": "PostgreSQL",
+      "actual": [
+        "PostgreSQL"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Database",
+      "priority": "Flexible documents",
+      "required": null,
+      "expected": "MongoDB",
+      "actual": [
+        "MongoDB"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Language",
+      "priority": "Rapid iteration",
+      "required": "Direct Python ecosystem",
+      "expected": "Python",
+      "actual": [
+        "Python"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Language",
+      "priority": "Concurrency tooling",
+      "required": "Native binary by default",
+      "expected": "Go",
+      "actual": [
+        "Go"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Framework",
+      "priority": "API contracts",
+      "required": "Automatic OpenAPI in core",
+      "expected": "FastAPI",
+      "actual": [
+        "FastAPI"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Framework",
+      "priority": "Admin tooling",
+      "required": "Built-in admin",
+      "expected": "Django",
+      "actual": [
+        "Django"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Framework",
+      "priority": "Minimal setup",
+      "required": null,
+      "expected": "Express",
+      "actual": [
+        "Express"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Architecture",
+      "priority": "Operational simplicity",
+      "required": "Single application deployment",
+      "expected": "Modular monolith",
+      "actual": [
+        "Modular monolith"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Architecture",
+      "priority": "Background jobs",
+      "required": "Dedicated queue worker",
+      "expected": "Web + worker",
+      "actual": [
+        "Web + worker"
+      ],
+      "pass": true
+    },
+    {
+      "group": "Architecture",
+      "priority": "Independent releases",
+      "required": "Independent service deployment",
+      "expected": "Microservices",
+      "actual": [
+        "Microservices"
+      ],
+      "pass": true
+    }
+  ],
+  "claims": [
+    {
+      "text": "GET /balances [E1]",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "text": "account.py [E1]",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "text": "wrong.py [E1]",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "text": "GET /transfer [E1]",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "text": "account.py [E9]",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "text": "GET /balances",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "text": "account.py uses blockchain [E1]",
+      "expected": false,
+      "accepted": true
+    }
+  ],
+  "compression": {
+    "before": 1599,
+    "after": 43
+  },
+  "generation": null
+}

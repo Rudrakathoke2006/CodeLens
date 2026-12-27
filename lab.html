@@ -1,0 +1,81 @@
+<dialog id="lab9" aria-labelledby="labTitle">
+<style>
+#lab9{width:min(960px,94vw);max-height:92vh;overflow:auto;border:1px solid #394563;border-radius:22px;background:radial-gradient(ellipse at top right,#25365a,transparent 52%),#0c1324;color:#edf3ff;padding:28px;font:14px/1.55 'Segoe UI',sans-serif;text-align:left;box-sizing:border-box}
+#lab9::backdrop{background:#050c1ccc;backdrop-filter:blur(5px)}
+#lab9 :is(button,input,select){background:#19263e;border:1px solid #445677;border-radius:9px;padding:9px;color:white;font:inherit;width:auto}
+#lab9 button{cursor:pointer}#lab9 button:disabled{opacity:.55}
+#lab9 #run9{background:#68efce;color:#082432;font-weight:700}
+#lab9 h2{font-size:29px;margin:3px 0;color:white}
+#lab9 small{color:#69eacc;letter-spacing:2px;font-weight:bold}
+#lab9 p,#lab9 label{color:#b6c6df;margin:6px 0 14px}
+#lab9 .grid9{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:15px 0}
+#lab9 section{display:block;padding:16px;background:#151f34;border:1px solid #33425d;border-radius:14px;min-width:0}
+#lab9 strong{display:block;font-size:23px;color:white}
+#lab9 .row9{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#lab9 canvas{width:100%;height:110px}
+#lab9 code{color:#72edcf;white-space:normal}
+</style>
+<button id="close9" style="float:right" aria-label="Close performance">✕</button>
+<small>CODELENS &nbsp; / &nbsp; PERFORMANCE</small>
+<h2 id="labTitle">How much load can it handle?</h2>
+<p>One client · Local summary endpoint · Synthetic banking ledger</p>
+<div class="row9"><select id="count9" aria-label="Operations per workload"><option>50</option><option selected>100</option><option>200</option></select>
+<button id="run9">Run benchmark →</button><button id="save9" disabled>Export JSON</button><span id="status9" role="status"></span></div>
+<div id="out9" hidden>
+<div class="grid9" id="stats9"></div>
+<section><small>SUMMARY LATENCY &nbsp; / &nbsp; MS</small><canvas width="1100" height="150" id="chart9" aria-label="Successful response times in order"></canvas><div id="range9"></div></section>
+<div class="grid9">
+<section><small>SQLITE • 20,000 ROWS</small><div id="sql9"></div></section>
+<section><small>DEMAND SCENARIOS</small><p><label>Baseline requests/s <input type="number" min="0.01" max="1000000" step="any" value="5" id="base9" style="width:86px"></label></p><div id="scale9"></div></section>
+</div>
+<p>Projections use 70% of observed single-client throughput as a planning budget. Actual parallel capacity requires a separate load test. SQL and HTTP are independent experiments.</p>
+</div>
+</dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id+'9'), offline=location.protocol==='file:', fmt=v=>v==null?'—':v.toFixed(3)
+let data
+function project(){
+ const b=el('base').valueAsNumber, r=data.summary
+ el('scale').innerHTML=!el('base').checkValidity()||!b?'Enter a positive baseline up to 1 million.':r.errors?'Resolve errors before projecting.':[1,10,100].map(n=>'<div>'+n+'× &nbsp; '+Number((n*b).toFixed(2))+' req/s &nbsp; · &nbsp; '+(n*b<=r.rate*.7?'Within budget':'Above budget')+'</div>').join('')
+}
+function render(){
+ const {summary:r,scan:s,indexed:i}=data
+ el('out').hidden=false
+ el('stats').innerHTML=[['Throughput',r.rate.toFixed(1)+' req/s'],['Median',fmt(r.p50)+' ms'],['95th percentile',fmt(r.p95)+' ms'],['99th percentile',fmt(r.p99)+' ms']].map(([k,v])=>'<section>'+k+'<strong>'+v+'</strong></section>').join('')
+ const c=el('chart').getContext('2d'),peak=Math.max(...r.samples,0)
+ el('chart').hidden=!c
+ c?.clearRect(0,0,1100,150)
+ if(c)r.samples.forEach((v,n)=>{const w=1100/r.samples.length,h=v/(peak||1)*145;c.fillStyle=v>r.p95?'#ffb879':'#65dfca';c.fillRect(n*w,150-h,w*.8,h)})
+ el('range').textContent=r.success+' successful · '+r.errors+' errors · Peak '+fmt(peak)+' ms · Orange exceeds p95'
+ el('sql').innerHTML='<strong>'+(i.p50?(s.p50/i.p50).toFixed(1)+'× median speedup':'Unavailable')+'</strong>Scan '+fmt(s.p50)+' ms → Indexed '+fmt(i.p50)+' ms<br><code></code>'
+ el('sql').querySelector('code').textContent=s.plan+' → '+i.plan
+ project()
+ el('save').disabled=false
+}
+el('base').oninput=()=>data&&project()
+el('close').onclick=()=>el('lab').close()
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,baseline:el('base').valueAsNumber},null,2)],{type:'application/json'}))
+ a.download='codelens-performance.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+el('run').onclick=async()=>{
+ el('run').disabled=true;el('save').disabled=true;el('out').hidden=true
+ el('status').textContent='Measuring…'
+ try{
+ const res=await fetch('/benchmark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({count:+el('count').value})})
+ if(!res.ok)throw Error()
+ data=await res.json();render();el('status').textContent='Measured locally · '+new Date(data.timestamp*1000).toLocaleTimeString()
+ }catch{el('status').textContent='Run unavailable. Check the server or retry after another run.'}
+ finally{el('run').disabled=false}
+}
+if(offline){
+ el('run').disabled=el('count').disabled=true
+ el('status').textContent='Illustrative data only. Start CodeLens for live measurements.'
+ data={example:true,summary:{rate:250,p50:4,p95:6,p99:8,success:100,errors:0,samples:Array.from({length:100},(_,i)=>i%20===0?8:i%10===0?6:3+i%3)},scan:{p50:.6,plan:'SCAN ledger'},indexed:{p50:.02,plan:'SEARCH ledger USING INDEX by_account'}}
+ render()
+}
+})()
+</script>
+

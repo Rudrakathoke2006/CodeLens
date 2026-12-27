@@ -1,0 +1,45 @@
+{
+  "name": "build-explorer-local",
+  "publisher": "codelens-student",
+  "displayName": "CodeLens - Local Build Explorer",
+  "description": "Inspect your local project, architecture, SQL schema and scan history in CodeLens.",
+  "version": "0.14.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "buildExplorer.start",
+        "title": "CodeLens: Start Tracking"
+      },
+      {
+        "command": "buildExplorer.stop",
+        "title": "CodeLens: Stop Tracking"
+      },
+      {
+        "command": "buildExplorer.hooks",
+        "title": "CodeLens: Agent Tracking Setup"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "buildExplorer.workspace",
+          "name": "CodeLens",
+          "visibility": "visible"
+        }
+      ]
+    }
+  }
+}
+
