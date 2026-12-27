@@ -29,6 +29,11 @@ exports.register = function(context, getUrl) {
             entry.description='#'+event.id
             entry.tooltip='Last recorded event · '+event.stamp+' UTC · '+event.stage+' · '+event.channel
           }
+          const state=stats.hookState?.[host]
+          if(state){
+            entry.description=(event?'#'+event.id+' / ':'')+'Hook: '+state
+            entry.tooltip=(entry.tooltip||'No recorded event')+' / Hook: '+state+' / Sign-in not checked'
+          }
           result.push(entry)
         }
       }else result.push(item('Waiting for scan…','clock'))

@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.23.0
+
+- Separate hook configuration from historical receipts in the sidebar.
+- Compare lexical and semantic ranking on two internal question sets.
+
 ## 0.22.0
 
 - Rank descriptions written as requests and show fresh benchmark results.

@@ -1,0 +1,508 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "FileHandler",
+        "path": "logging/__init__.py",
+        "line": 1202,
+        "q": "Send log entries to a disk file.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/__init__.py",
+          1202
+        ]
+      },
+      {
+        "name": "StreamHandler",
+        "path": "logging/__init__.py",
+        "line": 1117,
+        "q": "Write logging records to a stream.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/__init__.py",
+          1117
+        ]
+      },
+      {
+        "name": "NullHandler",
+        "path": "logging/__init__.py",
+        "line": 2285,
+        "q": "Which class silently discards log messages?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "logging/__init__.py",
+          286
+        ]
+      },
+      {
+        "name": "getLogger",
+        "path": "logging/__init__.py",
+        "line": 2149,
+        "q": "Retrieve a logger by its name.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "logging/__init__.py",
+          2149
+        ]
+      },
+      {
+        "name": "Timer",
+        "path": "threading.py",
+        "line": 1409,
+        "q": "Execute a callback after a specified delay.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "threading.py",
+          704
+        ]
+      },
+      {
+        "name": "Barrier",
+        "path": "threading.py",
+        "line": 670,
+        "q": "Synchronize threads until a fixed number arrive.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "threading.py",
+          670
+        ]
+      },
+      {
+        "name": "Event",
+        "path": "threading.py",
+        "line": 577,
+        "q": "Which class lets one thread signal other threads with a flag?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "logging/__init__.py",
+          1861
+        ]
+      },
+      {
+        "name": "BoundedSemaphore",
+        "path": "threading.py",
+        "line": 532,
+        "q": "Which semaphore raises an error when released too many times?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "threading.py",
+          532
+        ]
+      },
+      {
+        "name": "TCPServer",
+        "path": "socketserver.py",
+        "line": 392,
+        "q": "Which class handles requests over TCP?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "socketserver.py",
+          392
+        ]
+      },
+      {
+        "name": "UDPServer",
+        "path": "socketserver.py",
+        "line": 523,
+        "q": "Which class serves UDP datagrams?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "socketserver.py",
+          725
+        ]
+      },
+      {
+        "name": "ThreadingMixIn",
+        "path": "socketserver.py",
+        "line": 673,
+        "q": "Handle each incoming request on a separate thread.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "socketserver.py",
+          673
+        ]
+      },
+      {
+        "name": "TestSuite",
+        "path": "unittest/suite.py",
+        "line": 92,
+        "q": "Which class groups multiple tests for running together?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "unittest/suite.py",
+          92
+        ]
+      },
+      {
+        "name": "sleep",
+        "path": "asyncio/tasks.py",
+        "line": 653,
+        "q": "Pause a coroutine for a given number of seconds.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "asyncio/tasks.py",
+          435
+        ]
+      },
+      {
+        "name": "gather",
+        "path": "asyncio/tasks.py",
+        "line": 731,
+        "q": "Collect multiple coroutine results into one future.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "asyncio/tasks.py",
+          731
+        ]
+      },
+      {
+        "name": "shield",
+        "path": "asyncio/tasks.py",
+        "line": 865,
+        "q": "Protect an awaitable from cancellation.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "asyncio/tasks.py",
+          865
+        ]
+      },
+      {
+        "name": "current_task",
+        "path": "asyncio/tasks.py",
+        "line": 36,
+        "q": "Get the task currently running in the event loop.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "asyncio/tasks.py",
+          931
+        ]
+      },
+      {
+        "name": "dedent",
+        "path": "textwrap.py",
+        "line": 419,
+        "q": "Remove the shared leading indentation from multiline text.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "textwrap.py",
+          419
+        ]
+      },
+      {
+        "name": "indent",
+        "path": "textwrap.py",
+        "line": 470,
+        "q": "Add a prefix to selected lines of text.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "textwrap.py",
+          470
+        ]
+      },
+      {
+        "name": "shorten",
+        "path": "textwrap.py",
+        "line": 398,
+        "q": "Truncate a sentence to fit a width and append a placeholder.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "textwrap.py",
+          398
+        ]
+      },
+      {
+        "name": "fill",
+        "path": "textwrap.py",
+        "line": 386,
+        "q": "Wrap a paragraph and return one string instead of a list.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "textwrap.py",
+          373
+        ]
+      }
+    ],
+    "sources": {
+      "logging/__init__": "43f86bbc08fdd5c7b6e697abffe1381f534a92bb32e1f1aee8360d6a142592a1",
+      "threading": "63c306a32ed31551297a360bac0fd00a7aa394f367301d98d67c58f03840ec38",
+      "socketserver": "177f7e4c71a255eecb94ef404df1682843a416b7c5083ae2b07a38016d7e16d7",
+      "unittest/suite": "ed2da92bc9f97c53403ee2d3d12cc53b16a96e85d596ebc887b5a93458f3f6bc",
+      "asyncio/tasks": "6f6aad82d597fea1800004075b9a2481604da0035f1143af1eb267823ec460e3",
+      "textwrap": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "FileHandler",
+        "path": "logging/__init__.py",
+        "line": 1202,
+        "q": "Send log entries to a disk file.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/__init__.py",
+          1202
+        ]
+      },
+      {
+        "name": "StreamHandler",
+        "path": "logging/__init__.py",
+        "line": 1117,
+        "q": "Write logging records to a stream.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/__init__.py",
+          1117
+        ]
+      },
+      {
+        "name": "NullHandler",
+        "path": "logging/__init__.py",
+        "line": 2285,
+        "q": "Which class silently discards log messages?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/__init__.py",
+          286
+        ]
+      },
+      {
+        "name": "getLogger",
+        "path": "logging/__init__.py",
+        "line": 2149,
+        "q": "Retrieve a logger by its name.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "logging/__init__.py",
+          2149
+        ]
+      },
+      {
+        "name": "Timer",
+        "path": "threading.py",
+        "line": 1409,
+        "q": "Execute a callback after a specified delay.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "threading.py",
+          1409
+        ]
+      },
+      {
+        "name": "Barrier",
+        "path": "threading.py",
+        "line": 670,
+        "q": "Synchronize threads until a fixed number arrive.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "threading.py",
+          670
+        ]
+      },
+      {
+        "name": "Event",
+        "path": "threading.py",
+        "line": 577,
+        "q": "Which class lets one thread signal other threads with a flag?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "threading.py",
+          265
+        ]
+      },
+      {
+        "name": "BoundedSemaphore",
+        "path": "threading.py",
+        "line": 532,
+        "q": "Which semaphore raises an error when released too many times?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "threading.py",
+          532
+        ]
+      },
+      {
+        "name": "TCPServer",
+        "path": "socketserver.py",
+        "line": 392,
+        "q": "Which class handles requests over TCP?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "socketserver.py",
+          392
+        ]
+      },
+      {
+        "name": "UDPServer",
+        "path": "socketserver.py",
+        "line": 523,
+        "q": "Which class serves UDP datagrams?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "socketserver.py",
+          523
+        ]
+      },
+      {
+        "name": "ThreadingMixIn",
+        "path": "socketserver.py",
+        "line": 673,
+        "q": "Handle each incoming request on a separate thread.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "socketserver.py",
+          673
+        ]
+      },
+      {
+        "name": "TestSuite",
+        "path": "unittest/suite.py",
+        "line": 92,
+        "q": "Which class groups multiple tests for running together?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "unittest/suite.py",
+          92
+        ]
+      },
+      {
+        "name": "sleep",
+        "path": "asyncio/tasks.py",
+        "line": 653,
+        "q": "Pause a coroutine for a given number of seconds.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "asyncio/tasks.py",
+          472
+        ]
+      },
+      {
+        "name": "gather",
+        "path": "asyncio/tasks.py",
+        "line": 731,
+        "q": "Collect multiple coroutine results into one future.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "asyncio/tasks.py",
+          731
+        ]
+      },
+      {
+        "name": "shield",
+        "path": "asyncio/tasks.py",
+        "line": 865,
+        "q": "Protect an awaitable from cancellation.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "asyncio/tasks.py",
+          865
+        ]
+      },
+      {
+        "name": "current_task",
+        "path": "asyncio/tasks.py",
+        "line": 36,
+        "q": "Get the task currently running in the event loop.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "asyncio/tasks.py",
+          36
+        ]
+      },
+      {
+        "name": "dedent",
+        "path": "textwrap.py",
+        "line": 419,
+        "q": "Remove the shared leading indentation from multiline text.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "textwrap.py",
+          419
+        ]
+      },
+      {
+        "name": "indent",
+        "path": "textwrap.py",
+        "line": 470,
+        "q": "Add a prefix to selected lines of text.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "textwrap.py",
+          470
+        ]
+      },
+      {
+        "name": "shorten",
+        "path": "textwrap.py",
+        "line": 398,
+        "q": "Truncate a sentence to fit a width and append a placeholder.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "textwrap.py",
+          398
+        ]
+      },
+      {
+        "name": "fill",
+        "path": "textwrap.py",
+        "line": 386,
+        "q": "Wrap a paragraph and return one string instead of a list.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "textwrap.py",
+          373
+        ]
+      }
+    ],
+    "sources": {
+      "logging/__init__": "43f86bbc08fdd5c7b6e697abffe1381f534a92bb32e1f1aee8360d6a142592a1",
+      "threading": "63c306a32ed31551297a360bac0fd00a7aa394f367301d98d67c58f03840ec38",
+      "socketserver": "177f7e4c71a255eecb94ef404df1682843a416b7c5083ae2b07a38016d7e16d7",
+      "unittest/suite": "ed2da92bc9f97c53403ee2d3d12cc53b16a96e85d596ebc887b5a93458f3f6bc",
+      "asyncio/tasks": "6f6aad82d597fea1800004075b9a2481604da0035f1143af1eb267823ec460e3",
+      "textwrap": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c"
+    },
+    "python": "3.12.6"
+  }
+}

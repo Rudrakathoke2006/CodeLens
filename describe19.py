@@ -15,6 +15,8 @@ def terms(text):
                 word=word[:-len(suffix)]+('y' if suffix=='ies' else '')
                 break
         if len(word)>4 and word.endswith('e'):word=word[:-1]
+        if len(word)>=4 and word.endswith(('gg','tt','pp','nn')):word=word[:-1]
+        word={'logger':'log','logg':'log','send':'write','writ':'write','retriev':'get','fetch':'get','discard':'ignore','ignored':'ignore','collect':'gather','aggregat':'gather','protect':'shield','delay':'wait','paus':'wait','signal':'notify','synchroniz':'sync','synchronization':'sync','receiv':'read','duplicat':'copy','creat':'create'}.get(word,word)
         yield hashlib.blake2s(word.encode(),digest_size=6).hexdigest()
 
 def index(tree,symbols):
@@ -26,6 +28,9 @@ def index(tree,symbols):
         doc=ast.get_docstring(node,clean=False) or ''
         item['category']='class' if isinstance(node,ast.ClassDef) else 'function'
         item['docId']=semantic20.record(node.name,doc,item['category'])
+        if isinstance(node,ast.ClassDef):
+            bases=' '.join(n.id for n in node.bases if isinstance(n,ast.Name))
+            if bases:doc+=' '+bases
         if doc:item['docKeys']=list(dict.fromkeys(terms(doc[:450])))[:40]
 
 def lookup(q,docs):

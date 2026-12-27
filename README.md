@@ -1,3 +1,7 @@
+# CodeLens 0.23.0 | Search and agent diagnostics
+
+[Phase 23 guide](PHASE23.md). Previous releases follow.
+
 # CodeLens 0.22.0 | Everyday language and agent receipts
 
 [Start here](PHASE22.md). Earlier releases follow.

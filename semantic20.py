@@ -22,8 +22,11 @@ def preference(q,row):
     score=1.
     if re.search(r'\b(class|exception)\b',s) and kind=='function':score*=.35
     if re.search(r'\b(function|method)\b',s) and kind=='class':score*=.45
-    if row.get('nested') and 'method' not in s:score*=.76
-    if row['text'][9:].startswith('_') and 'private' not in s:score*=.78
+    if row.get('nested') and 'method' not in s:score*=.65
+    if row['text'][9:].startswith('_') and 'private' not in s:score*=.55
+    if re.search(r'\b(class|exception)\b',s) and kind=='class':
+        words=set(identifier(row['text'][9:]).lower().split())
+        if words & set(re.findall(r'[a-z]+',s)):score*=1.09
     return score
 
 def record(name,doc,kind=''):
@@ -65,6 +68,6 @@ def search(q,docs,lexical,encoder):
     for row in rows:
         sim=float(query @ pool[row['docId']])
         if sim<.24:continue
-        score=.65*sim*preference(q,row)+.35*scores.get((row['path'],row['line']),0)
+        score=.68*sim*preference(q,row)+.32*scores.get((row['path'],row['line']),0)
         ranks.append(dict(row,score=round(score,5)))
     return sorted(ranks,key=lambda r:(-r['score'],r['path'],r['line']))[:6],None

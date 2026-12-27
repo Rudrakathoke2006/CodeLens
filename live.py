@@ -238,7 +238,9 @@ class Dashboard(BaseHTTPRequestHandler):
                     stats=dict(id=scan_id,files=len(items),routes=sum(len(f['routes']) for f in items),
                         tables=sum(len(f.get('tables',[])) for f in items),warnings=len(snapshot['errors']))
                     self.server.last_summary=stats
-                body=json.dumps(dict(stats,agents=recent_agents(db),paused=paused(db))).encode()
+                import verify21
+                states={host.title():verify21.setup(self.server.root,host) for host in ('claude','cursor')}
+                body=json.dumps(dict(stats,agents=recent_agents(db),paused=paused(db),hookState=states)).encode()
             mime='application/json'
         elif self.path == "/history":
             body = json.dumps(history(self.server.filename,self.server.root)).encode()
