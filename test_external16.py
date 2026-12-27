@@ -32,8 +32,8 @@ class Release16(unittest.TestCase):
         self.assertFalse(self.playback('cursor',[])['passed'])
     def test_cursor_subprocess_fixture(self):
         self.assertTrue(self.playback('cursor',[dict(type='system',subtype='init',session_id='example'),
-            dict(type='tool_call',subtype='completed',call_id='a',tool_call=dict(writeToolCall=dict(args=dict(path='TEMP_FILE'),result=dict(success={}))))])['passed'])
+            dict(type='tool_call',subtype='completed',call_id='a',tool_call=dict(writeToolCall=dict(args=dict(path='TEMP_FILE'),result=dict(success={})))),dict(type='result',subtype='success')])['passed'])
     def test_claude_subprocess_fixture(self):
         self.assertTrue(self.playback('claude',[dict(type='system',subtype='init',session_id='example'),
             dict(type='assistant',message=dict(content=[dict(type='tool_use',id='a',name='Write',input=dict(file_path='TEMP_FILE'))])),
-            dict(type='user',message=dict(content=[dict(type='tool_result',tool_use_id='a')]))])['passed'])
+            dict(type='user',message=dict(content=[dict(type='tool_result',tool_use_id='a')])),dict(type='result',subtype='success')])['passed'])

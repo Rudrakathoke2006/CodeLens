@@ -1,0 +1,406 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "approveCardRefund",
+        "path": "billing core/refunds.py",
+        "line": 1,
+        "q": "Which helper approves a card refund?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          1
+        ]
+      },
+      {
+        "name": "rejectCardRefund",
+        "path": "billing core/refunds.py",
+        "line": 2,
+        "q": "How can I reject a card refund?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          2
+        ]
+      },
+      {
+        "name": "refundCardFee",
+        "path": "billing core/refunds.py",
+        "line": 3,
+        "q": "Where do I refund the card fee?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          3
+        ]
+      },
+      {
+        "name": "getRefundStatus",
+        "path": "billing core/refunds.py",
+        "line": 4,
+        "q": "Which method gets the refund status?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          4
+        ]
+      },
+      {
+        "name": "cancelRequest",
+        "path": "billing core/refunds.py",
+        "line": 5,
+        "q": "In \"billing core\\refunds.py\", cancel a request.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          5
+        ]
+      },
+      {
+        "name": "cancelRequest",
+        "path": "orders/refunds.py",
+        "line": 1,
+        "q": "In orders\\refunds.py, cancel a request.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "billing core/refunds.py",
+          5
+        ]
+      },
+      {
+        "name": "approveOrderRefund",
+        "path": "orders/refunds.py",
+        "line": 2,
+        "q": "What approves order refunds?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "orders/refunds.py",
+          2
+        ]
+      },
+      {
+        "name": "getOrderStatus",
+        "path": "orders/refunds.py",
+        "line": 3,
+        "q": "Which helper gets the order status?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "orders/refunds.py",
+          3
+        ]
+      },
+      {
+        "name": "refundOrderFee",
+        "path": "orders/refunds.py",
+        "line": 4,
+        "q": "Where can I refund order fees?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "orders/refunds.py",
+          4
+        ]
+      },
+      {
+        "name": "readHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 1,
+        "q": "Which method reads HTTP headers?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          1
+        ]
+      },
+      {
+        "name": "writeHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 2,
+        "q": "How do I write HTTP headers?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          2
+        ]
+      },
+      {
+        "name": "redactHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 3,
+        "q": "What redacts HTTP headers?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          3
+        ]
+      },
+      {
+        "name": "getCPUUsage",
+        "path": "telemetry.py",
+        "line": 4,
+        "q": "Where can I get CPU usage?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          4
+        ]
+      },
+      {
+        "name": "resetCPUCounter",
+        "path": "telemetry.py",
+        "line": 5,
+        "q": "Which function resets the CPU counter?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          5
+        ]
+      },
+      {
+        "name": "clearErrorLog",
+        "path": "telemetry.py",
+        "line": 6,
+        "q": "Where can I clear error logs?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          6
+        ]
+      },
+      {
+        "name": "writeErrorLog",
+        "path": "telemetry.py",
+        "line": 7,
+        "q": "What writes error logs?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "telemetry.py",
+          7
+        ]
+      }
+    ],
+    "sources": {
+      "billing core/refunds": "16aa79cc3824471f283d83a2c5d2133ce6c9f90e4df1e00869a03fd8226c06db",
+      "orders/refunds": "cc8832dc243322bfbc8f2fa050297b0506a55d5fd78a607349d0911f81b047ad",
+      "telemetry": "46c432681ee293b59dcd22d873d43c455bdf3233708a02d8b566df5e1ab5dd56"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "approveCardRefund",
+        "path": "billing core/refunds.py",
+        "line": 1,
+        "q": "Which helper approves a card refund?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          1
+        ]
+      },
+      {
+        "name": "rejectCardRefund",
+        "path": "billing core/refunds.py",
+        "line": 2,
+        "q": "How can I reject a card refund?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          2
+        ]
+      },
+      {
+        "name": "refundCardFee",
+        "path": "billing core/refunds.py",
+        "line": 3,
+        "q": "Where do I refund the card fee?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          3
+        ]
+      },
+      {
+        "name": "getRefundStatus",
+        "path": "billing core/refunds.py",
+        "line": 4,
+        "q": "Which method gets the refund status?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          4
+        ]
+      },
+      {
+        "name": "cancelRequest",
+        "path": "billing core/refunds.py",
+        "line": 5,
+        "q": "In \"billing core\\refunds.py\", cancel a request.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          5
+        ]
+      },
+      {
+        "name": "cancelRequest",
+        "path": "orders/refunds.py",
+        "line": 1,
+        "q": "In orders\\refunds.py, cancel a request.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "billing core/refunds.py",
+          5
+        ]
+      },
+      {
+        "name": "approveOrderRefund",
+        "path": "orders/refunds.py",
+        "line": 2,
+        "q": "What approves order refunds?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "orders/refunds.py",
+          2
+        ]
+      },
+      {
+        "name": "getOrderStatus",
+        "path": "orders/refunds.py",
+        "line": 3,
+        "q": "Which helper gets the order status?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "orders/refunds.py",
+          3
+        ]
+      },
+      {
+        "name": "refundOrderFee",
+        "path": "orders/refunds.py",
+        "line": 4,
+        "q": "Where can I refund order fees?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "orders/refunds.py",
+          4
+        ]
+      },
+      {
+        "name": "readHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 1,
+        "q": "Which method reads HTTP headers?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          1
+        ]
+      },
+      {
+        "name": "writeHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 2,
+        "q": "How do I write HTTP headers?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          2
+        ]
+      },
+      {
+        "name": "redactHTTPHeaders",
+        "path": "telemetry.py",
+        "line": 3,
+        "q": "What redacts HTTP headers?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          3
+        ]
+      },
+      {
+        "name": "getCPUUsage",
+        "path": "telemetry.py",
+        "line": 4,
+        "q": "Where can I get CPU usage?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          4
+        ]
+      },
+      {
+        "name": "resetCPUCounter",
+        "path": "telemetry.py",
+        "line": 5,
+        "q": "Which function resets the CPU counter?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          5
+        ]
+      },
+      {
+        "name": "clearErrorLog",
+        "path": "telemetry.py",
+        "line": 6,
+        "q": "Where can I clear error logs?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          6
+        ]
+      },
+      {
+        "name": "writeErrorLog",
+        "path": "telemetry.py",
+        "line": 7,
+        "q": "What writes error logs?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "telemetry.py",
+          7
+        ]
+      }
+    ],
+    "sources": {
+      "billing core/refunds": "16aa79cc3824471f283d83a2c5d2133ce6c9f90e4df1e00869a03fd8226c06db",
+      "orders/refunds": "cc8832dc243322bfbc8f2fa050297b0506a55d5fd78a607349d0911f81b047ad",
+      "telemetry": "46c432681ee293b59dcd22d873d43c455bdf3233708a02d8b566df5e1ab5dd56"
+    },
+    "python": "3.12.6"
+  }
+}

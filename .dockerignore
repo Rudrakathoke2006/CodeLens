@@ -31,3 +31,8 @@ Phase*-demo.html
 
 !baseline24.json
 !results24.json
+
+!baseline25.json
+!results25.json
+!transfer-old25.json
+!transfer-new25.json

@@ -250,7 +250,7 @@ class Assistant:
         original=q
         q,docs,notice=scope24.scope(q,docs)
         if notice:alerts.append(notice)
-        ranked=(scope24.action(q,docs) if original!=q else []) or scope24.conversions(q,docs)
+        ranked=(scope24.action(q,docs) if original!=q else []) or scope24.conversions(q,docs) or scope24.representation(q,docs)
         if not ranked:
             q=original
             ranked=lookup(q,docs)

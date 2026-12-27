@@ -1,0 +1,408 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "asdict",
+        "path": "dataclasses.py",
+        "line": 1308,
+        "q": "Turn a data class instance into a dictionary.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "dataclasses.py",
+          1308
+        ]
+      },
+      {
+        "name": "astuple",
+        "path": "dataclasses.py",
+        "line": 1389,
+        "q": "Convert a data class into a tuple.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          196
+        ]
+      },
+      {
+        "name": "replace",
+        "path": "dataclasses.py",
+        "line": 1540,
+        "q": "Make a copy of a dataclass with some fields changed.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "dataclasses.py",
+          1450
+        ]
+      },
+      {
+        "name": "fields",
+        "path": "dataclasses.py",
+        "line": 1278,
+        "q": "Which helper lists the fields of a dataclass?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "dataclasses.py",
+          1389
+        ]
+      },
+      {
+        "name": "DictReader",
+        "path": "csv.py",
+        "line": 83,
+        "q": "Which class reads CSV rows into dictionaries?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "csv.py",
+          83
+        ]
+      },
+      {
+        "name": "DictWriter",
+        "path": "csv.py",
+        "line": 137,
+        "q": "Which class writes dictionaries as CSV rows?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "csv.py",
+          137
+        ]
+      },
+      {
+        "name": "Sniffer",
+        "path": "csv.py",
+        "line": 172,
+        "q": "Find the class that guesses a CSV dialect.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "csv.py",
+          26
+        ]
+      },
+      {
+        "name": "suppress",
+        "path": "contextlib.py",
+        "line": 429,
+        "q": "Ignore specified exceptions inside a with block.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          429
+        ]
+      },
+      {
+        "name": "closing",
+        "path": "contextlib.py",
+        "line": 338,
+        "q": "Close a resource when leaving a context.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          338
+        ]
+      },
+      {
+        "name": "redirect_stdout",
+        "path": "contextlib.py",
+        "line": 407,
+        "q": "Send standard output to a different stream.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          407
+        ]
+      },
+      {
+        "name": "redirect_stderr",
+        "path": "contextlib.py",
+        "line": 423,
+        "q": "Redirect standard error to another stream.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "contextlib.py",
+          423
+        ]
+      },
+      {
+        "name": "copytree",
+        "path": "shutil.py",
+        "line": 557,
+        "q": "Copy an entire directory recursively.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          557
+        ]
+      },
+      {
+        "name": "rmtree",
+        "path": "shutil.py",
+        "line": 710,
+        "q": "Delete a directory tree recursively.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          710
+        ]
+      },
+      {
+        "name": "which",
+        "path": "shutil.py",
+        "line": 1486,
+        "q": "Find an executable on the search path.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          1486
+        ]
+      },
+      {
+        "name": "make_archive",
+        "path": "shutil.py",
+        "line": 1107,
+        "q": "How can I create a compressed archive?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          1107
+        ]
+      },
+      {
+        "name": "move",
+        "path": "shutil.py",
+        "line": 805,
+        "q": "Relocate a file or directory.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "shutil.py",
+          1305
+        ]
+      }
+    ],
+    "sources": {
+      "dataclasses": "690d02d50b2030869b3b030207ba78b23987145a9a5fcfeb26ac32039a41fda1",
+      "csv": "46004923196e98a67f87d30da64d070027c81f144f5ac91242fbfae33507dda8",
+      "contextlib": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "shutil": "b43720627b9901a1bcdd22bd9ca290596ecffbcfeae8521a145c113ade12ef41"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "asdict",
+        "path": "dataclasses.py",
+        "line": 1308,
+        "q": "Turn a data class instance into a dictionary.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "csv.py",
+          83
+        ]
+      },
+      {
+        "name": "astuple",
+        "path": "dataclasses.py",
+        "line": 1389,
+        "q": "Convert a data class into a tuple.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "csv.py",
+          137
+        ]
+      },
+      {
+        "name": "replace",
+        "path": "dataclasses.py",
+        "line": 1540,
+        "q": "Make a copy of a dataclass with some fields changed.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "dataclasses.py",
+          1450
+        ]
+      },
+      {
+        "name": "fields",
+        "path": "dataclasses.py",
+        "line": 1278,
+        "q": "Which helper lists the fields of a dataclass?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "dataclasses.py",
+          1278
+        ]
+      },
+      {
+        "name": "DictReader",
+        "path": "csv.py",
+        "line": 83,
+        "q": "Which class reads CSV rows into dictionaries?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "csv.py",
+          83
+        ]
+      },
+      {
+        "name": "DictWriter",
+        "path": "csv.py",
+        "line": 137,
+        "q": "Which class writes dictionaries as CSV rows?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "csv.py",
+          137
+        ]
+      },
+      {
+        "name": "Sniffer",
+        "path": "csv.py",
+        "line": 172,
+        "q": "Find the class that guesses a CSV dialect.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "csv.py",
+          26
+        ]
+      },
+      {
+        "name": "suppress",
+        "path": "contextlib.py",
+        "line": 429,
+        "q": "Ignore specified exceptions inside a with block.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          429
+        ]
+      },
+      {
+        "name": "closing",
+        "path": "contextlib.py",
+        "line": 338,
+        "q": "Close a resource when leaving a context.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          338
+        ]
+      },
+      {
+        "name": "redirect_stdout",
+        "path": "contextlib.py",
+        "line": 407,
+        "q": "Send standard output to a different stream.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          407
+        ]
+      },
+      {
+        "name": "redirect_stderr",
+        "path": "contextlib.py",
+        "line": 423,
+        "q": "Redirect standard error to another stream.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "contextlib.py",
+          423
+        ]
+      },
+      {
+        "name": "copytree",
+        "path": "shutil.py",
+        "line": 557,
+        "q": "Copy an entire directory recursively.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shutil.py",
+          557
+        ]
+      },
+      {
+        "name": "rmtree",
+        "path": "shutil.py",
+        "line": 710,
+        "q": "Delete a directory tree recursively.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shutil.py",
+          710
+        ]
+      },
+      {
+        "name": "which",
+        "path": "shutil.py",
+        "line": 1486,
+        "q": "Find an executable on the search path.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shutil.py",
+          1486
+        ]
+      },
+      {
+        "name": "make_archive",
+        "path": "shutil.py",
+        "line": 1107,
+        "q": "How can I create a compressed archive?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shutil.py",
+          1107
+        ]
+      },
+      {
+        "name": "move",
+        "path": "shutil.py",
+        "line": 805,
+        "q": "Relocate a file or directory.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shutil.py",
+          805
+        ]
+      }
+    ],
+    "sources": {
+      "dataclasses": "690d02d50b2030869b3b030207ba78b23987145a9a5fcfeb26ac32039a41fda1",
+      "csv": "46004923196e98a67f87d30da64d070027c81f144f5ac91242fbfae33507dda8",
+      "contextlib": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6",
+      "shutil": "b43720627b9901a1bcdd22bd9ca290596ecffbcfeae8521a145c113ade12ef41"
+    },
+    "python": "3.12.6"
+  }
+}

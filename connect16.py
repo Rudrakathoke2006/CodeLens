@@ -63,6 +63,8 @@ def invoke(host,cmd,root,prompt,timeout=None):
             stream=consume(root,proc.stdout,host)
             code=proc.wait()
             if expired.is_set():return 124,[]
+            if not code and not stream.failed and not stream.completed:
+                return 125,stream.edits
             return code or int(stream.failed),stream.edits
         finally:
             if timer:timer.cancel()
@@ -111,12 +113,14 @@ def main():
         result=probe(opts.host,cmd)
         print(json.dumps(result))
         if result['exit']==124:print('Probe timed out after 150 seconds.')
+        elif result['exit']==125:print('Incomplete stream. A successful final result and closed tool calls are required.')
         elif result['exit']:print('Agent reported an error. Check account access and file permissions.')
         elif not result['file']:print('Expected file content missing. Verify the client permits this edit.')
         elif not result['receipt']:print('File found without matching completion event. Check stream format.')
         return 0 if result['passed'] else 1
     if not opts.project or not opts.project.is_dir():p.error('Choose a trusted --project directory')
     code,changes=invoke(opts.host,cmd,opts.project.resolve(),input('Task to send to the agent > '))
+    if code==125:print('Incomplete agent stream. Check the project before retrying.')
     print('Recorded edits',len(changes))
     return code
 

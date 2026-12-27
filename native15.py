@@ -67,6 +67,7 @@ class ClientTrace:
         self.session=None
         self.pending={}
         self.failed=False
+        self.completed=False
         self.edits=[]
         self.usage=None
     def save(self,stage,key,**kwargs):
@@ -82,7 +83,12 @@ class ClientTrace:
     def feed(self,obj):
         if not isinstance(obj,dict):return
         if obj.get('type')=='system' and obj.get('subtype')=='init':
-            self.session=obj.get('session_id')
+            sid=obj.get('session_id')
+            if not isinstance(sid,str) or not sid.strip():return
+            if self.session or self.completed:
+                self.failed=True
+                return
+            self.session=sid
             self.pending.clear()
             if self.session:
                 self.save('SessionStart','init')
@@ -91,7 +97,9 @@ class ClientTrace:
         if obj.get('type')=='result' and (obj.get('is_error') or str(obj.get('subtype','')).startswith('error')):
             self.failed=True
         if not self.session:return
+        if obj.get('session_id') not in (None,self.session):return
         if obj.get('type')=='result':
+            self.completed=(obj.get('subtype')=='success' and not self.failed and not self.pending)
             self.save('Stop','result')
             self.session=None
         elif self.host=='Claude':

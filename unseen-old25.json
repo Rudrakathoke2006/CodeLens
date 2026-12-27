@@ -1,0 +1,312 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "reserve",
+        "path": "warehouse north/stock.py",
+        "line": 1,
+        "q": "Inside \"warehouse north\\stock.py\", reserve an item.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "warehouse north/stock.py",
+          1
+        ]
+      },
+      {
+        "name": "release",
+        "path": "warehouse north/stock.py",
+        "line": 2,
+        "q": "In \"warehouse north\\stock.py\", release a reservation.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "warehouse north/stock.py",
+          2
+        ]
+      },
+      {
+        "name": "countAvailable",
+        "path": "warehouse north/stock.py",
+        "line": 3,
+        "q": "How many items are available?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "warehouse north/stock.py",
+          3
+        ]
+      },
+      {
+        "name": "reserve",
+        "path": "warehouse south/stock.py",
+        "line": 1,
+        "q": "In \"warehouse south\\stock.py\", reserve an item.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "warehouse north/stock.py",
+          1
+        ]
+      },
+      {
+        "name": "release",
+        "path": "warehouse south/stock.py",
+        "line": 2,
+        "q": "From \"warehouse south\\stock.py\", release inventory.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "warehouse north/stock.py",
+          2
+        ]
+      },
+      {
+        "name": "countExpired",
+        "path": "warehouse south/stock.py",
+        "line": 3,
+        "q": "Which helper counts expired items?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "warehouse south/stock.py",
+          3
+        ]
+      },
+      {
+        "name": "to_json",
+        "path": "receipts.py",
+        "line": 1,
+        "q": "Convert a receipt to JSON.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "receipts.py",
+          1
+        ]
+      },
+      {
+        "name": "as_text",
+        "path": "receipts.py",
+        "line": 2,
+        "q": "Turn a receipt into text.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "receipts.py",
+          2
+        ]
+      },
+      {
+        "name": "readBarcode",
+        "path": "receipts.py",
+        "line": 3,
+        "q": "Which helper reads a barcode?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "receipts.py",
+          3
+        ]
+      },
+      {
+        "name": "to_json",
+        "path": "audit.py",
+        "line": 1,
+        "q": "Convert an audit to JSON.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "audit.py",
+          1
+        ]
+      },
+      {
+        "name": "as_text",
+        "path": "audit.py",
+        "line": 2,
+        "q": "Turn an audit into text.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "audit.py",
+          2
+        ]
+      },
+      {
+        "name": "recordChange",
+        "path": "audit.py",
+        "line": 3,
+        "q": "What records changes?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "audit.py",
+          3
+        ]
+      }
+    ],
+    "sources": {
+      "warehouse north/stock": "97a5460bfd92ca673169d306c977d69d45b773c9bc7477ba252c6bbf4b941249",
+      "warehouse south/stock": "ad177b5d804fdf1cee075078ba7a26a3274ecc79f1496be92946d4d952d47d0a",
+      "receipts": "4b4a65bd5c086ce5cbeace1a9125984e76b8f72fdc48e824424dee14fb1c5656",
+      "audit": "cc36ce6a1735f45d44ef5a63863ec5e239d434263c4f32751e375920df6a2130"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "reserve",
+        "path": "warehouse north/stock.py",
+        "line": 1,
+        "q": "Inside \"warehouse north\\stock.py\", reserve an item.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse north/stock.py",
+          1
+        ]
+      },
+      {
+        "name": "release",
+        "path": "warehouse north/stock.py",
+        "line": 2,
+        "q": "In \"warehouse north\\stock.py\", release a reservation.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse north/stock.py",
+          2
+        ]
+      },
+      {
+        "name": "countAvailable",
+        "path": "warehouse north/stock.py",
+        "line": 3,
+        "q": "How many items are available?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse north/stock.py",
+          3
+        ]
+      },
+      {
+        "name": "reserve",
+        "path": "warehouse south/stock.py",
+        "line": 1,
+        "q": "In \"warehouse south\\stock.py\", reserve an item.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse north/stock.py",
+          1
+        ]
+      },
+      {
+        "name": "release",
+        "path": "warehouse south/stock.py",
+        "line": 2,
+        "q": "From \"warehouse south\\stock.py\", release inventory.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse north/stock.py",
+          2
+        ]
+      },
+      {
+        "name": "countExpired",
+        "path": "warehouse south/stock.py",
+        "line": 3,
+        "q": "Which helper counts expired items?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "warehouse south/stock.py",
+          3
+        ]
+      },
+      {
+        "name": "to_json",
+        "path": "receipts.py",
+        "line": 1,
+        "q": "Convert a receipt to JSON.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "receipts.py",
+          1
+        ]
+      },
+      {
+        "name": "as_text",
+        "path": "receipts.py",
+        "line": 2,
+        "q": "Turn a receipt into text.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "receipts.py",
+          2
+        ]
+      },
+      {
+        "name": "readBarcode",
+        "path": "receipts.py",
+        "line": 3,
+        "q": "Which helper reads a barcode?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "receipts.py",
+          3
+        ]
+      },
+      {
+        "name": "to_json",
+        "path": "audit.py",
+        "line": 1,
+        "q": "Convert an audit to JSON.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "audit.py",
+          1
+        ]
+      },
+      {
+        "name": "as_text",
+        "path": "audit.py",
+        "line": 2,
+        "q": "Turn an audit into text.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "audit.py",
+          2
+        ]
+      },
+      {
+        "name": "recordChange",
+        "path": "audit.py",
+        "line": 3,
+        "q": "What records changes?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "audit.py",
+          3
+        ]
+      }
+    ],
+    "sources": {
+      "warehouse north/stock": "97a5460bfd92ca673169d306c977d69d45b773c9bc7477ba252c6bbf4b941249",
+      "warehouse south/stock": "ad177b5d804fdf1cee075078ba7a26a3274ecc79f1496be92946d4d952d47d0a",
+      "receipts": "4b4a65bd5c086ce5cbeace1a9125984e76b8f72fdc48e824424dee14fb1c5656",
+      "audit": "cc36ce6a1735f45d44ef5a63863ec5e239d434263c4f32751e375920df6a2130"
+    },
+    "python": "3.12.6"
+  }
+}

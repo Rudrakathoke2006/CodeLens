@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.25.0
+
+- Recognize quoted Windows paths and conversion targets.
+- Reject interrupted agent tasks even when a tool wrote a file.
+
 ## 0.24.0
 
 - Scope questions to one file and resolve ordered conversions.

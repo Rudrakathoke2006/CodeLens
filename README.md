@@ -1,3 +1,7 @@
+# Phase 25 - Windows x64
+
+[Installation, evidence and agent setup](PHASE25.md). Open Phase25-demo.html in the ZIP. Marketplace listing and signed-in agent edits remain unverified.
+
 # Phase 24 - Windows x64
 
 [Installation, test results and agent setup](PHASE24.md). Open Phase24-demo.html in the ZIP for the offline dashboard. Marketplace listing and authenticated provider edits remain unverified.
