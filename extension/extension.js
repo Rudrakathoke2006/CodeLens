@@ -71,10 +71,23 @@ function activate(context) {
       vscode.window.showInformationMessage('Merge into '+setup+' in this trusted project. Restart '+choice+'. Hooks run even when the dashboard is closed.')
     })
   }
+  async function streams(){
+    const target=workspace()
+    if(!target)return
+    const quote=s=>"'"+s.replaceAll("'","''")+"'"
+    const pathToReceiver=quote(path.join(base,'native15.py'))
+    const project=quote(target.uri.fsPath)
+    const commands=['codex exec --json','claude -p --verbose --output-format stream-json','cursor-agent -p --output-format stream-json']
+    const lines=['# PowerShell examples for this workspace','Review the task and choose one line. Each command invokes the agent account. Use either a stream or hooks to avoid duplicate activity.','']
+    commands.forEach((cmd,i)=>lines.push('    '+cmd+" 'REPLACE WITH YOUR TASK' | "+python+' -E -s '+pathToReceiver+' '+project+' '+['codex','claude','cursor'][i]))
+    const doc=await vscode.workspace.openTextDocument({language:'markdown',content:lines.join('\n')})
+    await vscode.window.showTextDocument(doc)
+  }
   context.subscriptions.push(output,status,{dispose:stop},
     vscode.commands.registerCommand('buildExplorer.start',start),
     vscode.commands.registerCommand('buildExplorer.stop',stop),
     vscode.commands.registerCommand('buildExplorer.hooks',hooks),
+    vscode.commands.registerCommand('buildExplorer.streams',streams),
     vscode.workspace.onDidChangeWorkspaceFolders(stop),
     vscode.workspace.onDidSaveTextDocument(doc=>{
       if(!child || doc.uri.scheme !== 'file' || vscode.workspace.getWorkspaceFolder(doc.uri)!==folder)return
@@ -82,3 +95,4 @@ function activate(context) {
     }))
 }
 module.exports={activate}
+

@@ -1,5 +1,5 @@
 """Local-first retrieval over scan metadata. No source execution or model tools."""
-import local14
+import local14,grounded15
 import ctypes
 import hashlib
 import http.client
@@ -104,7 +104,7 @@ def status():
     items=models()
     free=memory()
     return dict(free=free,threads=os.cpu_count(),recommended=choose(items,free),
-                models=[m['name'] for m in items]+([local14.NAME] if local14.installed() else []),cloud=bool(os.getenv('CODELENS_OPENAI_KEY')))
+                models=[m['name'] for m in items]+([local14.NAME] if local14.installed() else [])+([grounded15.NAME] if grounded15.installed() else []),cloud=bool(os.getenv('CODELENS_OPENAI_KEY')))
 
 @lru_cache(maxsize=1)
 def encoder():
@@ -197,6 +197,7 @@ def message(q,refs):
     return 'Question: '+q+'\nEvidence:\n'+'\n'.join(d['snippet'] for d in refs)
 
 def generate(model,q,refs):
+    if model==grounded15.NAME:return grounded15.answer(q,refs)
     if model==local14.NAME:return local14.generate(model,q,refs)
     content=message(q,refs)
     if model=='cloud':
@@ -249,6 +250,7 @@ class Assistant:
         if mode not in ('local','minilm') and mode not in choices:
             mode='local'
             alerts.append('Embedding model unavailable. Using built-in search.')
+        if grounded15.installed():choices[grounded15.NAME]='qwen-v1'
         if local14.installed():choices[local14.NAME]='smol-v1'
         if model not in ('extract','cloud') and model not in choices:
             model='extract'
@@ -307,5 +309,6 @@ class Assistant:
         result.update(cached=cached,ms=round((time.perf_counter()-start)*1000,2),
                       calls=self.calls,reported=self.tokens,unknown=self.unknown,scan=options['scan'])
         return result
+
 
 

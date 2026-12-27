@@ -12,7 +12,8 @@ def dashboard():
     bundle=read('workspace.js').replace('</script',r'<\/script')
     html=read('dashboard.html').replace('</style>',read('workspace.css')+'</style>',1)
     html=html.replace('<script>', '<script>'+bundle+'</script>\n<script>',1)
-    html=html.replace('</html>',read('lab.html')+'<script>'+read('study.js')+'</script>'+read('study.html')+'<script>'+read('reason.js')+'</script>'+read('reason.html')+read('pulse.html')+read('proof.html').replace('__RESULTS__',json.dumps(json.loads(read('validation.json'))).replace('<',r'\u003c'))+'</html>')
+    html=html.replace('</html>',read('lab.html')+'<script>'+read('study.js')+'</script>'+read('study.html')+'<script>'+read('reason.js')+'</script>'+read('reason.html')+read('pulse.html')+read('proof.html').replace('__ACCURACY__',json.dumps(json.loads(read('accuracy15.json'))).replace('<',r'\u003c')).replace('__RESULTS__',json.dumps(json.loads(read('validation.json'))).replace('<',r'\u003c'))+'</html>')
     return html.replace('</style>',read('recommendations.css')+read('requirements-view.css')+read('ask.css')+'</style>').replace('</script>\n<script>', '</script>\n<script>\n'+js+'\n',1)
+
 
 

@@ -122,7 +122,7 @@ def history(filename, root):
         muted=paused(db)
         db.row_factory = sqlite3.Row
         events = [dict(r) for r in db.execute(
-            "SELECT id,stamp,origin,stage,tool,path,session,turn,choice,reason,model,inp,out,simulation FROM activity LEFT JOIN telemetry ON activity.id=telemetry.ident ORDER BY id DESC LIMIT 100")]
+            "SELECT id,stamp,origin,stage,tool,path,session,turn,choice,reason,model,inp,out,simulation,EXISTS(SELECT 1 FROM native_receipts n WHERE n.ident=activity.id) AS native FROM activity LEFT JOIN telemetry ON activity.id=telemetry.ident ORDER BY id DESC LIMIT 100")]
         usage=pulse(db)
     return dict(usage=usage,paused=muted,project=root.name,rules=rules,rows=rows[::-1],events=events)
 
@@ -281,6 +281,7 @@ if __name__=="__main__":
         server.shutdown()
         server.server_close()
         writer.close()
+
 
 
 

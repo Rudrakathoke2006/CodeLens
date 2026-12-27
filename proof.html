@@ -29,13 +29,13 @@
 <div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
 <script>
 (()=>{
-const r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
 const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
 const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
 const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
-const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness']
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI']
 get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
 get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
 let study='',summary=null
@@ -54,9 +54,14 @@ function show(i){
  }else if(i===3){
  a=panel('Paired assessment','Enter anonymous pre-test and post-test percentages, one pair per line. No names or IDs.<textarea id="v13pairs" rows="6" aria-label="Paired scores" placeholder="pre,post"></textarea><button id="v13calc">Calculate change</button><div id="v13answer" role="status"></div>')
  b=panel('Study design','<span class="chip">Data stays in this page</span><p>Use equivalent tasks before and after practice. Compare against a separate control group before attributing a change to CodeLens.</p><p>No participant data is bundled. Download includes aggregate results only. Closing this dialog clears entered data.</p>')
- }else{
+ }else if(i===4){
  a=panel('Current project',location.protocol==='file:'?'Saved demonstration · live checks unavailable.':'<div id="v13live">Checking local project…</div>')
- b=panel('Release checks','<span class="chip">Isolated edit verified</span><p>Codex · explicit MCP receipt<br>Antigravity · native write hook</p><p>Docker · Linux runner snapshot verified</p>Run host_probe.py to retest each signed-in CLI.<div class="alert">A hook receipt only confirms delivery. Acceptance also requires verifying a matching test edit.</div>')
+ b=panel('Release checks','<span class="chip">Isolated edit verified</span><p>Codex · native CLI + MCP receipt<br>Antigravity · native write hook<br>Claude and Cursor · sign-in needed</p><p>Docker · Linux runner snapshot verified</p>Run host_probe.py to retest each signed-in CLI.<div class="alert">A hook receipt only confirms delivery. Acceptance also requires verifying a matching test edit.</div>')
+ }
+ if(i===5){
+   const hits=accuracy.filter(x=>x.passed).length
+   a=panel('Local answer checks',bar(hits+' / '+accuracy.length+' labeled questions',hits,accuracy.length)+accuracy.map(x=>'<details class="line"><summary style="cursor:pointer"><span class="chip">'+(x.passed?'Match':'Review')+'</span> '+safe(x.query)+'</summary><p>'+safe(x.answer)+'</p></details>').join(''))
+   b=panel('How to read this result','<small>MiniLM + Qwen 0.5B · CPU</small><p>Each answer is assembled from retrieved source records. The expected file and terms must appear and every returned line must match evidence.</p><div class="alert">This is a tuned demo set, not a measure of general coding skill.</div><p>The earlier free-form generator required fallback on four queries. Evidence selection answers a narrower question.</p>')
  }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
@@ -81,11 +86,12 @@ get('close').onclick=()=>dlg.close()
 dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
 get('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()
 </script>
 </dialog>
+
 
 

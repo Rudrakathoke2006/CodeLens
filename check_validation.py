@@ -43,6 +43,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         import json
         result=json.loads(down.value.path().read_text())
         assert result['pairedAssessment']['meanChange']==15
+        hit('Local AI')
+        expect(d).to_contain_text('10 / 10 labeled questions')
+        d.locator('details').first.click()
+        expect(d).to_contain_text('psycopg')
         hit('Readiness')
         expect(d).to_contain_text('Schema 13')
         p.set_viewport_size(dict(width=390,height=850))
@@ -53,4 +57,5 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         server.shutdown()
         server.server_close()
         writer.close()
+
 

@@ -39,6 +39,7 @@ def prune(db,days,apply=False):
         if apply:
             db.execute('UPDATE telemetry SET turn=NULL WHERE turn IN ('+stale+')',(limit,))
             db.execute('DELETE FROM telemetry WHERE ident IN ('+stale+')',(limit,))
+            db.execute('DELETE FROM native_receipts WHERE ident IN ('+stale+')',(limit,))
             db.execute('DELETE FROM hook_receipts WHERE ident IN ('+stale+')',(limit,))
             db.execute('DELETE FROM activity WHERE stamp<?',(limit,))
     return counts
@@ -64,3 +65,4 @@ if __name__=='__main__':
             initialize(db)
             print('Schema',check(db))
             if args.days:print('Removed' if args.apply else 'Would remove',prune(db,args.days,args.apply))
+

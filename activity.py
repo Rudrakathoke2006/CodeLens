@@ -40,6 +40,7 @@ def initialize(db):
     db.execute("CREATE INDEX IF NOT EXISTS session_order ON activity(origin,session,id)")
 
     db.execute("CREATE TABLE IF NOT EXISTS hook_receipts(ident INTEGER PRIMARY KEY)")
+    db.execute("CREATE TABLE IF NOT EXISTS native_receipts(ident INTEGER PRIMARY KEY)")
     if version<13:db.execute("PRAGMA user_version=13")
 
 def paused(db):
@@ -140,7 +141,7 @@ def sample(root):
             capture(root,origin,event,True)
 
 
-def capture(root,origin,event,simulation=False,hook=False):
+def capture(root,origin,event,simulation=False,hook=False,native=False):
     values=normalize(root,origin,event)
     if simulation: values=('Demo · '+origin,*values[1:-1],None)
     with closing(sqlite3.connect(database(root),timeout=8)) as db,db:
@@ -151,6 +152,7 @@ def capture(root,origin,event,simulation=False,hook=False):
                 values=(*values[:3],"",*values[4:])
             cur=db.execute('INSERT OR IGNORE INTO activity(origin,stage,tool,path,session,token) VALUES(?,?,?,?,?,?)',values)
             if not cur.rowcount:return 'duplicate'
+            if native and not simulation:db.execute("INSERT INTO native_receipts VALUES(?)",(cur.lastrowid,))
             if hook and not simulation:db.execute("INSERT INTO hook_receipts VALUES(?)",(cur.lastrowid,))
             details(db,cur.lastrowid,values,event,simulation)
             return 'stored'
@@ -205,6 +207,7 @@ if __name__=='__main__':
         except Exception:
             print('CodeLens skipped event',file=sys.stderr)
         if action in ('cursor','antigravity'): print('{}')
+
 
 
 

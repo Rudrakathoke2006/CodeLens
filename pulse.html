@@ -71,7 +71,7 @@
    if(page===0){
      html='<p>Newest first · UTC · Prompt links use the same source and session. They do not prove authorship.</p>'+events.map(e=>{
        const f=files.find(x=>x.path===e.path)
-       return '<div class="row"><div>#'+e.id+' · '+e.stamp.slice(-8)+'<br><span class="tag">'+esc(e.origin)+'</span></div><div>'+esc(e.stage)+' '+esc(e.tool)+'<br>'+esc(e.session||'No session')+'</div><div>'+esc(e.path||'—')+(e.turn?'<br>↳ Prompt #'+e.turn:'')+(f?'<br>'+f.routes.length+' routes · '+f.symbols.length+' symbols':'')+'</div></div>'
+       return '<div class="row"><div>#'+e.id+' · '+e.stamp.slice(-8)+'<br><span class="tag">'+esc(e.origin)+(e.native?' · native CLI':'')+'</span></div><div>'+esc(e.stage)+' '+esc(e.tool)+'<br>'+esc(e.session||'No session')+'</div><div>'+esc(e.path||'—')+(e.turn?'<br>↳ Prompt #'+e.turn:'')+(f?'<br>'+f.routes.length+' routes · '+f.symbols.length+' symbols':'')+'</div></div>'
      }).join('')
    }else if(page===1){
      html='<p>Reported choices come from structured receipts. Local inferences describe code signals only.</p>'
@@ -120,4 +120,5 @@
 })()
 </script>
 </dialog>
+
 

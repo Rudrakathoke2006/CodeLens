@@ -1,3 +1,9 @@
+# CodeLens 0.15.0 | Native tracking and cited answers
+
+Read [PHASE15.md](PHASE15.md) for setup and limitations. Open Phase15-demo.html in the ZIP or use Start-CodeLens.cmd. Install CodeLens-0.15.0.vsix in VS Code.
+
+## Earlier releases
+
 # CodeLens 0.14.0 | Integration validation
 
 Read [PHASE14.md](PHASE14.md) for results and limitations. In a release ZIP open Phase14-demo.html or run Start-CodeLens.cmd. To work from Git install Python 3.12 requirements, Node 24 and run npm ci --prefix studio followed by npm --prefix studio run build. See .github/workflows/validate.yml for packaging.
@@ -94,6 +100,7 @@ Important: hooks run independently while the dashboard is closed. Remove the add
 test_live.py checks aliases, false positives, repeated scans and broken syntax. test_bridge.py starts an isolated backend, simulates save and hook input, edits a file and checks the real HTTP result. It does not launch the VS Code UI or a paid agent. package_release.py builds the VSIX and ../CodeLens-Phase2.zip from an explicit list, excluding databases and local settings.
 
 For your first independent change add sqlite3 to the analyzer import list and add a matching four-part rule in observe.py. Write a test for import sqlite3 as db and a comment containing import sqlite3. Explain why a detected package cannot prove a live connection. Keep a notebook with prediction, actual evidence, counterexample and test result.
+
 
 
 

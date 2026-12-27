@@ -54,7 +54,7 @@ def reply(root,msg):
     if op=='initialize':
         v=msg.get('params',{}).get('protocolVersion')
         result['result']=dict(protocolVersion=v if v in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-06-18',
-            capabilities={'tools':{}},serverInfo=dict(name='codelens',version='0.14.0'))
+            capabilities={'tools':{}},serverInfo=dict(name='codelens',version='0.15.0'))
     elif op=='ping':result['result']={}
     elif op=='tools/list':result['result']=dict(tools=tools)
     elif op=='tools/call':
@@ -77,4 +77,5 @@ if __name__=='__main__':
         try:out=reply(root,json.loads(line))
         except Exception:out=dict(jsonrpc='2.0',id=None,error=dict(code=-32700,message='Invalid input'))
         if out:print(json.dumps(out),flush=True)
+
 

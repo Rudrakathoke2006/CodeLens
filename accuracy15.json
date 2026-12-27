@@ -1,0 +1,105 @@
+[
+  {
+    "query": "Where is PostgreSQL used?",
+    "expected": "account.py",
+    "terms": [
+      "psycopg"
+    ],
+    "answer": "[E1] account.py:3 | Imports psycopg PostgreSQL database driver",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which SQL tables exist?",
+    "expected": "schema.sql",
+    "terms": [
+      "table accounts",
+      "table customers",
+      "table transfers"
+    ],
+    "answer": "[E2] schema.sql:1 | SQL table customers \u00b7 id, name \n[E4] schema.sql:5 | SQL table accounts \u00b7 id, customer_id, currency customer_id references customers.id\n[E5] schema.sql:10 | SQL table transfers \u00b7 id, account_id, cents account_id references accounts.id",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Where is create_payment?",
+    "expected": "payments.py",
+    "terms": [
+      "create_payment"
+    ],
+    "answer": "[E1] payments.py:23 | Declares create_payment",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which endpoint handles /balances?",
+    "expected": "Accounts.java",
+    "terms": [
+      "GET /balances"
+    ],
+    "answer": "[E1] Accounts.java:5 | GET /balances route \u00b7 Spring",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which route handles /payments?",
+    "expected": "payments.py",
+    "terms": [
+      "POST /payments"
+    ],
+    "answer": "[E2] payments.py:22 | POST /payments route \u00b7 FastAPI \u00b7 create_payment \u2192 Receipt \u00b7 dependencies verify_user",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Where is verify_user defined?",
+    "expected": "payments.py",
+    "terms": [
+      "verify_user"
+    ],
+    "answer": "[E1] payments.py:15 | Declares verify_user",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Where is Redis used?",
+    "expected": "account.py",
+    "terms": [
+      "redis"
+    ],
+    "answer": "[E1] account.py:5 | Imports redis Redis cache or queue client",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which source imports JWT?",
+    "expected": "account.py",
+    "terms": [
+      "jwt"
+    ],
+    "answer": "[E1] account.py:4 | Imports jwt authentication token library",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which route serves /accounts/{id}?",
+    "expected": "account.py",
+    "terms": [
+      "GET /accounts/{id}"
+    ],
+    "answer": "[E1] account.py:9 | GET /accounts/{id} route \u00b7 FastAPI \u00b7 account \u2192 ?",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  },
+  {
+    "query": "Which SQL table contains account_id?",
+    "expected": "schema.sql",
+    "terms": [
+      "table transfers",
+      "account_id"
+    ],
+    "answer": "[E1] schema.sql:10 | SQL table transfers \u00b7 id, account_id, cents account_id references accounts.id",
+    "provider": "Qwen \u00b7 cited selection",
+    "passed": true
+  }
+]
