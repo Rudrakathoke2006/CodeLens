@@ -116,7 +116,19 @@ class ClientTrace:
                     elif 'success' in result:stage='PostToolUse'
                     else:continue
                 else:continue
-                self.tool(obj.get('call_id'),tool,call.get('args'),stage)
+                uid=obj.get('call_id')
+                if not isinstance(uid,str) or not uid:continue
+                args=call.get('args') or {}
+                if not isinstance(args,dict):continue
+                if stage=='PreToolUse':
+                    self.pending[uid]=(tool,dict(path=args.get('path') or args.get('file_path')))
+                elif uid in self.pending:
+                    previous,record=self.pending.pop(uid)
+                    if previous!=tool:continue
+                    path=args.get('path') or args.get('file_path')
+                    if path and record['path'] and path!=record['path']:continue
+                    if not path:args=record
+                self.tool(uid,tool,args,stage)
 
 def consume(root,stream,host='codex'):
     trace=Trace(root) if host=='codex' else ClientTrace(root,a.HOSTS[host])

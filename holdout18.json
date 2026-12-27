@@ -1,0 +1,1034 @@
+{
+  "python": "3.12.6",
+  "sources": {
+    "calendar": "3091dbd1070a928698261699d4bc9376d005638cd2ecb5db2fa995abfd859f05",
+    "statistics": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6",
+    "textwrap": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+    "shutil": "b43720627b9901a1bcdd22bd9ca290596ecffbcfeae8521a145c113ade12ef41",
+    "urllib/parse": "b1bb83c482a4838241c40bca0092d57fd0200b3ee2411fc1d73e0751718ca6db",
+    "ipaddress": "89c1ba54b4daa5891a22ac6d19949f12c31bd2774c2b046f83707d941e77bead"
+  },
+  "code": {
+    "rank17.py": "d4a2e97f03e55e9d664b72eacbdb3afb55ff56121737c63b0bcbe2d0ded50dae",
+    "engine.py": "f7eabf8a3a889340a26564e57ce675ad1be08469a4403c39a43304cea74dc29f",
+    "rag.py": "e20f5baf131ab217dc4a58075aa3d9de2c7eb1c55f8218e8b965ea6712687ef5",
+    "grounded15.py": "8b13f2698a7eee1f2fb8fc98e9114b70c6dc277d0cb79ca706d5fe1fb884b9f9",
+    "holdout18.py": "68dfdacb8c05f6534deac141cef663e529df3e082df2e80777a10d26e68d2e69"
+  },
+  "rows": [
+    {
+      "module": "calendar",
+      "name": "isleap",
+      "line": 141,
+      "kind": "named",
+      "questionHash": "85525a8639894033cdd8d3aec5bbc754df2f30ad1ed9ded4985580c10f8b308d",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 141,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 141,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "isleap",
+      "line": 141,
+      "kind": "description",
+      "questionHash": "baa6048b6a75a96bd6cf826015ce3a7ae9e3ba6f662b4747bb0d802563de57f1",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": null,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 189,
+        "tokens": 163,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "leapdays",
+      "line": 146,
+      "kind": "named",
+      "questionHash": "8060481891a18bcaebb77801ad41c558c0365cccc38db4080067ac8e1486cc16",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 146,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 146,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "leapdays",
+      "line": 146,
+      "kind": "description",
+      "questionHash": "ca42385d5520d3414e14b2205fa0ddf0b0a01ae1e3caf637ad74abebb9ccb201",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 211,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 400,
+        "tokens": 175,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "monthrange",
+      "line": 161,
+      "kind": "named",
+      "questionHash": "bc811d9b43075d9fcb1539386d43bb5bf602b4b6c86143b6500db51d9bd3bcd8",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 161,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 161,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "monthrange",
+      "line": 161,
+      "kind": "description",
+      "questionHash": "3a271a6e39272c59c2ed29cb8375ecf2a2107d662daf45110f05a75c163bef20",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 158,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 76,
+        "tokens": 160,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "TextCalendar",
+      "line": 325,
+      "kind": "named",
+      "questionHash": "87372e8a36b574c5e6a5dd287a9256c18aeefd5b35cb86884ca2a3027290b915",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 325,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 325,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "calendar",
+      "name": "TextCalendar",
+      "line": 325,
+      "kind": "description",
+      "questionHash": "0bac5813fa3d9efe86d30990f34884bb61fd59a11d98da46cb2fdfd3d054bb75",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 189,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 266,
+        "tokens": 184,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "fmean",
+      "line": 490,
+      "kind": "named",
+      "questionHash": "64589609425710cce39d38fd746d6293d2e310a60ea072fc4276e9c45c8e635e",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 490,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 490,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "fmean",
+      "line": 490,
+      "kind": "description",
+      "questionHash": "f277c38f4454eb78dc0bab08463e3666be37b19fd560688f939545a3f4842094",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 487,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 468,
+        "tokens": 167,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "geometric_mean",
+      "line": 526,
+      "kind": "named",
+      "questionHash": "b3a9807a78059c434be0a8d2a1eca9874bcacb08e326037c2e19b70a45f3b6fd",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 526,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 526,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "geometric_mean",
+      "line": 526,
+      "kind": "description",
+      "questionHash": "2fbe00944189817dd1909de0f9c2226359a990a6502183ac20e0dcea05aaa9e1",
+      "default": {
+        "hit": true,
+        "provider": "Extractive",
+        "line": 526,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 1005,
+        "tokens": 161,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "harmonic_mean",
+      "line": 545,
+      "kind": "named",
+      "questionHash": "fc410704d187230a36ac59fd88617395bec5194f494886d1f066418ad7766248",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 545,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 545,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "harmonic_mean",
+      "line": 545,
+      "kind": "description",
+      "questionHash": "35809b0b3f79de81f48b5d81914da6890a1ea900bf80cc1f35bc264ef74ca0d7",
+      "default": {
+        "hit": true,
+        "provider": "Extractive",
+        "line": 545,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 545,
+        "tokens": 154,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "median_low",
+      "line": 625,
+      "kind": "named",
+      "questionHash": "fe52d41c6afc6672d8190e7d79f1c26137c7d1d47d6291b9b3b08950dc80134e",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 625,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 625,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "statistics",
+      "name": "median_low",
+      "line": 625,
+      "kind": "description",
+      "questionHash": "9437e0706de64f47d4e471edf69ab6766f777ae29967712fb6211b19c233ddac",
+      "default": {
+        "hit": true,
+        "provider": "Extractive",
+        "line": 625,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 601,
+        "tokens": 153,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "TextWrapper",
+      "line": 17,
+      "kind": "named",
+      "questionHash": "bfdb263ea8f7743526e5b092b7448fb4f11018349f46f1c4bb1d9f5fbd9b730b",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 17,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 17,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "TextWrapper",
+      "line": 17,
+      "kind": "description",
+      "questionHash": "13cf4073d56b590e681d141d65e238e54daa97cac5d16a8c9f01259318181ccd",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 411,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 347,
+        "tokens": 0,
+        "alerts": [
+          "Generated citations or concrete anchors failed validation. Showing retrieved facts."
+        ]
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "shorten",
+      "line": 398,
+      "kind": "named",
+      "questionHash": "fd3f14a2bb43eaf609f81056f57fe0596a474cf1b54311946c2b61f49f9b6aca",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 398,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 398,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "shorten",
+      "line": 398,
+      "kind": "description",
+      "questionHash": "341f31ee80de7dbdc1fe7d0a54b1dc3b699678f44861569e0d10b3eecd9a2bb1",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 411,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 347,
+        "tokens": 170,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "dedent",
+      "line": 419,
+      "kind": "named",
+      "questionHash": "d733a9318ae1d1e8e19f3d639d7097341f5881b67958abd56f301eebc4c5dcfc",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 419,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 419,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "dedent",
+      "line": 419,
+      "kind": "description",
+      "questionHash": "194dc324111a76aa7bb774e7000470b4ea3d55a0b6243bfd28a00381f8a9e434",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 153,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 143,
+        "tokens": 186,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "indent",
+      "line": 470,
+      "kind": "named",
+      "questionHash": "87261f36d3ed1b154d63801b093714c11a63c96309268cd77082db79c5a4245a",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 470,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 470,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "textwrap",
+      "name": "indent",
+      "line": 470,
+      "kind": "description",
+      "questionHash": "48b8203bab792685aa84fb266db5a6ae2da37518b527a786103032c10fadf0ac",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 482,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 462,
+        "tokens": 174,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "SameFileError",
+      "line": 70,
+      "kind": "named",
+      "questionHash": "2840e97ba8c7a44f6ee5fbfbb9ad10ac022061eff5bc17588b713cbc394ca048",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 70,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 70,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "SameFileError",
+      "line": 70,
+      "kind": "description",
+      "questionHash": "627dc9fc5e642160849f2b3f8f879866ed71fa73895737de2587220058526d0c",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 196,
+        "tokens": 157,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "SpecialFileError",
+      "line": 73,
+      "kind": "named",
+      "questionHash": "2e44f8b19213d89200a7ff0617ae7fae0dac07a70befa3b98259e9480831e3cb",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 73,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 73,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "SpecialFileError",
+      "line": 73,
+      "kind": "description",
+      "questionHash": "096def5a9c833f0822fac92de42e6a5e1b96b3d7ea8c51de710486f632e069d5",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": null,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 805,
+        "tokens": 153,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "ExecError",
+      "line": 77,
+      "kind": "named",
+      "questionHash": "6ed973e3da7267484331cd405baa42244c0878bfa047ff70eb46cc1844b0daf5",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 77,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 77,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "ExecError",
+      "line": 77,
+      "kind": "description",
+      "questionHash": "0cf25130c9b25a486f96c67d0f38c1676e37b59aa5e1c7e5cb42365eced197d6",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": null,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 67,
+        "tokens": 151,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "ReadError",
+      "line": 80,
+      "kind": "named",
+      "questionHash": "200a7bcae7b859cf774e54cf19f9ea45bc2f38757346f932be0051cb8d5ea117",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 80,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 80,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "shutil",
+      "name": "ReadError",
+      "line": 80,
+      "kind": "description",
+      "questionHash": "18928e5d60debe30be61629c12a116ead59c3e8a6eec215ebcf79d77a1bb5312",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1079,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 1107,
+        "tokens": 165,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "clear_cache",
+      "line": 94,
+      "kind": "named",
+      "questionHash": "2083e7a38e329dc5a8dc97b25da2f366da2e98ea6e547290f60460ca942df5a0",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 94,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 94,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "clear_cache",
+      "line": 94,
+      "kind": "description",
+      "questionHash": "1adf928ab758e10e29fdd44787fe52879e7127b6d7221897877f53b68381d3a9",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 96,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 342,
+        "tokens": 160,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlparse",
+      "line": 374,
+      "kind": "named",
+      "questionHash": "75c14981269af72cc46bac38c2239159a6df7d804d86df1e73ef28ce02488441",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 374,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 374,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlparse",
+      "line": 374,
+      "kind": "description",
+      "questionHash": "68c2c637857750c8a7f8c3949709ad47045ad5c210164f55af7b9eef25fd289f",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 730,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 502,
+        "tokens": 159,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlsplit",
+      "line": 453,
+      "kind": "named",
+      "questionHash": "b1c8f3856b5f6717822b23c839d8b6cc6b2889843ca9c7df78d1a329acfd4669",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 453,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 453,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlsplit",
+      "line": 453,
+      "kind": "description",
+      "questionHash": "835b164784ace54ab06a7bc385477ad4c749f43121ece66c98ad9041e521c788",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 730,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 502,
+        "tokens": 159,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlunparse",
+      "line": 509,
+      "kind": "named",
+      "questionHash": "8cb5442ade282839617cfef171eaf0394c6bf253507fc894fd761d2bc1e541da",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 509,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 509,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "urllib/parse",
+      "name": "urlunparse",
+      "line": 509,
+      "kind": "description",
+      "questionHash": "1579705126f6ebe3d0a33a45d92515088e1e5a8b69ed73318aef292fa72dfb68",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 410,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 543,
+        "tokens": 163,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "AddressValueError",
+      "line": 20,
+      "kind": "named",
+      "questionHash": "e597913c0d3605dc7ea564061e3d879e60d24edd22c8ec846a5be384fd1b7a20",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 20,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 20,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "AddressValueError",
+      "line": 20,
+      "kind": "description",
+      "questionHash": "c54186a6df4bf47df5bcd6b152e0b0104b7b4f761153f1db1066bb1561fdf4f7",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 760,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 415,
+        "tokens": 176,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "NetmaskValueError",
+      "line": 24,
+      "kind": "named",
+      "questionHash": "63a3c0ebb4ac13f15b44ac4a05cebdc653b2389c106446edc3f8120a214f16b6",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 24,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 24,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "NetmaskValueError",
+      "line": 24,
+      "kind": "description",
+      "questionHash": "6586d27629c93c8bc25f8ee24e5f4879eeb71ddb6dee616c9913555f5acfbc0e",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 772,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Qwen \u00b7 cited selection",
+        "line": 1477,
+        "tokens": 175,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "ip_address",
+      "line": 28,
+      "kind": "named",
+      "questionHash": "6667de6703b44ddd88f2ef25a893b0b205b22575d73ff6ddf14ae8a64c496a13",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 28,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 28,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "ip_address",
+      "line": 28,
+      "kind": "description",
+      "questionHash": "8c34dddf523e00e6ad3f81c368f9e0bc076d4fc88bace3d897cd98da840eda6c",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1260,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1188,
+        "tokens": 0,
+        "alerts": [
+          "Generated citations or concrete anchors failed validation. Showing retrieved facts."
+        ]
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "ip_network",
+      "line": 57,
+      "kind": "named",
+      "questionHash": "9c2947bb9ec00af12adf3a739117e4bd86b2e6870388086f5deff986e3b7a3bf",
+      "default": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 57,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": true,
+        "provider": "Declaration search",
+        "line": 57,
+        "tokens": 0,
+        "alerts": []
+      }
+    },
+    {
+      "module": "ipaddress",
+      "name": "ip_network",
+      "line": 57,
+      "kind": "description",
+      "questionHash": "8c34dddf523e00e6ad3f81c368f9e0bc076d4fc88bace3d897cd98da840eda6c",
+      "default": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1260,
+        "tokens": 0,
+        "alerts": []
+      },
+      "neural": {
+        "hit": false,
+        "provider": "Extractive",
+        "line": 1188,
+        "tokens": 0,
+        "alerts": [
+          "Generated citations or concrete anchors failed validation. Showing retrieved facts."
+        ]
+      }
+    }
+  ]
+}

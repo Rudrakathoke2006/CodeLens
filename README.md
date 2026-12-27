@@ -1,3 +1,7 @@
+# CodeLens 0.18.0 | Windows x64 release candidate
+
+[Phase 18 setup and verification](PHASE18.md) · [Extension guide](extension/README.md). Earlier sections describe historical releases.
+
 # CodeLens 0.17.0 | Local build explorer
 
 Read [Start here](PHASE17.md) for the VS Code extension, agent login, larger project results and limits. Use the release ZIP on Windows x64 with Python 3.12. The previous sections below document older releases.

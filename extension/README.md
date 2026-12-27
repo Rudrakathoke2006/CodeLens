@@ -1,0 +1,16 @@
+# CodeLens • Local Build Explorer
+
+Follow changes to a project and explore its architecture, API routes, dependencies and agent activity in a browser dashboard.
+
+## Start on Windows x64
+Install 64-bit Python 3.12 and make python available on PATH. Open one trusted local project folder. Expand CodeLens in Explorer and choose Start tracking. Stop tracking ends the local server.
+
+## Connect an agent
+Use Connect Agent to select Claude Code or Cursor Agent. Install the vendor CLI separately. Check connection, sign in with the provider and verify an edit in a temporary folder. Use the CodeLens user settings for a custom absolute CLI path. For Cursor on Windows you can select its official index.js next to the bundled node.exe. Use only trusted vendor installations.
+
+Running tasks or probes may consume account credit. Review changes in version control. Authentication and permissions depend on the vendor. Signed-in editing has not been verified for this build. Native Stream Setup includes instructions for Codex.
+
+## Data and limitations
+The server listens on loopback. File metadata, symbols and activity are stored locally. Local history can contain sensitive information. Avoid shared machines. No bundled hosted service or model weights. Provider tasks send prompts to the selected provider. Optional cloud answers require configuration. Local search can miss symbols and infer incorrect explanations. Review the linked code. A large initial scan may take minutes.
+
+[Project source](https://github.com/Rudrakathoke2006/CodeLens/tree/codex/phase-18) • [Report an issue](https://github.com/Rudrakathoke2006/CodeLens/issues)

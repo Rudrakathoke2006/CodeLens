@@ -78,6 +78,7 @@ function assistantView(row,bar){
   add(top,'small',a.ms!=null?a.ms+' ms':'Offline')
   add(result,'h2',a.question)
   add(result,'div',a.answer,'answerText')
+  if(a.provider!=='Declaration search' && a.refs?.length)add(result,'div','Check the linked source. Descriptive questions often selected the wrong declaration in held-out tests. Try the exact symbol name.','askWarning')
   for(const alert of a.alerts)add(result,'div',alert,'askWarning')
   if(a.check)add(result,'p',a.check.cited+' of '+a.check.lines+' lines with known references · '+a.check.overlap+' with term overlap. Verify meaning manually.')
   if(a.rejected)add(result,'p','Rejected references: '+[...a.rejected.invalid,...a.rejected.missing].join(', ').slice(0,120))

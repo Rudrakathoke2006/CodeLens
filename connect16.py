@@ -3,6 +3,15 @@ import argparse,json,os,shutil,subprocess,sys,tempfile,uuid
 from pathlib import Path
 from native15 import consume
 
+def configured_client(host,value):
+    p=Path(value)
+    if not p.is_absolute() or not p.is_file():return []
+    if p.name=='index.js' and host=='cursor':
+        node=p.with_name('node.exe')
+        return [str(node),str(p)] if node.is_file() else []
+    if os.name=='nt' and p.suffix.lower()!='.exe':return []
+    return [str(p)] if os.access(p,os.X_OK) else []
+
 def client(host):
     home=Path.home()
     if host=='claude':
@@ -39,9 +48,12 @@ def invoke(host,cmd,root,prompt):
     if any(c in prompt for c in '\r\n') or not prompt.strip():raise ValueError('Use one nonempty line')
     if Path(cmd[0]).suffix.lower() in ('.cmd','.bat'):
         raise ValueError('Use Native Stream Setup for a shell wrapper')
-    with subprocess.Popen(cmd+args,cwd=root,stdout=subprocess.PIPE) as proc:
-        stream=consume(root,proc.stdout,host)
-        return proc.wait(),stream.edits
+    with subprocess.Popen(cmd+args,cwd=root,stdout=subprocess.PIPE,stdin=subprocess.DEVNULL) as proc:
+        try:
+            stream=consume(root,proc.stdout,host)
+            return proc.wait(),stream.edits
+        finally:
+            if proc.poll() is None:proc.kill()
 
 def probe(host,cmd):
     with tempfile.TemporaryDirectory(prefix='lens-probe-',ignore_cleanup_errors=True) as tmp:
@@ -65,9 +77,10 @@ def main():
     p.add_argument('host',choices=['claude','cursor'])
     p.add_argument('action',choices=['status','login','probe','run'],nargs='?',default='status')
     p.add_argument('--project',type=Path)
+    p.add_argument('--client',type=Path)
     opts=p.parse_args()
-    cmd=client(opts.host)
-    if not cmd:print('Install the official agent CLI first.');return 2
+    cmd=configured_client(opts.host,opts.client) if opts.client else client(opts.host)
+    if not cmd:print('Install the official agent CLI or check its absolute executable path in CodeLens settings.');return 2
     if opts.action=='login':
         return subprocess.call(cmd+(['auth','login'] if opts.host=='claude' else ['login']))
     state=status(opts.host,cmd)

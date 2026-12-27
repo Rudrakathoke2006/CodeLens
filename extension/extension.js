@@ -97,6 +97,9 @@ function activate(context) {
     if (!choice || workspace()!==project) return
     if (choice.action==='run') start()
     const args=['-E','-s',path.join(base,'terminal17.py'),host==='Claude Code'?'claude':'cursor',choice.action,'--project',project.uri.fsPath]
+    const setting=host==='Claude Code'?'claudePath':'cursorPath'
+    const configured=vscode.workspace.getConfiguration('buildExplorer').inspect(setting)?.globalValue
+    if (configured) args.push('--client',configured)
     const terminal=vscode.window.createTerminal({name:'CodeLens - '+host,cwd:base,shellPath:python,shellArgs:args})
     terminal.show()
   }

@@ -34,14 +34,15 @@ jobs:
           python -m pip install playwright
           python check_validation.py
           if ($LASTEXITCODE) { throw 'Browser checks failed' }
+          npm install --prefix ../vsce18 --ignore-scripts --no-fund --no-audit @vscode/vsce@4.1.1
           python package_release.py
           if ($LASTEXITCODE) { throw 'Packaging failed' }
-          Copy-Item ../CodeLens-Phase17.zip CodeLens-Phase17.zip
+          Copy-Item ../CodeLens-Phase18.zip CodeLens-Phase18.zip
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v6
         with:
           name: CodeLens-Windows
-          path: CodeLens-Phase17.zip
+          path: CodeLens-Phase18.zip
           if-no-files-found: error
   docker:
     runs-on: ubuntu-latest

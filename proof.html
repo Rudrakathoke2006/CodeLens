@@ -29,13 +29,13 @@
 <div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
 <script>
 (()=>{
-const scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const audit=__HOLDOUT__,scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
 const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
 const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
 const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
-const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale']
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale','Held-out checks']
 get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
 get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
 let study='',summary=null
@@ -83,6 +83,17 @@ function show(i){
    a=panel('Large packages','<small>Python files indexed</small><strong>'+total(named,'scanned').toLocaleString('en-US')+'</strong><p>Named declarations - '+total(named,'hits')+' / 12 first results</p>'+keys.map(details).join(''))
    b=panel('Regression checks','<small>Identifier search - no model call on confident matches</small><strong>'+total(old,'hits')+' / 18</strong><p>Previously seen questions. The earlier model scored 11 / 18. These are development results, not independent estimates.</p>'+['flask','requests','click'].map(details).join(''))
  }
+ if(i===8){
+   const group=kind=>audit.rows.filter(row=>row.kind===kind)
+   const metric=(items,key,label)=>bar(label+' · '+items.filter(row=>row[key].hit).length+' / '+items.length,items.filter(row=>row[key].hit).length,items.length)
+   const section=(kind,title)=>{
+     const items=group(kind)
+     const show=x=>safe(x.provider)+' · '+(x.line?'line '+x.line:'no selection')+' · '+(x.hit?'match':'miss')
+     return panel(title,'<small>Exact declaration · first answer</small><strong>'+items.filter(x=>x.neural.hit).length+' / '+items.length+'</strong>'+metric(items,'default','Built-in')+metric(items,'neural','Model enabled')+'<p>'+items.filter(x=>x.neural.provider.startsWith('Qwen')).length+' selected by Qwen. Expand a result for source and provider.</p>'+items.map(x=>'<details class="line" style="overflow-wrap:anywhere"><summary style="cursor:pointer"><span class="chip">'+(x.neural.hit?'Match':'Miss')+'</span> '+safe(x.module)+' · '+safe(x.name)+'</summary><p>Expected line '+x.line+'</p><p>Default · '+show(x.default)+'</p><p>Model enabled · '+show(x.neural)+'</p></details>').join(''))
+   }
+   a=section('description','Docstring descriptions')
+   b=section('named','Named declarations')+'<p>CPython '+safe(audit.python)+' · Six modules. Internal evaluation on previously unused examples. Direct lookups can bypass generation.</p>'
+ }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
  get('pairs').value=study
@@ -106,7 +117,7 @@ get('close').onclick=()=>dlg.close()
 dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
 get('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,audit,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()

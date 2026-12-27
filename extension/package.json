@@ -2,8 +2,8 @@
   "name": "build-explorer-local",
   "publisher": "codelens-student",
   "displayName": "CodeLens - Local Build Explorer",
-  "description": "Inspect your local project, architecture, SQL schema and scan history in CodeLens.",
-  "version": "0.17.0",
+  "description": "Explore code, APIs, dependency graphs and agent activity locally. Requires Python 3.12 on Windows x64.",
+  "version": "0.18.0",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -47,6 +47,42 @@
           "visibility": "visible"
         }
       ]
+    },
+    "configuration": {
+      "title": "CodeLens",
+      "properties": {
+        "buildExplorer.claudePath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to the trusted claude executable. Leave blank for discovery."
+        },
+        "buildExplorer.cursorPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to the trusted cursor executable. Leave blank for discovery. Cursor also accepts the vendor CLI index.js beside node.exe."
+        }
+      }
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rudrakathoke2006/CodeLens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rudrakathoke2006/CodeLens/issues"
+  },
+  "categories": [
+    "Visualization",
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "architecture",
+    "code analysis",
+    "agent tracking",
+    "local",
+    "learning"
+  ]
 }
