@@ -11,6 +11,9 @@ def probe(host):
         p=Path.home()/'.local/bin/claude.exe'
         if p.exists():exe=str(p)
     if host=='cursor' and not exe and (Path.home()/'.local/bin/agent.exe').exists():exe=str(Path.home()/'.local/bin/agent.exe')
+    cli=Path(__file__).resolve().parent/'.models/cursor14/binary/dist-package'
+    bundled=host=='cursor' and not exe and (cli/'index.js').is_file()
+    if bundled:exe=str(cli/'node.exe')
     if not exe:return dict(host=host,status='CLI unavailable')
     with tempfile.TemporaryDirectory(prefix='codelens-accept-',ignore_cleanup_errors=True) as temp:
         root=Path(temp).resolve()/'demo'
@@ -24,7 +27,8 @@ def probe(host):
         prompt='Create only '+name+' in the current folder containing only the line sample = 13. Use a file edit tool. Do not run shell commands. Stop after the edit.'
         command={'codex':['exec','--ephemeral','--sandbox','workspace-write',prompt],
             'claude':['-p',prompt,'--tools','Write','--allowedTools','Write','--max-turns','2'],
-            'cursor':['-p',prompt],'antigravity':['--sandbox','--print-timeout','75s','-p',prompt]}[host]
+            'cursor':['-p',prompt],'antigravity':['--sandbox','--print-timeout','75s','--print','Use a file writing tool to create a file in the current directory named '+name+' containing only sample = 13. Do not use the terminal. If blocked describe the issue.']}[host]
+        if bundled:command.insert(0,str(cli/'index.js'))
         os.environ['CODELENS_DATA']=str(Path(temp)/'history')
         if host=='codex':
             # Explicit MCP wiring applies only to this process. Project hooks can require separate review.
@@ -50,4 +54,6 @@ def probe(host):
 if __name__=='__main__':
     for host in sys.argv[1:]:
         print(json.dumps(probe(host)),flush=True)
+
+
 

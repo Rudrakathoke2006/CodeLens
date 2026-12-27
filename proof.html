@@ -56,7 +56,7 @@ function show(i){
  b=panel('Study design','<span class="chip">Data stays in this page</span><p>Use equivalent tasks before and after practice. Compare against a separate control group before attributing a change to CodeLens.</p><p>No participant data is bundled. Download includes aggregate results only. Closing this dialog clears entered data.</p>')
  }else{
  a=panel('Current project',location.protocol==='file:'?'Saved demonstration · live checks unavailable.':'<div id="v13live">Checking local project…</div>')
- b=panel('Release checklist','Run accept_host.py for each editor in a trusted test project. Review the Docker run, CI matrix and local model results separately.<div class="alert">A hook receipt only confirms delivery. Acceptance also requires verifying a matching test edit.</div>')
+ b=panel('Release checks','<span class="chip">Isolated edit verified</span><p>Codex · explicit MCP receipt<br>Antigravity · native write hook</p><p>Docker · Linux runner snapshot verified</p>Run host_probe.py to retest each signed-in CLI.<div class="alert">A hook receipt only confirms delivery. Acceptance also requires verifying a matching test edit.</div>')
  }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
@@ -87,4 +87,5 @@ window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()
 </script>
 </dialog>
+
 

@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -35,11 +35,13 @@ jobs:
           python check_validation.py
           if ($LASTEXITCODE) { throw 'Browser checks failed' }
           python package_release.py
+          if ($LASTEXITCODE) { throw 'Packaging failed' }
+          Copy-Item ../CodeLens-Phase14.zip CodeLens-Phase14.zip
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v6
         with:
           name: CodeLens-Windows
-          path: ../CodeLens-Phase14.zip
+          path: CodeLens-Phase14.zip
           if-no-files-found: error
   docker:
     runs-on: ubuntu-latest
@@ -48,5 +50,6 @@ jobs:
       - run: mkdir out && sudo chown 65532:65532 out
       - run: docker compose run --build --rm snapshot
       - run: test -s out/report.html && grep -q 'Validation lab' out/report.html
+
 
 
