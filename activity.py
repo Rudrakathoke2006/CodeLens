@@ -189,6 +189,37 @@ def install_hooks(root,host):
         file.write(content)
     return destination
 
+def refresh_hooks(root,host):
+    """Replace only a complete unmodified generated config from an older VSIX."""
+    import re,tempfile
+    if host not in ('claude','cursor'):raise ValueError('Unsupported client')
+    root=root.resolve(strict=True)
+    path=root/FILES[host]
+    if path.parent.is_symlink() or path.parent.is_junction() or path.is_symlink() or path.resolve()!=path:
+        raise ValueError('Linked settings are not supported')
+    if not path.is_file() or path.stat().st_size>1048576:raise ValueError('Check settings size')
+    raw=path.read_bytes()
+    expected=json.dumps(config(root,host),indent=2)+'\n'
+    existing=raw.decode('utf-8-sig').replace('\r\n','\n')
+    if existing==expected:return False
+    pattern=r'/codelens-student\.build-explorer-local-\d+\.\d+\.\d+(?:-win32-x64)?/activity\.py'
+    def normalize(value):
+        return re.sub(pattern,'/CodeLensVersion/activity.py',value,flags=re.I)
+    if not re.search(pattern,existing,re.I) or normalize(existing)!=normalize(expected):
+        raise ValueError('Custom settings preserved. Manually merge only CodeLens entries.')
+    backup=path.with_name(path.name+'.codelens-'+uuid.uuid4().hex+'.bak')
+    with backup.open('xb') as out:out.write(raw)
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+            temp=Path(f.name)
+            f.write(expected.encode('utf8'))
+        if path.is_symlink() or path.read_bytes()!=raw:raise ValueError('Settings changed. Retry.')
+        os.replace(temp,path)
+    finally:
+        if temp:temp.unlink(missing_ok=True)
+    return True
+
 def simulate(root):
     for host,origin in HOSTS.items():
         sid=uuid.uuid4().hex
@@ -204,7 +235,10 @@ def simulate(root):
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve(strict=True)
     action=sys.argv[2] if len(sys.argv)>2 else 'claude'
-    if action=='--install-hooks':
+    if action=='--refresh-hooks':
+        try:print('Updated' if refresh_hooks(root,sys.argv[3]) else 'Already current')
+        except (ValueError,OSError) as error:sys.exit(str(error))
+    elif action=='--install-hooks':
         try:install_hooks(root,sys.argv[3])
         except FileExistsError:sys.exit('Settings already exist. Use the preview to merge them manually.')
         except (ValueError,OSError) as error:sys.exit('Unable to create settings: '+str(error))

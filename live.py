@@ -144,6 +144,19 @@ def history(filename, root):
     return dict(usage=usage,paused=muted,project=root.name,rules=rules,rows=rows[::-1],events=events)
 
 
+def recent_agents(db):
+    events=[]
+    for origin in ('Claude','Cursor'):
+        row=db.execute("""SELECT a.id,a.stamp,a.stage,a.tool,
+            CASE WHEN h.ident IS NOT NULL THEN 'Hook' ELSE 'Stream' END
+            FROM activity a LEFT JOIN hook_receipts h ON h.ident=a.id
+            LEFT JOIN native_receipts n ON n.ident=a.id
+            WHERE a.origin=? AND (h.ident IS NOT NULL OR n.ident IS NOT NULL)
+            ORDER BY a.id DESC LIMIT 1""",(origin,)).fetchone()
+        if row:
+            events.append(dict(host=origin,id=row[0],stamp=row[1],stage=row[2],tool=row[3],channel=row[4]))
+    return events
+
 class Dashboard(BaseHTTPRequestHandler):
     def do_POST(self):
         port=self.server.server_port
@@ -216,11 +229,16 @@ class Dashboard(BaseHTTPRequestHandler):
             mime='text/plain; version=0.0.4'
         elif self.path == "/summary":
             with closing(sqlite3.connect(self.server.filename)) as db:
-                scan_id,payload=db.execute('SELECT id,data FROM scans ORDER BY id DESC LIMIT 1').fetchone()
-            snapshot=json.loads(payload)
-            items=snapshot['files']
-            body=json.dumps(dict(id=scan_id,files=len(items),routes=sum(len(f['routes']) for f in items),
-                    tables=sum(len(f.get('tables',[])) for f in items),warnings=len(snapshot['errors']))).encode()
+                scan_id=db.execute('SELECT max(id) FROM scans').fetchone()[0]
+                stats=getattr(self.server,'last_summary',None)
+                if not stats or stats['id']!=scan_id:
+                    payload=db.execute('SELECT data FROM scans WHERE id=?',(scan_id,)).fetchone()[0]
+                    snapshot=json.loads(payload)
+                    items=snapshot['files']
+                    stats=dict(id=scan_id,files=len(items),routes=sum(len(f['routes']) for f in items),
+                        tables=sum(len(f.get('tables',[])) for f in items),warnings=len(snapshot['errors']))
+                    self.server.last_summary=stats
+                body=json.dumps(dict(stats,agents=recent_agents(db),paused=paused(db))).encode()
             mime='application/json'
         elif self.path == "/history":
             body = json.dumps(history(self.server.filename,self.server.root)).encode()
@@ -248,6 +266,7 @@ def launch(root,port):
     filename = database(root)
     writer = sqlite3.connect(filename)
     initialize(writer)
+    writer.execute('CREATE INDEX IF NOT EXISTS activity_recent ON activity(origin,id)')
     record(writer,root)
     try:
         server = ThreadingHTTPServer(("127.0.0.1",port),Dashboard)

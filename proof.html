@@ -29,13 +29,13 @@
 <div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
 <script>
 (()=>{
-const search21=__SEARCH21__,search20=__SEARCH20__,search19=__SEARCH19__,audit=__HOLDOUT__,scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const search22=__SEARCH22__,search21=__SEARCH21__,search20=__SEARCH20__,search19=__SEARCH19__,audit=__HOLDOUT__,scale=__SCALE__,external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
 const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
 const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
 const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
-const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale','Held-out checks','Description search','Unfamiliar questions','Search comparison']
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation','Repository scale','Held-out checks','Description search','Unfamiliar questions','Search comparison','Everyday language']
 get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
 get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
 let study='',summary=null
@@ -118,6 +118,13 @@ function show(i){
    a=panel('First citation accuracy','<small>MiniLM · six Python modules</small><strong>'+hits(current.minilm)+' / '+cases.length+'</strong>'+compare('Local MiniLM','minilm')+compare('Built-in search','local')+'<p>The first cited declaration must match the symbol, source file and line. Both releases received the same 20 handwritten questions.</p><p>This is a small internal test. Check the linked code before using an answer.</p>')
    b=panel('Review predictions','<small>MiniLM misses appear first</small>'+review.map(({row,i})=>'<details class="line" style="overflow-wrap:anywhere"><summary style="cursor:pointer"><span class="chip">'+(row.hit?'Match':'Miss')+'</span> '+safe(row.name)+'</summary><p>'+safe(row.q)+'</p><p>Expected '+safe(row.path)+':'+row.line+'</p><p>Phase 20 · '+pos(prior.minilm.rows[i])+'</p><p>Phase 21 · '+pos(row)+'</p><p>Built-in · '+pos(current.local.rows[i])+'</p></details>').join(''))
  }
+ if(i===12){
+   const [old,now]=search22,rows=now.minilm.rows
+   const measure=(key,name)=>'<h3>'+name+'</h3>'+search22.map((v,j)=>{const n=v[key].rows.filter(x=>x.hit).length;return bar('Phase '+(21+j)+' · '+n+' / '+rows.length,n,rows.length)}).join('')
+   const pos=r=>r.returned?safe(r.returned.join(':')):'No citation'
+   a=panel('Everyday language','<small>MiniLM · 24 new requests</small><strong>'+Math.round(100*rows.filter(r=>r.hit).length/rows.length)+'%</strong>'+measure('minilm','MiniLM')+measure('local','Built-in search')+'<p>Same questions and seven Python modules in both versions. A match requires the exact symbol, file and line in the first citation.</p><p>Internal benchmark. Check the source before relying on a suggestion.</p>')
+   b=panel('Review the evidence','<small>MiniLM misses first · select a question</small>'+rows.map((r,j)=>({r,j})).sort((x,y)=>Number(x.r.hit)-Number(y.r.hit)).map(({r,j})=>'<details class="line" style="overflow-wrap:anywhere"><summary style="cursor:pointer"><span class="chip">'+(r.hit?'Match':'Miss')+'</span> '+safe(r.q)+'</summary><p>Expected '+safe(r.name)+' · '+safe(r.path)+':'+r.line+'</p><p>Phase 21 · '+pos(old.minilm.rows[j])+'</p><p>Phase 22 · '+pos(r)+'</p><p>Built-in · '+pos(now.local.rows[j])+'</p></details>').join(''))
+ }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
  get('pairs').value=study
@@ -141,7 +148,7 @@ get('close').onclick=()=>dlg.close()
 dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
 get('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,audit,search19,search20,search21,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,scale,audit,search19,search20,search21,search22,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()

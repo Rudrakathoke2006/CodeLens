@@ -20,6 +20,17 @@ exports.register = function(context, getUrl) {
         result.push(item('Scan '+stats.id+' · '+stats.files+' files','files'))
         result.push(item(stats.routes+' routes · '+stats.tables+' tables','database'))
         result.push(item(stats.warnings+' scan warnings','warning'))
+        if(stats.paused)result.push(item('Agent recording paused','debug-pause','buildExplorer.hooks'))
+        for(const host of ['Claude','Cursor']){
+          const event=stats.agents?.find(x=>x.host===host)
+          const label=event?host+' · '+event.channel+' · '+(event.tool||event.stage):host+' · No receipt yet'
+          const entry=item(label,event?'history':'circle-outline','buildExplorer.agent')
+          if(event){
+            entry.description='#'+event.id
+            entry.tooltip='Last recorded event · '+event.stamp+' UTC · '+event.stage+' · '+event.channel
+          }
+          result.push(entry)
+        }
       }else result.push(item('Waiting for scan…','clock'))
     }
     return result

@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.22.0
+
+- Rank descriptions written as requests and show fresh benchmark results.
+- Show the latest recorded Claude and Cursor event separately.
+- Refresh generated hook paths with a backup after extension upgrades.
+
 ## 0.21.0
 
 - Verify an IDE edit using a new hook receipt and a matching file.

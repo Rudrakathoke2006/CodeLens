@@ -34,8 +34,12 @@ def record(name,doc,kind=''):
     return key
 
 def eligible(q):
-    return bool(re.search(r'\b(function|class|method|helper|declaration|which|how|where)\b',q,re.I) and
-        not re.search(r'\b(why|not|never|without|routes?|endpoints?|imports?|tables?|calls|used)\b',q,re.I))
+    # Preserve usage, rationale, API, negation and database queries.
+    if re.search(r'\b(why|not|never|without|routes?|endpoints?|imports?|tables?|schema|dependencies|sql)\b|(?:^|\s)/\w',q,re.I):
+        return False
+    if re.search(r'\b(who calls|what calls|where .* (used|called)|callers? of|references to)\b',q,re.I):
+        return False
+    return bool(re.search(r'\b(function|class|method|helper|declaration|which|how|where|what|find|locate|decorator|exception)\b',q,re.I) or len(re.findall(r'\b\w+\b',q))>=4)
 
 def search(q,docs,lexical,encoder):
     rows=[r for r in docs if r.get('docId')]

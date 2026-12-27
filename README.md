@@ -1,3 +1,7 @@
+# CodeLens 0.22.0 | Everyday language and agent receipts
+
+[Start here](PHASE22.md). Earlier releases follow.
+
 # CodeLens 0.21.0 | Editor verification and local ranking
 
 [Start here](PHASE21.md). Previous release notes follow.

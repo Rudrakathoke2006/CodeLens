@@ -18,7 +18,7 @@ test('Explorer view uses the correct actions and displays live summary counts',a
  }
  const server=http.createServer((req,res)=>{
    assert.equal(req.url,'/summary')
-   res.end(JSON.stringify({id:4,files:7,routes:4,tables:3,warnings:0}))
+   res.end(JSON.stringify({id:4,files:7,routes:4,tables:3,warnings:0,agents:[{host:"Claude",id:7,stage:"PostToolUse",tool:"Edit",channel:"Hook"}]}))
  })
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
  const original=Module._load,context={subscriptions:[]}
@@ -31,6 +31,9 @@ test('Explorer view uses the correct actions and displays live summary counts',a
   const items=tree.getChildren()
   assert.equal(items[0].command.command,'buildExplorer.start')
   assert.equal(items[1].command.command,'buildExplorer.agent')
+  assert.equal(items[7].description,'#7')
+  assert.match(items[7].label,/Claude.*Hook.*Edit/)
+  assert.match(items[8].label,/Cursor.*No receipt/)
   assert.equal(items[5].label,'4 routes · 3 tables')
  }finally{
   Module._load=original

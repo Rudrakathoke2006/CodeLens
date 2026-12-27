@@ -73,11 +73,19 @@ function activate(context) {
         vscode.window.showInformationMessage('Merge into '+setup+' in this trusted project. Restart '+choice+'. Hooks run even when the dashboard is closed.')
         return
       }
-      const confirm=await vscode.window.showWarningMessage('Create '+setup+' for '+choice+' in '+target.name+'?',{modal:true,detail:'Review the preview. Hooks run local Python after the dashboard closes. Settings contain local paths. Keep them out of Git. Existing files are preserved.'},'Create hooks')
-      if(confirm!=='Create hooks'||workspace()!==target)return
-      require('node:child_process').execFile(python,['-I',path.join(base,'activity.py'),target.uri.fsPath,'--install-hooks',choice.toLowerCase()],{cwd:base,windowsHide:true},(error,stdout,stderr)=>{
-        if(error){vscode.window.showErrorMessage(stderr.trim()||'Could not create settings.');return}
-        vscode.window.showInformationMessage('Created '+setup+'. Restart '+choice+' and check Validation lab > Readiness after a real edit.')
+      const file=path.join(target.uri.fsPath,setup)
+      const exists=require('node:fs').existsSync(file)
+      const button=exists?'Refresh version path':'Create hooks'
+      const detail=exists?'Only a generated CodeLens file with an old version path can be refreshed. A local .bak is kept. Custom settings must be merged manually.':'Settings contain machine paths. Keep them out of Git.'
+      const confirm=await vscode.window.showWarningMessage(button+' for '+choice+' in '+target.name+'?',{modal:true,detail:detail+' Review the preview. Hooks invoke Python even after the dashboard closes.'},button)
+      if(confirm!==button||workspace()!==target)return
+      if(vscode.workspace.textDocuments.some(d=>d.isDirty&&d.uri.fsPath.toLowerCase()===file.toLowerCase())){
+        vscode.window.showErrorMessage('Save your settings before refreshing hooks.');return
+      }
+      const action=exists?'--refresh-hooks':'--install-hooks'
+      require('node:child_process').execFile(python,['-I',path.join(base,'activity.py'),target.uri.fsPath,action,choice.toLowerCase()],{cwd:base,windowsHide:true},(error,stdout,stderr)=>{
+        if(error){vscode.window.showErrorMessage(stderr.trim()||'Could not update settings.');return}
+        vscode.window.showInformationMessage((stdout.trim()||'Created')+' · '+setup+'. Restart '+choice+' and use Verify an IDE edit.')
       })
     })
   }

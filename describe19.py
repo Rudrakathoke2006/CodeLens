@@ -8,8 +8,8 @@ def terms(text):
     text=semantic20.identifier(text)
     text=re.sub(r'\b([A-Za-z]+)(\d+)([A-Za-z]+)\b',r'\1\2 \3',text)
     for word in re.findall(r'[a-z0-9]+',text.lower()):
-        if len(word)<2 or word in STOP:continue
-        word={'dictionaries':'dict','dictionary':'dict','reader':'read','writer':'write','biggest':'largest','minimum':'smallest','maximum':'largest','directory':'dir','directories':'dir','exception':'error','folder':'dir','filename':'file','files':'file','creates':'create','creating':'create','creation':'create','temporary':'temp','configuration':'config','regular':'regex','insertion':'insert','b64':'base64','b32':'base32','b16':'base16'}.get(word,word)
+        if len(word)<2 or word in STOP or word in ('need','want','please','looking','locate'):continue
+        word={'combines':'combine','combine':'join','merges':'join','merge':'join','convert':'transform','turn':'transform','turns':'transform','generates':'create','generate':'create','build':'create','make':'create','construct':'create','parse':'decode','deserialize':'decode','serialize':'encode','store':'save','saves':'save','runs':'run','executes':'run','execute':'run','choose':'select','selects':'select','dictionaries':'dict','dictionary':'dict','reader':'read','writer':'write','biggest':'largest','minimum':'smallest','maximum':'largest','directory':'dir','directories':'dir','exception':'error','folder':'dir','filename':'file','files':'file','creates':'create','creating':'create','creation':'create','temporary':'temp','configuration':'config','regular':'regex','insertion':'insert','b64':'base64','b32':'base32','b16':'base16'}.get(word,word)
         for suffix in ('ies','ing','ed','s'):
             if word.endswith(suffix) and len(word)-len(suffix)>=3 and not word.endswith('ss'):
                 word=word[:-len(suffix)]+('y' if suffix=='ies' else '')
@@ -29,8 +29,7 @@ def index(tree,symbols):
         if doc:item['docKeys']=list(dict.fromkeys(terms(doc[:450])))[:40]
 
 def lookup(q,docs):
-    if not re.search(r'\b(declaration|function|method|class|helper|which|where|how)\b',q,re.I):return []
-    if re.search(r'\b(why|not|never|without|routes?|endpoints?|imports?|tables?|calls|used)\b',q,re.I):return []
+    if not semantic20.eligible(q):return []
     query=set(terms(q))
     if not query:return []
     candidates=[]
