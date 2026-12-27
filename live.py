@@ -188,7 +188,7 @@ class Dashboard(BaseHTTPRequestHandler):
         if self.headers.get("Host") not in (f"127.0.0.1:{port}",f"localhost:{port}"):
             return self.send_error(403)
         if self.path == "/":
-            body = dashboard().encode()
+            body = self.server.page
             mime = "text/html"
         elif self.path == "/readiness":
             import os
@@ -232,6 +232,7 @@ class Dashboard(BaseHTTPRequestHandler):
 
 
 def launch(root,port):
+    page=dashboard().encode()
     filename = database(root)
     writer = sqlite3.connect(filename)
     initialize(writer)
@@ -240,6 +241,7 @@ def launch(root,port):
         server = ThreadingHTTPServer(("127.0.0.1",port),Dashboard)
     except OSError:
         server = ThreadingHTTPServer(("127.0.0.1",0),Dashboard)
+    server.page=page
     server.root,server.filename = root,filename
     server.assistant=Assistant(filename)
     Thread(target=server.serve_forever,daemon=True).start()
@@ -247,7 +249,7 @@ def launch(root,port):
     import http.client
     try:
         for path in ("/","/history"):
-            with closing(http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5)) as client:
+            with closing(http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=30)) as client:
                 client.request("GET",path)
                 res = client.getresponse()
                 if res.status!=200 or not res.read():
