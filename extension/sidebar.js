@@ -12,6 +12,7 @@ exports.register = function(context, getUrl) {
   }
   function rows(){
     const result=[item(getUrl()?'Open workspace':'Start tracking','dashboard','buildExplorer.start'),
+                  item('Connect agent','plug','buildExplorer.agent'),
                   item('Agent tracking setup','settings-gear','buildExplorer.hooks')]
     if(getUrl()){
       result.push(item('Stop tracking','debug-stop','buildExplorer.stop'))

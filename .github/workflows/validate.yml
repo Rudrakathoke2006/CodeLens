@@ -36,12 +36,12 @@ jobs:
           if ($LASTEXITCODE) { throw 'Browser checks failed' }
           python package_release.py
           if ($LASTEXITCODE) { throw 'Packaging failed' }
-          Copy-Item ../CodeLens-Phase16.zip CodeLens-Phase16.zip
+          Copy-Item ../CodeLens-Phase17.zip CodeLens-Phase17.zip
       - if: runner.os == 'Windows'
         uses: actions/upload-artifact@v6
         with:
           name: CodeLens-Windows
-          path: CodeLens-Phase16.zip
+          path: CodeLens-Phase17.zip
           if-no-files-found: error
   docker:
     runs-on: ubuntu-latest

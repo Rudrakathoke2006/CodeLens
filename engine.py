@@ -52,7 +52,7 @@ def inventory(path,source):
         if kind in ('function_definition','function_declaration','class_definition','class_declaration','method_declaration','method_definition','interface_declaration'):
             name=n.child_by_field_name('name')
             if name:
-                symbols.append(dict(name=text(name),line=line))
+                symbols.append(dict(name=text(name),line=line,**({'nested':True} if lang=='Python' and n.start_point[1]>0 else {})))
         if web:
             if kind=='import_statement':
                 name=text(n.child_by_field_name('source'))[1:-1]

@@ -100,6 +100,20 @@ def scan(root):
     return json.dumps(dict(files=files, errors=errors,cycles=cycles(files),commits=gitlog(root)))
 
 
+def signature(root):
+    """Fast idle check. A periodic content scan covers preserved metadata."""
+    state=[]
+    for base, dirs, names in root.walk():
+        dirs[:]=sorted(d for d in dirs if d not in SKIP and not d.startswith('.') and not (base/d).is_junction())
+        for name in sorted(names):
+            p=base/name
+            if p.suffix not in LANG and p.suffix!='.sql':continue
+            try:
+                st=p.lstat()
+                state.append((p,st.st_mtime_ns,st.st_size,st.st_mode))
+            except OSError:state.append((p,None))
+    return state
+
 def record(db, root):
     data = scan(root)
     with db:
@@ -231,13 +245,18 @@ def launch(root,port):
     Thread(target=server.serve_forever,daemon=True).start()
     # Probe both routes before announcing readiness. Bypass proxy settings.
     import http.client
-    for path in ("/","/history"):
-        client = http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5)
-        client.request("GET",path)
-        res = client.getresponse()
-        if res.status!=200 or not res.read():
-            raise RuntimeError("Dashboard failed readiness check")
-        client.close()
+    try:
+        for path in ("/","/history"):
+            with closing(http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5)) as client:
+                client.request("GET",path)
+                res = client.getresponse()
+                if res.status!=200 or not res.read():
+                    raise RuntimeError("Dashboard failed readiness check")
+    except Exception:
+        server.shutdown()
+        server.server_close()
+        writer.close()
+        raise
     return server,writer
 
 
@@ -263,7 +282,9 @@ if __name__=="__main__":
     root = args.root.resolve(strict=True)
     if not root.is_dir():
         parser.error("Select a directory")
+    last=signature(root)
     server,writer = launch(root,args.port)
+    refreshed=time.monotonic()
     url = f"http://127.0.0.1:{server.server_port}/"
     print(url,flush=True)
     if args.open:
@@ -274,7 +295,11 @@ if __name__=="__main__":
     try:
         while True:
             time.sleep(1)
-            record(writer,root)
+            current=signature(root)
+            if current!=last or time.monotonic()-refreshed>=60:
+                record(writer,root)
+                last=current
+                refreshed=time.monotonic()
     except KeyboardInterrupt:
         pass
     finally:

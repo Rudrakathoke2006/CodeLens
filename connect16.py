@@ -9,7 +9,7 @@ def client(host):
         candidates=[home/'.local/bin/claude.exe',home/'.local/bin/claude']
         exe=shutil.which('claude')
     else:
-        candidates=[home/'.local/bin/cursor-agent',home/'.local/bin/agent.exe']
+        candidates=[home/'.local/bin/cursor-agent',home/'.local/bin/agent.exe',home/'.local/bin/cursor-agent.exe']
         exe=shutil.which('cursor-agent')
     for p in candidates:
         if p.is_file():return [str(p)]
@@ -35,6 +35,7 @@ def status(host,cmd):
 def invoke(host,cmd,root,prompt):
     args=['-p',prompt,'--output-format','stream-json']
     if host=='claude':args+=['--verbose']
+    if prompt.lstrip().startswith('-'):raise ValueError('Start the task with a word')
     if any(c in prompt for c in '\r\n') or not prompt.strip():raise ValueError('Use one nonempty line')
     if Path(cmd[0]).suffix.lower() in ('.cmd','.bat'):
         raise ValueError('Use Native Stream Setup for a shell wrapper')

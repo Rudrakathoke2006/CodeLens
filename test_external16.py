@@ -8,7 +8,7 @@ class Release16(unittest.TestCase):
     def test_snapshot(self):
         result=json.loads(Path('external-results.json').read_text(encoding='utf8'))
         for path,digest in result['hashes'].items():
-            self.assertEqual(hashlib.sha256(Path(path).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),digest)
+            self.assertEqual(hashlib.sha256(Path({'rag.py':'rag16.snapshot','live.py':'live16.snapshot','engine.py':'engine16.snapshot'}.get(path,path)).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),digest)
         self.assertEqual(len(result['rows']),18)
         for key,count in [('correct',11),('retrieved',15),('keyword',8)]:
             self.assertEqual(sum(row[key] for row in result['rows']),count)

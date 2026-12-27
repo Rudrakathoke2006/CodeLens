@@ -56,7 +56,9 @@ def facts(scan):
             if r.get('handler'): s+=' · '+r['handler']+' → '+r['response']
             if r.get('guards'): s+=' · dependencies '+', '.join(r['guards'])
             put(r['line'],'Route',s)
-        for s in f.get('symbols',[]): put(s['line'],'Symbol','Declares '+s['name'])
+        for s in f.get('symbols',[]):
+            put(s['line'],'Symbol','Declares '+s['name'])
+            if s.get('nested'):rows[-1]['nested']=True
         for c in f.get('calls',[]): put(c['line'],'Call',c['owner']+' calls '+c['target'])
         for c in f.get('reads',[]): put(c['line'],'Query',c['owner']+' references SQL table '+c['target'])
         for t in f.get('tables',[]):
@@ -241,7 +243,11 @@ class Assistant:
         limit=max(300,min(3600,int(options.get('limit',1200))))
         docs=facts(scan)
         alerts=[]
-        if len(docs)>1500:
+        from rank17 import lookup
+        ranked=lookup(q,docs)
+        if ranked:
+            docs=ranked
+        elif len(docs)>1500:
             alerts.append('Only the first 1,500 facts indexed.')
             docs=docs[:1500]
         choices={}
@@ -261,13 +267,13 @@ class Assistant:
         # Conservative equivalent query forms. Do not collapse negation or identifiers.
         normalized=re.sub(r'^please (?:show me |tell me )?', '', normalized)
         normalized=re.sub(r'^where (?:can i find|is) (.+?)(?: used)?$',r'where is \1',normalized)
-        fingerprint=key([scan,normalized,namespace,model,choices.get(model),limit])
-        cached=not benchmark and fingerprint in self.cache and not alerts
+        fingerprint=key([scan,q if ranked else normalized,namespace,model,choices.get(model),limit])
+        cached=options.get('action')!='preview' and not benchmark and fingerprint in self.cache and not alerts
         if cached:
             result=dict(self.cache[fingerprint])
             result.update(input=0,output=0,speed=None)
         else:
-            try: refs=retrieve(db,docs,q,mode,namespace,limit)
+            try: refs=compress(ranked,limit) if ranked else retrieve(db,docs,q,mode,namespace,limit)
             except Exception:
                 if mode=='local':raise
                 alerts.append('Embedding failed. Built-in search used.')
@@ -280,7 +286,12 @@ class Assistant:
             count_in=count_out=0
             speed=None
             rejected=None
-            if refs and model!='extract':
+            if ranked and model!='cloud':
+                answer='\n'.join(r['snippet'] for r in refs if r['score']==refs[0]['score']) if refs else answer
+                if len(ranked)>1 and ranked[0]['score']==ranked[1]['score']:
+                    alerts.append('Multiple declarations match. Check the source paths.')
+                provider='Declaration search'
+            elif refs and model!='extract':
                 if model=='cloud' and (not os.getenv('CODELENS_OPENAI_KEY') or
                         options.get('approval')!=key([options['scan'],q,refs])):
                     raise ValueError('Cloud confirmation required')

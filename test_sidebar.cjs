@@ -30,7 +30,8 @@ test('Explorer view uses the correct actions and displays live summary counts',a
   await changed
   const items=tree.getChildren()
   assert.equal(items[0].command.command,'buildExplorer.start')
-  assert.equal(items[4].label,'4 routes · 3 tables')
+  assert.equal(items[1].command.command,'buildExplorer.agent')
+  assert.equal(items[5].label,'4 routes · 3 tables')
  }finally{
   Module._load=original
   for(const sub of context.subscriptions)sub.dispose()

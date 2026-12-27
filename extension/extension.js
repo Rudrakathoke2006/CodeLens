@@ -83,7 +83,25 @@ function activate(context) {
     const doc=await vscode.workspace.openTextDocument({language:'markdown',content:lines.join('\n')})
     await vscode.window.showTextDocument(doc)
   }
+  async function connect() {
+    const project = workspace()
+    if (!project) return
+    const host = await vscode.window.showQuickPick(['Claude Code','Cursor Agent'],{title:'CodeLens - Select a local client'})
+    if (!host) return
+    const choice = await vscode.window.showQuickPick([
+      {label:'$(pulse) Check connection',action:'status',detail:'Check CLI availability and account status'},
+      {label:'$(key) Sign in',action:'login',detail:'Use the official client login'},
+      {label:'$(beaker) Verify an edit',action:'probe',detail:'Temporary project - consumes agent allowance'},
+      {label:'$(play) Run a tracked task',action:'run',detail:'May edit the open project and consume agent allowance'}
+    ],{title:host+' - '+project.name})
+    if (!choice || workspace()!==project) return
+    if (choice.action==='run') start()
+    const args=['-E','-s',path.join(base,'terminal17.py'),host==='Claude Code'?'claude':'cursor',choice.action,'--project',project.uri.fsPath]
+    const terminal=vscode.window.createTerminal({name:'CodeLens - '+host,cwd:base,shellPath:python,shellArgs:args})
+    terminal.show()
+  }
   context.subscriptions.push(output,status,{dispose:stop},
+    vscode.commands.registerCommand('buildExplorer.agent',connect),
     vscode.commands.registerCommand('buildExplorer.start',start),
     vscode.commands.registerCommand('buildExplorer.stop',stop),
     vscode.commands.registerCommand('buildExplorer.hooks',hooks),

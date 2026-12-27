@@ -1,3 +1,7 @@
+# CodeLens 0.17.0 | Local build explorer
+
+Read [Start here](PHASE17.md) for the VS Code extension, agent login, larger project results and limits. Use the release ZIP on Windows x64 with Python 3.12. The previous sections below document older releases.
+
 # CodeLens 0.16.0 | Agent checks and external evaluation
 
 Start with [PHASE16.md](PHASE16.md) and the [project report](CodeLens-Report.pdf). The ZIP includes Phase16-demo.html and CodeLens-0.16.0.vsix. Earlier instructions below refer to historical releases.
@@ -56,7 +60,7 @@ Run Start-CodeLens.cmd for the full local Q&A workspace. Phase9-demo.html provid
 
 Read PHASE6.md first. Open Phase9-demo.html for the offline requirements workspace. See example-SRS.txt for a sample export.
 
-# Phase 5 · Read PHASE5.md first. Bundled runtime requires Windows x64 CPython 3.12.
+# Phase 5 - Read PHASE5.md first. Bundled runtime requires Windows x64 CPython 3.12.
 
 # CodeLens 0.6 | Start here
 

@@ -1,0 +1,505 @@
+{
+  "django": {
+    "idle_ms": 80.5,
+    "files": 883,
+    "scanned": 883,
+    "errors": 0,
+    "seconds": 26.72,
+    "facts": 48166,
+    "hits": 5,
+    "rows": [
+      {
+        "name": "get_object_or_404",
+        "file": "shortcuts.py",
+        "lines": [
+          69
+        ],
+        "query": "Where is get_object_or_404 declared?",
+        "hit": true,
+        "ms": 217.12,
+        "top": [
+          "[E1] shortcuts.py:69 | Declares get_object_or_404"
+        ]
+      },
+      {
+        "name": "JsonResponse",
+        "file": "http/response.py",
+        "lines": [
+          721
+        ],
+        "query": "Where is JsonResponse declared?",
+        "hit": true,
+        "ms": 217.66,
+        "top": [
+          "[E1] http/response.py:721 | Declares JsonResponse"
+        ]
+      },
+      {
+        "name": "Paginator",
+        "file": "core/paginator.py",
+        "lines": [
+          27
+        ],
+        "query": "Where is Paginator declared?",
+        "hit": true,
+        "ms": 154.95,
+        "top": [
+          "[E1] core/paginator.py:27 | Declares Paginator"
+        ]
+      },
+      {
+        "name": "slugify",
+        "file": "utils/text.py",
+        "lines": [
+          453
+        ],
+        "query": "Where is slugify declared?",
+        "hit": false,
+        "ms": 233.87,
+        "top": [
+          "[E1] template/defaultfilters.py:267 | Declares slugify"
+        ]
+      },
+      {
+        "name": "reverse",
+        "file": "urls/base.py",
+        "lines": [
+          28
+        ],
+        "query": "Where is reverse declared?",
+        "hit": true,
+        "ms": 173.37,
+        "top": [
+          "[E1] urls/base.py:28 | Declares reverse"
+        ]
+      },
+      {
+        "name": "model_to_dict",
+        "file": "forms/models.py",
+        "lines": [
+          98
+        ],
+        "query": "Where is model_to_dict declared?",
+        "hit": true,
+        "ms": 149.74,
+        "top": [
+          "[E1] forms/models.py:98 | Declares model_to_dict"
+        ]
+      }
+    ]
+  },
+  "sympy": {
+    "idle_ms": 63.1,
+    "files": 1532,
+    "scanned": 1532,
+    "errors": 0,
+    "seconds": 104.41,
+    "facts": 388577,
+    "hits": 6,
+    "rows": [
+      {
+        "name": "Symbol",
+        "file": "core/symbol.py",
+        "lines": [
+          212
+        ],
+        "query": "Where is Symbol declared?",
+        "hit": true,
+        "ms": 1209.4,
+        "top": [
+          "[E1] core/symbol.py:212 | Declares Symbol"
+        ]
+      },
+      {
+        "name": "Rational",
+        "file": "core/numbers.py",
+        "lines": [
+          1211
+        ],
+        "query": "Where is Rational declared?",
+        "hit": true,
+        "ms": 1273.34,
+        "top": [
+          "[E1] core/numbers.py:1211 | Declares Rational"
+        ]
+      },
+      {
+        "name": "solve",
+        "file": "solvers/solvers.py",
+        "lines": [
+          362
+        ],
+        "query": "Where is solve declared?",
+        "hit": true,
+        "ms": 1105.44,
+        "top": [
+          "[E1] solvers/solvers.py:362 | Declares solve"
+        ]
+      },
+      {
+        "name": "integrate",
+        "file": "integrals/integrals.py",
+        "lines": [
+          1406
+        ],
+        "query": "Where is integrate declared?",
+        "hit": true,
+        "ms": 1297.4,
+        "top": [
+          "[E1] integrals/integrals.py:1406 | Declares integrate"
+        ]
+      },
+      {
+        "name": "simplify",
+        "file": "simplify/simplify.py",
+        "lines": [
+          427,
+          429,
+          431,
+          433,
+          435
+        ],
+        "query": "Where is simplify declared?",
+        "hit": true,
+        "ms": 1095.87,
+        "top": [
+          "[E1] simplify/simplify.py:427 | Declares simplify"
+        ]
+      },
+      {
+        "name": "eye",
+        "file": "matrices/dense.py",
+        "lines": [
+          746
+        ],
+        "query": "Where is eye declared?",
+        "hit": true,
+        "ms": 1446.16,
+        "top": [
+          "[E1] matrices/dense.py:746 | Declares eye"
+        ]
+      }
+    ]
+  },
+  "flask": {
+    "idle_ms": 0.5,
+    "files": 3,
+    "scanned": 3,
+    "errors": 0,
+    "seconds": 0.16,
+    "facts": 423,
+    "hits": 5,
+    "rows": [
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "app.py",
+        "lines": [
+          81
+        ],
+        "name": "Flask",
+        "group": "named",
+        "query": "Where is Flask declared?",
+        "hit": true,
+        "ms": 41.68,
+        "top": [
+          "[E1] app.py:81 | Declares Flask"
+        ]
+      },
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "helpers.py",
+        "lines": [
+          400
+        ],
+        "name": "send_file",
+        "group": "named",
+        "query": "Where is send_file declared?",
+        "hit": true,
+        "ms": 3.13,
+        "top": [
+          "[E1] helpers.py:400 | Declares send_file"
+        ]
+      },
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "templating.py",
+        "lines": [
+          138
+        ],
+        "name": "render_template",
+        "group": "named",
+        "query": "Where is render_template declared?",
+        "hit": true,
+        "ms": 2.53,
+        "top": [
+          "[E1] templating.py:138 | Declares render_template"
+        ]
+      },
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "helpers.py",
+        "lines": [
+          188
+        ],
+        "name": "url_for",
+        "group": "semantic",
+        "query": "Where is the helper that builds a URL for an endpoint declared?",
+        "hit": false,
+        "ms": 91.03,
+        "top": [
+          "[E1] app.py:1124 | Flask.url_for calls _url_quote"
+        ]
+      },
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "templating.py",
+        "lines": [
+          153
+        ],
+        "name": "render_template_string",
+        "group": "semantic",
+        "query": "Which function renders a template from a string?",
+        "hit": true,
+        "ms": 1.21,
+        "top": [
+          "[E1] templating.py:153 | Declares render_template_string"
+        ]
+      },
+      {
+        "project": "flask",
+        "version": "3.1.0",
+        "file": "app.py",
+        "lines": [
+          669
+        ],
+        "name": "test_client",
+        "group": "semantic",
+        "query": "Where does the application define its test client?",
+        "hit": true,
+        "ms": 1.02,
+        "top": [
+          "[E1] app.py:669 | Declares test_client"
+        ]
+      }
+    ]
+  },
+  "requests": {
+    "idle_ms": 0.4,
+    "files": 4,
+    "scanned": 4,
+    "errors": 0,
+    "seconds": 0.16,
+    "facts": 833,
+    "hits": 6,
+    "rows": [
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "sessions.py",
+        "lines": [
+          356
+        ],
+        "name": "Session",
+        "group": "named",
+        "query": "Where is Session declared?",
+        "hit": true,
+        "ms": 2.83,
+        "top": [
+          "[E1] sessions.py:356 | Declares Session"
+        ]
+      },
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "adapters.py",
+        "lines": [
+          167
+        ],
+        "name": "HTTPAdapter",
+        "group": "named",
+        "query": "Where is HTTPAdapter declared?",
+        "hit": true,
+        "ms": 1.96,
+        "top": [
+          "[E1] adapters.py:167 | Declares HTTPAdapter"
+        ]
+      },
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "utils.py",
+        "lines": [
+          826
+        ],
+        "name": "get_environ_proxies",
+        "group": "named",
+        "query": "Where is get_environ_proxies declared?",
+        "hit": true,
+        "ms": 2.5,
+        "top": [
+          "[E1] utils.py:826 | Declares get_environ_proxies"
+        ]
+      },
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "models.py",
+        "lines": [
+          313
+        ],
+        "name": "PreparedRequest",
+        "group": "semantic",
+        "query": "Which class represents a prepared request?",
+        "hit": true,
+        "ms": 2.17,
+        "top": [
+          "[E1] models.py:313 | Declares PreparedRequest"
+        ]
+      },
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "utils.py",
+        "lines": [
+          957
+        ],
+        "name": "guess_json_utf",
+        "group": "semantic",
+        "query": "Where is the JSON text encoding guessed?",
+        "hit": true,
+        "ms": 2.39,
+        "top": [
+          "[E1] utils.py:957 | Declares guess_json_utf"
+        ]
+      },
+      {
+        "project": "requests",
+        "version": "2.32.3",
+        "file": "sessions.py",
+        "lines": [
+          61
+        ],
+        "name": "merge_setting",
+        "group": "semantic",
+        "query": "Which helper merges session settings?",
+        "hit": true,
+        "ms": 2.65,
+        "top": [
+          "[E1] sessions.py:61 | Declares merge_setting"
+        ]
+      }
+    ]
+  },
+  "click": {
+    "idle_ms": 0.2,
+    "files": 3,
+    "scanned": 3,
+    "errors": 0,
+    "seconds": 0.15,
+    "facts": 897,
+    "hits": 5,
+    "rows": [
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "core.py",
+        "lines": [
+          1164
+        ],
+        "name": "Command",
+        "group": "named",
+        "query": "Where is Command declared?",
+        "hit": true,
+        "ms": 2.69,
+        "top": [
+          "[E1] core.py:1164 | Declares Command"
+        ]
+      },
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "testing.py",
+        "lines": [
+          160
+        ],
+        "name": "CliRunner",
+        "group": "named",
+        "query": "Where is CliRunner declared?",
+        "hit": true,
+        "ms": 1.86,
+        "top": [
+          "[E1] testing.py:160 | Declares CliRunner"
+        ]
+      },
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "utils.py",
+        "lines": [
+          355
+        ],
+        "name": "open_file",
+        "group": "named",
+        "query": "Where is open_file declared?",
+        "hit": true,
+        "ms": 2.08,
+        "top": [
+          "[E1] utils.py:355 | Declares open_file"
+        ]
+      },
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "utils.py",
+        "lines": [
+          446
+        ],
+        "name": "get_app_dir",
+        "group": "semantic",
+        "query": "Where is the application directory helper defined?",
+        "hit": true,
+        "ms": 1.74,
+        "top": [
+          "[E1] utils.py:446 | Declares get_app_dir"
+        ]
+      },
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "testing.py",
+        "lines": [
+          102
+        ],
+        "name": "Result",
+        "group": "semantic",
+        "query": "What class represents the result of a CLI test?",
+        "hit": true,
+        "ms": 2.2,
+        "top": [
+          "[E1] testing.py:102 | Declares Result"
+        ]
+      },
+      {
+        "project": "click",
+        "version": "8.1.8",
+        "file": "core.py",
+        "lines": [
+          2452
+        ],
+        "name": "Option",
+        "group": "semantic",
+        "query": "Which class declares a command line option?",
+        "hit": false,
+        "ms": 1.85,
+        "top": [
+          "[E1] core.py:1164 | Declares Command"
+        ]
+      }
+    ]
+  }
+}
