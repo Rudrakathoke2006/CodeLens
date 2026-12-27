@@ -14,25 +14,16 @@ Phase*-demo.html
 !external-results.json
 
 !results17.json
-
 !holdout18.json
-
 !baseline19.json
 !results19.json
-
 !baseline20.json
 !local20.json
 !minilm20.json
-
 !baseline21.json
 !results21.json
-
 !baseline22.json
 !results22.json
-
-!baseline23.json
-!results23.json
-
 !baseline23.json
 !results23.json
 !transfer-old23.json

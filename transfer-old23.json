@@ -1,0 +1,436 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "copy",
+        "path": "copy.py",
+        "line": 61,
+        "q": "Make a shallow duplicate of an object.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "weakref.py",
+          335
+        ]
+      },
+      {
+        "name": "deepcopy",
+        "path": "copy.py",
+        "line": 118,
+        "q": "Recursively duplicate an object including nested values.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "weakref.py",
+          335
+        ]
+      },
+      {
+        "name": "UnpicklingError",
+        "path": "pickle.py",
+        "line": 84,
+        "q": "Which exception reports a failure to load a serialized object?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "pickle.py",
+          77
+        ]
+      },
+      {
+        "name": "PicklingError",
+        "path": "pickle.py",
+        "line": 77,
+        "q": "Which exception signals a failure to serialize an object?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "pickle.py",
+          77
+        ]
+      },
+      {
+        "name": "print_exc",
+        "path": "traceback.py",
+        "line": 178,
+        "q": "Display the current exception on standard error.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "traceback.py",
+          111
+        ]
+      },
+      {
+        "name": "format_stack",
+        "path": "traceback.py",
+        "line": 214,
+        "q": "Get a list of strings representing the current call stack.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "traceback.py",
+          374
+        ]
+      },
+      {
+        "name": "extract_tb",
+        "path": "traceback.py",
+        "line": 61,
+        "q": "What extracts the frames from a traceback object?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "traceback.py",
+          61
+        ]
+      },
+      {
+        "name": "WeakValueDictionary",
+        "path": "weakref.py",
+        "line": 92,
+        "q": "Which mapping releases an entry when its value is garbage collected?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "platform.py",
+          998
+        ]
+      },
+      {
+        "name": "WeakKeyDictionary",
+        "path": "weakref.py",
+        "line": 356,
+        "q": "Which mapping keeps only weak references to its keys?",
+        "hit": false,
+        "provider": "Extractive",
+        "returned": [
+          "traceback.py",
+          157
+        ]
+      },
+      {
+        "name": "finalize",
+        "path": "weakref.py",
+        "line": 540,
+        "q": "Arrange a callback when an object is collected.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "weakref.py",
+          335
+        ]
+      },
+      {
+        "name": "Template",
+        "path": "string.py",
+        "line": 57,
+        "q": "Which class implements dollar sign substitutions in text?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "traceback.py",
+          128
+        ]
+      },
+      {
+        "name": "Formatter",
+        "path": "string.py",
+        "line": 188,
+        "q": "Which class supports custom formatting using braces?",
+        "hit": false,
+        "provider": "Extractive",
+        "returned": [
+          "pickle.py",
+          1613
+        ]
+      },
+      {
+        "name": "capwords",
+        "path": "string.py",
+        "line": 37,
+        "q": "Capitalize each word in a string.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "string.py",
+          37
+        ]
+      },
+      {
+        "name": "processor",
+        "path": "platform.py",
+        "line": 1025,
+        "q": "Get the actual processor name.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "platform.py",
+          1025
+        ]
+      },
+      {
+        "name": "machine",
+        "path": "platform.py",
+        "line": 1016,
+        "q": "Report the hardware architecture of this computer.",
+        "hit": false,
+        "provider": "Extractive",
+        "returned": [
+          "platform.py",
+          691
+        ]
+      },
+      {
+        "name": "python_version",
+        "path": "platform.py",
+        "line": 1151,
+        "q": "What returns the Python version as a string?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "platform.py",
+          1151
+        ]
+      },
+      {
+        "name": "system",
+        "path": "platform.py",
+        "line": 979,
+        "q": "Find the name of the operating system.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "platform.py",
+          546
+        ]
+      }
+    ],
+    "sources": {
+      "copy": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "pickle": "7a134b8a4806b705c9fd5ee163e09cf873b31b36acaacc7d6ac5639aebfe20df",
+      "traceback": "a96b7d5bfe46a8be9b90613b1555dbd795d51f46aec6b769af06cec465bee39e",
+      "weakref": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c",
+      "string": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+      "platform": "319598df55049db8e83954141ea4e87bb878e45a7fa2ae25d5788cfae625f2d2"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "copy",
+        "path": "copy.py",
+        "line": 61,
+        "q": "Make a shallow duplicate of an object.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "copy.py",
+          61
+        ]
+      },
+      {
+        "name": "deepcopy",
+        "path": "copy.py",
+        "line": 118,
+        "q": "Recursively duplicate an object including nested values.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "copy.py",
+          61
+        ]
+      },
+      {
+        "name": "UnpicklingError",
+        "path": "pickle.py",
+        "line": 84,
+        "q": "Which exception reports a failure to load a serialized object?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "pickle.py",
+          84
+        ]
+      },
+      {
+        "name": "PicklingError",
+        "path": "pickle.py",
+        "line": 77,
+        "q": "Which exception signals a failure to serialize an object?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "pickle.py",
+          84
+        ]
+      },
+      {
+        "name": "print_exc",
+        "path": "traceback.py",
+        "line": 178,
+        "q": "Display the current exception on standard error.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "traceback.py",
+          679
+        ]
+      },
+      {
+        "name": "format_stack",
+        "path": "traceback.py",
+        "line": 214,
+        "q": "Get a list of strings representing the current call stack.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "traceback.py",
+          221
+        ]
+      },
+      {
+        "name": "extract_tb",
+        "path": "traceback.py",
+        "line": 61,
+        "q": "What extracts the frames from a traceback object?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "traceback.py",
+          61
+        ]
+      },
+      {
+        "name": "WeakValueDictionary",
+        "path": "weakref.py",
+        "line": 92,
+        "q": "Which mapping releases an entry when its value is garbage collected?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "weakref.py",
+          92
+        ]
+      },
+      {
+        "name": "WeakKeyDictionary",
+        "path": "weakref.py",
+        "line": 356,
+        "q": "Which mapping keeps only weak references to its keys?",
+        "hit": false,
+        "provider": "Extractive",
+        "returned": [
+          "platform.py",
+          974
+        ]
+      },
+      {
+        "name": "finalize",
+        "path": "weakref.py",
+        "line": 540,
+        "q": "Arrange a callback when an object is collected.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "weakref.py",
+          335
+        ]
+      },
+      {
+        "name": "Template",
+        "path": "string.py",
+        "line": 57,
+        "q": "Which class implements dollar sign substitutions in text?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "string.py",
+          57
+        ]
+      },
+      {
+        "name": "Formatter",
+        "path": "string.py",
+        "line": 188,
+        "q": "Which class supports custom formatting using braces?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "string.py",
+          188
+        ]
+      },
+      {
+        "name": "capwords",
+        "path": "string.py",
+        "line": 37,
+        "q": "Capitalize each word in a string.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "string.py",
+          37
+        ]
+      },
+      {
+        "name": "processor",
+        "path": "platform.py",
+        "line": 1025,
+        "q": "Get the actual processor name.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "platform.py",
+          1025
+        ]
+      },
+      {
+        "name": "machine",
+        "path": "platform.py",
+        "line": 1016,
+        "q": "Report the hardware architecture of this computer.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "platform.py",
+          1025
+        ]
+      },
+      {
+        "name": "python_version",
+        "path": "platform.py",
+        "line": 1151,
+        "q": "What returns the Python version as a string?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "platform.py",
+          1151
+        ]
+      },
+      {
+        "name": "system",
+        "path": "platform.py",
+        "line": 979,
+        "q": "Find the name of the operating system.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "platform.py",
+          979
+        ]
+      }
+    ],
+    "sources": {
+      "copy": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab",
+      "pickle": "7a134b8a4806b705c9fd5ee163e09cf873b31b36acaacc7d6ac5639aebfe20df",
+      "traceback": "a96b7d5bfe46a8be9b90613b1555dbd795d51f46aec6b769af06cec465bee39e",
+      "weakref": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c",
+      "string": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+      "platform": "319598df55049db8e83954141ea4e87bb878e45a7fa2ae25d5788cfae625f2d2"
+    },
+    "python": "3.12.6"
+  }
+}

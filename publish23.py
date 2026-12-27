@@ -22,7 +22,7 @@ def inspect(path):
             if info.get(field)!=expected.get(field):raise ValueError('Manifest differs from release source')
         for f in ['extension.js','sidebar.js']:
             if z.read('extension/'+f)!=(ROOT/'extension'/f).read_bytes():raise ValueError('Editor code changed')
-        for f in ['baseline23.json','results23.json','baseline22.json','results22.json','verify21.py','baseline21.json','results21.json','activity.py','semantic20.py','minilm20.json','local20.json','baseline20.json','connect16.py','native15.py','describe19.py','rag.py','live.py','results19.json','baseline19.json']:
+        for f in ['baseline23.json','results23.json','transfer-old23.json','transfer-new23.json','baseline22.json','results22.json','verify21.py','baseline21.json','results21.json','activity.py','semantic20.py','minilm20.json','local20.json','baseline20.json','connect16.py','native15.py','describe19.py','rag.py','live.py','results19.json','baseline19.json']:
             if z.read('extension/'+f)!=(ROOT/f).read_bytes():raise ValueError('Rebuild required for '+f)
     return info['publisher'],hashlib.sha256(path.read_bytes()).hexdigest()
 

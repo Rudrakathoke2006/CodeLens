@@ -1,0 +1,606 @@
+{
+  "local": {
+    "rows": [
+      {
+        "name": "ArgumentParser",
+        "path": "argparse.py",
+        "line": 1742,
+        "q": "I need a class to parse command line options and positional arguments.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "argparse.py",
+          794
+        ]
+      },
+      {
+        "name": "FileType",
+        "path": "argparse.py",
+        "line": 1287,
+        "q": "What converts a command line argument into an open file?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "argparse.py",
+          785
+        ]
+      },
+      {
+        "name": "Namespace",
+        "path": "argparse.py",
+        "line": 1342,
+        "q": "Which object stores parsed argument attributes?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "argparse.py",
+          1742
+        ]
+      },
+      {
+        "name": "HelpFormatter",
+        "path": "argparse.py",
+        "line": 157,
+        "q": "Find the class that formats command-line help output.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "argparse.py",
+          680
+        ]
+      },
+      {
+        "name": "dumps",
+        "path": "json/__init__.py",
+        "line": 183,
+        "q": "Turn a Python object into a JSON string.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "json/__init__.py",
+          299
+        ]
+      },
+      {
+        "name": "dump",
+        "path": "json/__init__.py",
+        "line": 120,
+        "q": "Serialize an object as JSON to a writable file.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "json/__init__.py",
+          120
+        ]
+      },
+      {
+        "name": "loads",
+        "path": "json/__init__.py",
+        "line": 299,
+        "q": "Parse a JSON string into a Python object.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "json/__init__.py",
+          299
+        ]
+      },
+      {
+        "name": "load",
+        "path": "json/__init__.py",
+        "line": 274,
+        "q": "Read a JSON document from an open file and deserialize it.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "json/__init__.py",
+          274
+        ]
+      },
+      {
+        "name": "split",
+        "path": "shlex.py",
+        "line": 305,
+        "q": "Break a shell command into a list of arguments.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "argparse.py",
+          794
+        ]
+      },
+      {
+        "name": "quote",
+        "path": "shlex.py",
+        "line": 323,
+        "q": "Escape one string so it is safe to pass as a single shell token.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "html/__init__.py",
+          12
+        ]
+      },
+      {
+        "name": "join",
+        "path": "shlex.py",
+        "line": 316,
+        "q": "What combines a sequence of shell arguments into a quoted command?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "shlex.py",
+          323
+        ]
+      },
+      {
+        "name": "Popen",
+        "path": "subprocess.py",
+        "line": 749,
+        "q": "What class runs a child process and exposes its streams?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "subprocess.py",
+          749
+        ]
+      },
+      {
+        "name": "check_output",
+        "path": "subprocess.py",
+        "line": 417,
+        "q": "Run a command and return the output, raising an error on failure.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "subprocess.py",
+          506
+        ]
+      },
+      {
+        "name": "TimeoutExpired",
+        "path": "subprocess.py",
+        "line": 163,
+        "q": "Which exception reports a child process exceeding the time limit?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "subprocess.py",
+          126
+        ]
+      },
+      {
+        "name": "CompletedProcess",
+        "path": "subprocess.py",
+        "line": 470,
+        "q": "Find the object representing a process that already finished.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "subprocess.py",
+          470
+        ]
+      },
+      {
+        "name": "uuid4",
+        "path": "uuid.py",
+        "line": 723,
+        "q": "Generate a random UUID.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          723
+        ]
+      },
+      {
+        "name": "uuid1",
+        "path": "uuid.py",
+        "line": 674,
+        "q": "Build a UUID using a timestamp and network address.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          674
+        ]
+      },
+      {
+        "name": "UUID",
+        "path": "uuid.py",
+        "line": 85,
+        "q": "What class represents an immutable universal identifier?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          85
+        ]
+      },
+      {
+        "name": "escape",
+        "path": "html/__init__.py",
+        "line": 12,
+        "q": "Convert ampersands and angle brackets into HTML entities.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "html/__init__.py",
+          122
+        ]
+      },
+      {
+        "name": "unescape",
+        "path": "html/__init__.py",
+        "line": 122,
+        "q": "Turn HTML character references back into Unicode text.",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "html/__init__.py",
+          122
+        ]
+      },
+      {
+        "name": "cached_property",
+        "path": "functools.py",
+        "line": 962,
+        "q": "Find a descriptor that stores a computed property on its first access.",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "uuid.py",
+          410
+        ]
+      },
+      {
+        "name": "lru_cache",
+        "path": "functools.py",
+        "line": 477,
+        "q": "How do I memoize calls with a least recently used eviction policy?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "functools.py",
+          477
+        ]
+      },
+      {
+        "name": "singledispatch",
+        "path": "functools.py",
+        "line": 798,
+        "q": "Which decorator picks an implementation by the type of the first argument?",
+        "hit": true,
+        "provider": "Description search",
+        "returned": [
+          "functools.py",
+          798
+        ]
+      },
+      {
+        "name": "wraps",
+        "path": "functools.py",
+        "line": 65,
+        "q": "What decorator copies metadata from the original function to a wrapper?",
+        "hit": false,
+        "provider": "Description search",
+        "returned": [
+          "functools.py",
+          35
+        ]
+      }
+    ],
+    "sources": {
+      "argparse": "89f13650b7164aa7329ec24650384fa72cb138dac6996730b15812365dc581d0",
+      "json/__init__": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+      "shlex": "f927227de5ba5b1b2bdd75e3d9c8cb72b602b3bba3cc8edbf8fb554de0dc1fd7",
+      "subprocess": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+      "uuid": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc",
+      "html/__init__": "923d82d821e75e8d235392c10c145ab8587927b3faf9c952bbd48081eebd8522",
+      "functools": "cacab9a2d8c018decc6ddc3e8f255f8511ad6639cd87080e3a9abaa8f20ecad8"
+    },
+    "python": "3.12.6"
+  },
+  "minilm": {
+    "rows": [
+      {
+        "name": "ArgumentParser",
+        "path": "argparse.py",
+        "line": 1742,
+        "q": "I need a class to parse command line options and positional arguments.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "argparse.py",
+          794
+        ]
+      },
+      {
+        "name": "FileType",
+        "path": "argparse.py",
+        "line": 1287,
+        "q": "What converts a command line argument into an open file?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "argparse.py",
+          1287
+        ]
+      },
+      {
+        "name": "Namespace",
+        "path": "argparse.py",
+        "line": 1342,
+        "q": "Which object stores parsed argument attributes?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "argparse.py",
+          1742
+        ]
+      },
+      {
+        "name": "HelpFormatter",
+        "path": "argparse.py",
+        "line": 157,
+        "q": "Find the class that formats command-line help output.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "argparse.py",
+          691
+        ]
+      },
+      {
+        "name": "dumps",
+        "path": "json/__init__.py",
+        "line": 183,
+        "q": "Turn a Python object into a JSON string.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "json/__init__.py",
+          299
+        ]
+      },
+      {
+        "name": "dump",
+        "path": "json/__init__.py",
+        "line": 120,
+        "q": "Serialize an object as JSON to a writable file.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "json/__init__.py",
+          120
+        ]
+      },
+      {
+        "name": "loads",
+        "path": "json/__init__.py",
+        "line": 299,
+        "q": "Parse a JSON string into a Python object.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "json/__init__.py",
+          299
+        ]
+      },
+      {
+        "name": "load",
+        "path": "json/__init__.py",
+        "line": 274,
+        "q": "Read a JSON document from an open file and deserialize it.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "json/__init__.py",
+          274
+        ]
+      },
+      {
+        "name": "split",
+        "path": "shlex.py",
+        "line": 305,
+        "q": "Break a shell command into a list of arguments.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "subprocess.py",
+          576
+        ]
+      },
+      {
+        "name": "quote",
+        "path": "shlex.py",
+        "line": 323,
+        "q": "Escape one string so it is safe to pass as a single shell token.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "html/__init__.py",
+          12
+        ]
+      },
+      {
+        "name": "join",
+        "path": "shlex.py",
+        "line": 316,
+        "q": "What combines a sequence of shell arguments into a quoted command?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "shlex.py",
+          323
+        ]
+      },
+      {
+        "name": "Popen",
+        "path": "subprocess.py",
+        "line": 749,
+        "q": "What class runs a child process and exposes its streams?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "subprocess.py",
+          470
+        ]
+      },
+      {
+        "name": "check_output",
+        "path": "subprocess.py",
+        "line": 417,
+        "q": "Run a command and return the output, raising an error on failure.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "subprocess.py",
+          417
+        ]
+      },
+      {
+        "name": "TimeoutExpired",
+        "path": "subprocess.py",
+        "line": 163,
+        "q": "Which exception reports a child process exceeding the time limit?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "subprocess.py",
+          163
+        ]
+      },
+      {
+        "name": "CompletedProcess",
+        "path": "subprocess.py",
+        "line": 470,
+        "q": "Find the object representing a process that already finished.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "subprocess.py",
+          470
+        ]
+      },
+      {
+        "name": "uuid4",
+        "path": "uuid.py",
+        "line": 723,
+        "q": "Generate a random UUID.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          723
+        ]
+      },
+      {
+        "name": "uuid1",
+        "path": "uuid.py",
+        "line": 674,
+        "q": "Build a UUID using a timestamp and network address.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          674
+        ]
+      },
+      {
+        "name": "UUID",
+        "path": "uuid.py",
+        "line": 85,
+        "q": "What class represents an immutable universal identifier?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "uuid.py",
+          85
+        ]
+      },
+      {
+        "name": "escape",
+        "path": "html/__init__.py",
+        "line": 12,
+        "q": "Convert ampersands and angle brackets into HTML entities.",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "html/__init__.py",
+          122
+        ]
+      },
+      {
+        "name": "unescape",
+        "path": "html/__init__.py",
+        "line": 122,
+        "q": "Turn HTML character references back into Unicode text.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "html/__init__.py",
+          122
+        ]
+      },
+      {
+        "name": "cached_property",
+        "path": "functools.py",
+        "line": 962,
+        "q": "Find a descriptor that stores a computed property on its first access.",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "functools.py",
+          962
+        ]
+      },
+      {
+        "name": "lru_cache",
+        "path": "functools.py",
+        "line": 477,
+        "q": "How do I memoize calls with a least recently used eviction policy?",
+        "hit": false,
+        "provider": "MiniLM description search",
+        "returned": [
+          "functools.py",
+          649
+        ]
+      },
+      {
+        "name": "singledispatch",
+        "path": "functools.py",
+        "line": 798,
+        "q": "Which decorator picks an implementation by the type of the first argument?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "functools.py",
+          798
+        ]
+      },
+      {
+        "name": "wraps",
+        "path": "functools.py",
+        "line": 65,
+        "q": "What decorator copies metadata from the original function to a wrapper?",
+        "hit": true,
+        "provider": "MiniLM description search",
+        "returned": [
+          "functools.py",
+          65
+        ]
+      }
+    ],
+    "sources": {
+      "argparse": "89f13650b7164aa7329ec24650384fa72cb138dac6996730b15812365dc581d0",
+      "json/__init__": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+      "shlex": "f927227de5ba5b1b2bdd75e3d9c8cb72b602b3bba3cc8edbf8fb554de0dc1fd7",
+      "subprocess": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+      "uuid": "fe357bff7241e9fd6f86ee81567fd20aeec2e17460428ea9b7924bebf57301fc",
+      "html/__init__": "923d82d821e75e8d235392c10c145ab8587927b3faf9c952bbd48081eebd8522",
+      "functools": "cacab9a2d8c018decc6ddc3e8f255f8511ad6639cd87080e3a9abaa8f20ecad8"
+    },
+    "python": "3.12.6"
+  }
+}
