@@ -148,6 +148,15 @@ class Dashboard(BaseHTTPRequestHandler):
         if (host not in (f'127.0.0.1:{port}',f'localhost:{port}') or
                 self.headers.get('Origin')!='http://'+host or
                 self.headers.get('Content-Type')!='application/json' or self.path not in ('/ask','/benchmark','/coach','/pulse-summary')):
+            # Closing with unread bytes can reset the connection on Windows.
+            # Discard a bounded body without parsing or dispatching it.
+            try:
+                length=int(self.headers.get('Content-Length',0))
+                if 0<length<=8192 and 'Transfer-Encoding' not in self.headers:
+                    self.connection.settimeout(1)
+                    self.rfile.read(length)
+            except (ValueError,OSError):
+                pass
             return self.send_error(403)
         try:
             length=int(self.headers.get('Content-Length',0))
