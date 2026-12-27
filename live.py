@@ -59,6 +59,7 @@ from copy import deepcopy
 _parsed=OrderedDict()
 
 def scan(root):
+    root = root.resolve()
     files, errors = [], []
     for directory, dirs, names in root.walk():
         dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(".")
@@ -280,6 +281,7 @@ if __name__=="__main__":
         server.shutdown()
         server.server_close()
         writer.close()
+
 
 
 

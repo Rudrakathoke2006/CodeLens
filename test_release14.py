@@ -25,8 +25,9 @@ class Release14(unittest.TestCase):
                 self.assertEqual(parse.call_count,0)
                 (p.parent/'local_module.py').write_text('x=1')
                 files=json.loads(live.scan(p.parent))['files']
-                self.assertEqual(files[1]['imports'][0]['target'],'local_module.py')
+                self.assertEqual(next(f for f in files if f['path']==p.name)['imports'][0]['target'],'local_module.py')
                 self.assertEqual(parse.call_count,1)
                 p.write_text('import another_module')
                 live.scan(p.parent)
                 self.assertEqual(parse.call_count,2)
+

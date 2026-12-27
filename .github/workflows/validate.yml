@@ -10,11 +10,11 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - run: python -m pip install -r requirements.txt
@@ -25,7 +25,7 @@ jobs:
       - run: python -m unittest -q
       - run: node --test test_reason.cjs test_study.cjs test_requirements.js test_sidebar.cjs test_ranking.js
       - run: python validate13.py --files 100 --output platform-results.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: results-${{ matrix.os }}
           path: platform-results.json
@@ -36,7 +36,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Browser checks failed' }
           python package_release.py
       - if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: CodeLens-Windows
           path: ../CodeLens-Phase14.zip
@@ -44,8 +44,9 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: mkdir out && sudo chown 65532:65532 out
       - run: docker compose run --build --rm snapshot
       - run: test -s out/report.html && grep -q 'Validation lab' out/report.html
+
 
