@@ -1,3 +1,7 @@
+# CodeLens 0.16.0 | Agent checks and external evaluation
+
+Start with [PHASE16.md](PHASE16.md) and the [project report](CodeLens-Report.pdf). The ZIP includes Phase16-demo.html and CodeLens-0.16.0.vsix. Earlier instructions below refer to historical releases.
+
 # CodeLens 0.15.0 | Native tracking and cited answers
 
 Read [PHASE15.md](PHASE15.md) for setup and limitations. Open Phase15-demo.html in the ZIP or use Start-CodeLens.cmd. Install CodeLens-0.15.0.vsix in VS Code.
@@ -100,6 +104,7 @@ Important: hooks run independently while the dashboard is closed. Remove the add
 test_live.py checks aliases, false positives, repeated scans and broken syntax. test_bridge.py starts an isolated backend, simulates save and hook input, edits a file and checks the real HTTP result. It does not launch the VS Code UI or a paid agent. package_release.py builds the VSIX and ../CodeLens-Phase2.zip from an explicit list, excluding databases and local settings.
 
 For your first independent change add sqlite3 to the analyzer import list and add a matching four-part rule in observe.py. Write a test for import sqlite3 as db and a comment containing import sqlite3. Explain why a detected package cannot prove a live connection. Keep a notebook with prediction, actual evidence, counterexample and test result.
+
 
 
 

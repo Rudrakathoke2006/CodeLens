@@ -116,7 +116,7 @@ function App({d,online}:{d:HistoryData,online:boolean}){
  <button onClick={()=>window.dispatchEvent(new Event("viva-open"))}><BookOpen/>Study studio</button>
  <button onClick={()=>{(document.getElementById("lab9") as HTMLDialogElement).showModal()}}><Activity/>Performance</button>
  <button onClick={palette}><Command/>All tools</button>
- <div className="s-bottom"><button onClick={()=>{setStep(0);show('learn')}}><BookOpen/>Guided tour</button><div>CodeLens · v0.15</div></div>
+ <div className="s-bottom"><button onClick={()=>{setStep(0);show('learn')}}><BookOpen/>Guided tour</button><div>CodeLens · v0.16</div></div>
  </div>
  {menu&&<button className="s-scrim" aria-label="Close navigation" onClick={()=>toggleMenu(false)}/>}
  <div className="s-page">
@@ -188,6 +188,7 @@ function refresh(){
 window.studioData=d=>{historyData=d;connected=true;refresh()}
 window.studioConnection=ok=>{if(connected!==ok){connected=ok;refresh()}}
 refresh()
+
 
 
 

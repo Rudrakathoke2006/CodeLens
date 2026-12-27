@@ -11,3 +11,4 @@
 Phase*-demo.html
 **/__pycache__
 !accuracy15.json
+!external-results.json

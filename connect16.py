@@ -1,0 +1,85 @@
+"""Local Claude Code / Cursor Agent readiness and native event receiver."""
+import argparse,json,os,shutil,subprocess,sys,tempfile,uuid
+from pathlib import Path
+from native15 import consume
+
+def client(host):
+    home=Path.home()
+    if host=='claude':
+        candidates=[home/'.local/bin/claude.exe',home/'.local/bin/claude']
+        exe=shutil.which('claude')
+    else:
+        candidates=[home/'.local/bin/cursor-agent',home/'.local/bin/agent.exe']
+        exe=shutil.which('cursor-agent')
+    for p in candidates:
+        if p.is_file():return [str(p)]
+    if exe:return [exe]
+    if host=='cursor':
+        folder=Path(__file__).resolve().parent/'.models/cursor14/binary/dist-package'
+        if (folder/'node.exe').is_file() and (folder/'index.js').is_file():
+            return [str(folder/'node.exe'),str(folder/'index.js')]
+    return []
+
+def status(host,cmd):
+    if not cmd:return 'missing'
+    try:
+        args=['auth','status','--json'] if host=='claude' else ['status']
+        r=subprocess.run(cmd+args,capture_output=True,timeout=25)
+        if host=='claude':
+            return 'ready' if json.loads(r.stdout)['loggedIn'] is True else 'signed out'
+        s=(r.stdout+r.stderr).decode('utf8','replace').lower()
+        if any(t in s for t in ('not logged','not authenticated','login required','sign in','log in to')):return 'signed out'
+        return 'ready' if r.returncode==0 and ('logged in' in s or 'authenticated' in s) else 'unknown'
+    except (ValueError,KeyError,TypeError,OSError,subprocess.TimeoutExpired):return 'unknown'
+
+def invoke(host,cmd,root,prompt):
+    args=['-p',prompt,'--output-format','stream-json']
+    if host=='claude':args+=['--verbose']
+    if any(c in prompt for c in '\r\n') or not prompt.strip():raise ValueError('Use one nonempty line')
+    if Path(cmd[0]).suffix.lower() in ('.cmd','.bat'):
+        raise ValueError('Use Native Stream Setup for a shell wrapper')
+    with subprocess.Popen(cmd+args,cwd=root,stdout=subprocess.PIPE) as proc:
+        stream=consume(root,proc.stdout,host)
+        return proc.wait(),stream.edits
+
+def probe(host,cmd):
+    with tempfile.TemporaryDirectory(prefix='lens-probe-',ignore_cleanup_errors=True) as tmp:
+        folder=Path(tmp).resolve()
+        root=folder/'test'
+        root.mkdir()
+        name='check_'+uuid.uuid4().hex[:8]+'.py'
+        previous=os.environ.get('CODELENS_DATA')
+        os.environ['CODELENS_DATA']=str(folder/'records')
+        try:
+            code,edits=invoke(host,cmd,root,'Create only '+name+' containing only sample = 16 with a file editor tool. Do not run commands.')
+            p=root/name
+            ok=p.is_file() and not p.is_symlink() and p.stat().st_size<256 and p.read_text(encoding='utf-8-sig').strip()=='sample = 16'
+            return dict(host=host,exit=code,file=ok,receipt=name in edits,passed=code==0 and ok and name in edits)
+        finally:
+            if previous is None:os.environ.pop('CODELENS_DATA',None)
+            else:os.environ['CODELENS_DATA']=previous
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('host',choices=['claude','cursor'])
+    p.add_argument('action',choices=['status','login','probe','run'],nargs='?',default='status')
+    p.add_argument('--project',type=Path)
+    opts=p.parse_args()
+    cmd=client(opts.host)
+    if not cmd:print('Install the official agent CLI first.');return 2
+    if opts.action=='login':
+        return subprocess.call(cmd+(['auth','login'] if opts.host=='claude' else ['login']))
+    state=status(opts.host,cmd)
+    print(opts.host,state,flush=True)
+    if opts.action=='status':return 0 if state=='ready' else 2
+    if state!='ready':print('Resolve sign-in in the official client, then retry.');return 2
+    if opts.action=='probe':
+        result=probe(opts.host,cmd)
+        print(json.dumps(result))
+        return 0 if result['passed'] else 1
+    if not opts.project or not opts.project.is_dir():p.error('Choose a trusted --project directory')
+    code,changes=invoke(opts.host,cmd,opts.project.resolve(),input('Task to send to the agent > '))
+    print('Recorded edits',len(changes))
+    return code
+
+if __name__=='__main__':sys.exit(main())

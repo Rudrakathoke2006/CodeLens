@@ -29,13 +29,13 @@
 <div class="pad"><div class="deck" id="v13cards"></div><div id="v13tabs"></div><div id="v13body"></div></div>
 <script>
 (()=>{
-const accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
+const external=__EXTERNAL__,accuracy=__ACCURACY__,r=__RESULTS__,get=id=>document.getElementById('v13'+id),dlg=document.getElementById('proof')
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const panel=(label,body)=>'<div class="paper"><h3>'+label+'</h3>'+body+'</div>'
 const bar=(label,n,max)=>safe(label)+'<div class="strip"><div style="width:'+100*n/Math.max(max,1)+'%"></div></div>'
 const rows=(list,fn)=>list.map(x=>'<div class="line">'+fn(x)+'</div>').join('')
 const misses=r.claims.filter(c=>!c.expected&&c.accepted).length
-const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI']
+const tabs=['Reliability','Recommendations','Claim checks','Learning study','Readiness','Local AI','External validation']
 get('stamp').textContent='Bundled experiment · '+r.platform+' / Python '+r.python+' · '+r.generated
 get('cards').innerHTML=[['Scan median',r.scan.median+' ms',r.scan.files+' synthetic files'],['Unique writes',r.writes.stored,r.writes.submitted+' attempts'],['Ranking matches',r.rank.filter(x=>x.pass).length+' / '+r.rank.length,'Fixed scenarios'],['Missed errors',misses,'Unsupported claims accepted']].map(([k,n,l])=>'<div class="paper"><small>'+k+'</small><strong>'+n+'</strong><span class="muted">'+l+'</span></div>').join('')
 let study='',summary=null
@@ -63,6 +63,15 @@ function show(i){
    a=panel('Local answer checks',bar(hits+' / '+accuracy.length+' labeled questions',hits,accuracy.length)+accuracy.map(x=>'<details class="line"><summary style="cursor:pointer"><span class="chip">'+(x.passed?'Match':'Review')+'</span> '+safe(x.query)+'</summary><p>'+safe(x.answer)+'</p></details>').join(''))
    b=panel('How to read this result','<small>MiniLM + Qwen 0.5B · CPU</small><p>Each answer is assembled from retrieved source records. The expected file and terms must appear and every returned line must match evidence.</p><div class="alert">This is a tuned demo set, not a measure of general coding skill.</div><p>The earlier free-form generator required fallback on four queries. Evidence selection answers a narrower question.</p>')
  }
+ if(i===6){
+   const tests=external.rows,stat=(group,field='correct')=>group.filter(x=>x[field]).length
+   const sections=['flask','requests','click'].map(key=>{
+     const part=tests.filter(x=>x.project===key)
+     return '<h3>'+safe(key)+' · '+stat(part)+' / '+part.length+'</h3>'+part.map(c=>'<details class="line"><summary style="cursor:pointer"><span class="chip" style="'+(c.correct?'':'color:#90430a;background:#ffead3')+'">'+(c.correct?'Hit':'Miss')+'</span> '+safe(c.query)+'</summary><p>Expected '+safe(c.file)+' #'+safe(c.lines.join(', '))+' · '+safe(c.name)+'</p><p>Returned '+safe(c.returned.join(', ')||'No selection')+'</p></details>').join('')
+   }).join('')
+   a=panel('External source checks',sections)
+   b=panel('First run · frozen model','<small>Exact file, symbol and line</small><strong>'+stat(tests)+' / '+tests.length+'</strong>'+bar('Keyword top 1 · '+stat(tests,'keyword'),stat(tests,'keyword'),tests.length)+bar('Hybrid top 3 · '+stat(tests,'retrieved'),stat(tests,'retrieved'),tests.length)+['named','semantic'].map(g=>{const part=tests.filter(x=>x.group===g);return bar((g==='named'?'Named symbols':'Descriptive prompts')+' · '+stat(part)+' / '+part.length,stat(part),part.length)}).join('')+'<div class="alert">A top-three hit means retrieval found the answer. The final selector can still choose a different record.</div><p>Selected Python modules from three public releases. Questions were written for this study. No third-party audit or student scores are implied.</p>')
+ }
  get('body').innerHTML='<div class="pair">'+a+b+'</div>'
  if(i===3){
  get('pairs').value=study
@@ -86,12 +95,13 @@ get('close').onclick=()=>dlg.close()
 dlg.onclose=()=>{study='';summary=null;get('body').replaceChildren()}
 get('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...r,accuracy,external,pairedAssessment:summary},null,2)],{type:'application/json'}));a.download='release-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.addEventListener('proof-open',()=>{show(0);dlg.showModal()})
 })()
 </script>
 </dialog>
+
 
 
 

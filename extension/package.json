@@ -3,7 +3,7 @@
   "publisher": "codelens-student",
   "displayName": "CodeLens - Local Build Explorer",
   "description": "Inspect your local project, architecture, SQL schema and scan history in CodeLens.",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -42,6 +42,7 @@
     }
   }
 }
+
 
 
 

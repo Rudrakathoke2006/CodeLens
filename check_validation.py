@@ -47,6 +47,12 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         expect(d).to_contain_text('10 / 10 labeled questions')
         d.locator('details').first.click()
         expect(d).to_contain_text('psycopg')
+        hit('External validation')
+        expect(d).to_contain_text('11 / 18')
+        expect(d).to_contain_text('Descriptive prompts · 2 / 9')
+        d.locator('details').first.click()
+        expect(d).to_contain_text('Expected app.py')
+        p.screenshot(path='external-preview.png')
         hit('Readiness')
         expect(d).to_contain_text('Schema 13')
         p.set_viewport_size(dict(width=390,height=850))
@@ -57,5 +63,6 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         server.shutdown()
         server.server_close()
         writer.close()
+
 
 

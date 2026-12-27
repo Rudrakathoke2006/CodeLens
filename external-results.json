@@ -1,0 +1,335 @@
+{
+  "rows": [
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "app.py",
+      "lines": [
+        81
+      ],
+      "name": "Flask",
+      "group": "named",
+      "query": "Where is Flask declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "app.py#81"
+      ]
+    },
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "helpers.py",
+      "lines": [
+        400
+      ],
+      "name": "send_file",
+      "group": "named",
+      "query": "Where is send_file declared?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "helpers.py#400"
+      ]
+    },
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "templating.py",
+      "lines": [
+        138
+      ],
+      "name": "render_template",
+      "group": "named",
+      "query": "Where is render_template declared?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "templating.py#138"
+      ]
+    },
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "helpers.py",
+      "lines": [
+        188
+      ],
+      "name": "url_for",
+      "group": "semantic",
+      "query": "Where is the helper that builds a URL for an endpoint declared?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "helpers.py#188"
+      ]
+    },
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "templating.py",
+      "lines": [
+        153
+      ],
+      "name": "render_template_string",
+      "group": "semantic",
+      "query": "Which function renders a template from a string?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "templating.py#160"
+      ]
+    },
+    {
+      "project": "flask",
+      "version": "3.1.0",
+      "file": "app.py",
+      "lines": [
+        669
+      ],
+      "name": "test_client",
+      "group": "semantic",
+      "query": "Where does the application define its test client?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "app.py#669"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "sessions.py",
+      "lines": [
+        356
+      ],
+      "name": "Session",
+      "group": "named",
+      "query": "Where is Session declared?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "sessions.py#356"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "adapters.py",
+      "lines": [
+        167
+      ],
+      "name": "HTTPAdapter",
+      "group": "named",
+      "query": "Where is HTTPAdapter declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "adapters.py#167"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "utils.py",
+      "lines": [
+        826
+      ],
+      "name": "get_environ_proxies",
+      "group": "named",
+      "query": "Where is get_environ_proxies declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "utils.py#826"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "models.py",
+      "lines": [
+        313
+      ],
+      "name": "PreparedRequest",
+      "group": "semantic",
+      "query": "Which class represents a prepared request?",
+      "keyword": false,
+      "retrieved": false,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "models.py#297"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "utils.py",
+      "lines": [
+        957
+      ],
+      "name": "guess_json_utf",
+      "group": "semantic",
+      "query": "Where is the JSON text encoding guessed?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "models.py#947"
+      ]
+    },
+    {
+      "project": "requests",
+      "version": "2.32.3",
+      "file": "sessions.py",
+      "lines": [
+        61
+      ],
+      "name": "merge_setting",
+      "group": "semantic",
+      "query": "Which helper merges session settings?",
+      "keyword": false,
+      "retrieved": false,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "sessions.py#777"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "core.py",
+      "lines": [
+        1164
+      ],
+      "name": "Command",
+      "group": "named",
+      "query": "Where is Command declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "core.py#1164"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "testing.py",
+      "lines": [
+        160
+      ],
+      "name": "CliRunner",
+      "group": "named",
+      "query": "Where is CliRunner declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "testing.py#160"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "utils.py",
+      "lines": [
+        355
+      ],
+      "name": "open_file",
+      "group": "named",
+      "query": "Where is open_file declared?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": true,
+      "fallback": false,
+      "returned": [
+        "utils.py#355"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "utils.py",
+      "lines": [
+        446
+      ],
+      "name": "get_app_dir",
+      "group": "semantic",
+      "query": "Where is the application directory helper defined?",
+      "keyword": false,
+      "retrieved": true,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "utils.py#491"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "testing.py",
+      "lines": [
+        102
+      ],
+      "name": "Result",
+      "group": "semantic",
+      "query": "What class represents the result of a CLI test?",
+      "keyword": true,
+      "retrieved": true,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "core.py#1664"
+      ]
+    },
+    {
+      "project": "click",
+      "version": "8.1.8",
+      "file": "core.py",
+      "lines": [
+        2452
+      ],
+      "name": "Option",
+      "group": "semantic",
+      "query": "Which class declares a command line option?",
+      "keyword": false,
+      "retrieved": false,
+      "correct": false,
+      "fallback": false,
+      "returned": [
+        "core.py#609"
+      ]
+    }
+  ],
+  "hashes": {
+    "rag.py": "04245ed3370473c82bfb2ac3b83c6984b7e19006be5b70f447a5fb02eee26801",
+    "engine.py": "e9abf32df069de503287915c5aebeb680b5301039da4139c1c6eda62f1b48966",
+    "live.py": "97c9997d65f878a9b8bfb370fcf5a851b776996cc879ab70c2fa2b597c939871",
+    "grounded15.py": "8b13f2698a7eee1f2fb8fc98e9114b70c6dc277d0cb79ca706d5fe1fb884b9f9",
+    "external16.py": "e8b0aa55ac8cd99a2cd1271742a890d59057f96e1389e7fb3a52afecfd0751df"
+  }
+}
